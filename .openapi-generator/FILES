@@ -2660,12 +2660,3 @@ src/main/java/io/akeyless/client/model/WindowsService.java
 src/main/java/io/akeyless/client/model/WindowsServiceAttributes.java
 src/main/java/io/akeyless/client/model/WindowsTargetDetails.java
 src/main/java/io/akeyless/client/model/ZeroSSLTargetDetails.java
-src/test/java/io/akeyless/client/model/AIConnectorOutputTest.java
-src/test/java/io/akeyless/client/model/ARAAllowedHostsTest.java
-src/test/java/io/akeyless/client/model/AiConnectorAddTest.java
-src/test/java/io/akeyless/client/model/AiConnectorListTest.java
-src/test/java/io/akeyless/client/model/AiConnectorRemoveTest.java
-src/test/java/io/akeyless/client/model/GenericACMETargetDetailsTest.java
-src/test/java/io/akeyless/client/model/OracleStandbyDetailsTest.java
-src/test/java/io/akeyless/client/model/TargetCreateGenericACMETest.java
-src/test/java/io/akeyless/client/model/TargetUpdateGenericACMETest.java
