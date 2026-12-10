@@ -16,6 +16,7 @@
 |**azureTenantId** | **String** |  |  [optional] |
 |**azureUsername** | **String** |  |  [optional] |
 |**connectionType** | **String** |  |  [optional] |
+|**customFields** | **Map&lt;String, String&gt;** |  |  [optional] |
 |**expirationDate** | **OffsetDateTime** |  |  [optional] |
 |**graceRotatedSecretKey** | **String** |  |  [optional] |
 |**useGwCloudIdentity** | **Boolean** |  |  [optional] |

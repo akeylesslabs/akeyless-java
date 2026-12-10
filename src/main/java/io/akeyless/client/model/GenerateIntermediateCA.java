@@ -105,6 +105,16 @@ public class GenerateIntermediateCA {
   @javax.annotation.Nullable
   private String parentCaName;
 
+  public static final String SERIALIZED_NAME_SCEP_AZURE_TARGET = "scep-azure-target";
+  @SerializedName(SERIALIZED_NAME_SCEP_AZURE_TARGET)
+  @javax.annotation.Nullable
+  private String scepAzureTarget;
+
+  public static final String SERIALIZED_NAME_SCEP_CHALLENGE_TYPE = "scep-challenge-type";
+  @SerializedName(SERIALIZED_NAME_SCEP_CHALLENGE_TYPE)
+  @javax.annotation.Nullable
+  private String scepChallengeType;
+
   public static final String SERIALIZED_NAME_SCEP_PASSWORD = "scep-password";
   @SerializedName(SERIALIZED_NAME_SCEP_PASSWORD)
   @javax.annotation.Nullable
@@ -215,7 +225,7 @@ public class GenerateIntermediateCA {
   }
 
   /**
-   * Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.
+   * Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path.
    * @return destinationPath
    */
   @javax.annotation.Nullable
@@ -234,7 +244,7 @@ public class GenerateIntermediateCA {
   }
 
   /**
-   * Enable the fixed SCEP Stage 1 profile
+   * Enable SCEP issuance for static or dynamic challenge type
    * @return enableScep
    */
   @javax.annotation.Nullable
@@ -342,13 +352,51 @@ public class GenerateIntermediateCA {
   }
 
 
+  public GenerateIntermediateCA scepAzureTarget(@javax.annotation.Nullable String scepAzureTarget) {
+    this.scepAzureTarget = scepAzureTarget;
+    return this;
+  }
+
+  /**
+   * Existing Azure target to associate for dynamic SCEP mode
+   * @return scepAzureTarget
+   */
+  @javax.annotation.Nullable
+  public String getScepAzureTarget() {
+    return scepAzureTarget;
+  }
+
+  public void setScepAzureTarget(@javax.annotation.Nullable String scepAzureTarget) {
+    this.scepAzureTarget = scepAzureTarget;
+  }
+
+
+  public GenerateIntermediateCA scepChallengeType(@javax.annotation.Nullable String scepChallengeType) {
+    this.scepChallengeType = scepChallengeType;
+    return this;
+  }
+
+  /**
+   * SCEP challenge type. Supported values: static and dynamic
+   * @return scepChallengeType
+   */
+  @javax.annotation.Nullable
+  public String getScepChallengeType() {
+    return scepChallengeType;
+  }
+
+  public void setScepChallengeType(@javax.annotation.Nullable String scepChallengeType) {
+    this.scepChallengeType = scepChallengeType;
+  }
+
+
   public GenerateIntermediateCA scepPassword(@javax.annotation.Nullable String scepPassword) {
     this.scepPassword = scepPassword;
     return this;
   }
 
   /**
-   * SCEP static challenge password. Request-only; never returned
+   * SCEP static challenge password. Request-only; never returned. Not allowed for intune.
    * @return scepPassword
    */
   @javax.annotation.Nullable
@@ -458,6 +506,8 @@ public class GenerateIntermediateCA {
         Objects.equals(this.maxPathLen, generateIntermediateCA.maxPathLen) &&
         Objects.equals(this.name, generateIntermediateCA.name) &&
         Objects.equals(this.parentCaName, generateIntermediateCA.parentCaName) &&
+        Objects.equals(this.scepAzureTarget, generateIntermediateCA.scepAzureTarget) &&
+        Objects.equals(this.scepChallengeType, generateIntermediateCA.scepChallengeType) &&
         Objects.equals(this.scepPassword, generateIntermediateCA.scepPassword) &&
         Objects.equals(this.splitLevel, generateIntermediateCA.splitLevel) &&
         Objects.equals(this.token, generateIntermediateCA.token) &&
@@ -467,7 +517,7 @@ public class GenerateIntermediateCA {
 
   @Override
   public int hashCode() {
-    return Objects.hash(alg, allowedDomains, commonName, deleteProtection, destinationPath, enableScep, extendedKeyUsage, json, maxPathLen, name, parentCaName, scepPassword, splitLevel, token, ttl, uidToken);
+    return Objects.hash(alg, allowedDomains, commonName, deleteProtection, destinationPath, enableScep, extendedKeyUsage, json, maxPathLen, name, parentCaName, scepAzureTarget, scepChallengeType, scepPassword, splitLevel, token, ttl, uidToken);
   }
 
   @Override
@@ -485,6 +535,8 @@ public class GenerateIntermediateCA {
     sb.append("    maxPathLen: ").append(toIndentedString(maxPathLen)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    parentCaName: ").append(toIndentedString(parentCaName)).append("\n");
+    sb.append("    scepAzureTarget: ").append(toIndentedString(scepAzureTarget)).append("\n");
+    sb.append("    scepChallengeType: ").append(toIndentedString(scepChallengeType)).append("\n");
     sb.append("    scepPassword: ").append(toIndentedString(scepPassword)).append("\n");
     sb.append("    splitLevel: ").append(toIndentedString(splitLevel)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
@@ -508,7 +560,7 @@ public class GenerateIntermediateCA {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("alg", "allowed-domains", "common-name", "delete_protection", "destination-path", "enable-scep", "extended-key-usage", "json", "max-path-len", "name", "parent-ca-name", "scep-password", "split-level", "token", "ttl", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("alg", "allowed-domains", "common-name", "delete_protection", "destination-path", "enable-scep", "extended-key-usage", "json", "max-path-len", "name", "parent-ca-name", "scep-azure-target", "scep-challenge-type", "scep-password", "split-level", "token", "ttl", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -565,6 +617,12 @@ public class GenerateIntermediateCA {
       }
       if ((jsonObj.get("parent-ca-name") != null && !jsonObj.get("parent-ca-name").isJsonNull()) && !jsonObj.get("parent-ca-name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `parent-ca-name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("parent-ca-name").toString()));
+      }
+      if ((jsonObj.get("scep-azure-target") != null && !jsonObj.get("scep-azure-target").isJsonNull()) && !jsonObj.get("scep-azure-target").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep-azure-target` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep-azure-target").toString()));
+      }
+      if ((jsonObj.get("scep-challenge-type") != null && !jsonObj.get("scep-challenge-type").isJsonNull()) && !jsonObj.get("scep-challenge-type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep-challenge-type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep-challenge-type").toString()));
       }
       if ((jsonObj.get("scep-password") != null && !jsonObj.get("scep-password").isJsonNull()) && !jsonObj.get("scep-password").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep-password` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep-password").toString()));

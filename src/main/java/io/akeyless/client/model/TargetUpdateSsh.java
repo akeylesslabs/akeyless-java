@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class TargetUpdateSsh {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
+
   public static final String SERIALIZED_NAME_DELETE_PROTECTION = "delete_protection";
   @SerializedName(SERIALIZED_NAME_DELETE_PROTECTION)
   @javax.annotation.Nullable
@@ -147,6 +154,33 @@ public class TargetUpdateSsh {
 
   public TargetUpdateSsh() {
   }
+
+  public TargetUpdateSsh customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public TargetUpdateSsh putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+  }
+
 
   public TargetUpdateSsh deleteProtection(@javax.annotation.Nullable String deleteProtection) {
     this.deleteProtection = deleteProtection;
@@ -519,7 +553,8 @@ public class TargetUpdateSsh {
       return false;
     }
     TargetUpdateSsh targetUpdateSsh = (TargetUpdateSsh) o;
-    return Objects.equals(this.deleteProtection, targetUpdateSsh.deleteProtection) &&
+    return Objects.equals(this.customField, targetUpdateSsh.customField) &&
+        Objects.equals(this.deleteProtection, targetUpdateSsh.deleteProtection) &&
         Objects.equals(this.description, targetUpdateSsh.description) &&
         Objects.equals(this.host, targetUpdateSsh.host) &&
         Objects.equals(this.json, targetUpdateSsh.json) &&
@@ -542,13 +577,14 @@ public class TargetUpdateSsh {
 
   @Override
   public int hashCode() {
-    return Objects.hash(deleteProtection, description, host, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, port, privateKey, privateKeyPassword, rotateOnUnlock, sshPassword, sshUsername, token, uidToken);
+    return Objects.hash(customField, deleteProtection, description, host, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, port, privateKey, privateKeyPassword, rotateOnUnlock, sshPassword, sshUsername, token, uidToken);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class TargetUpdateSsh {\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    deleteProtection: ").append(toIndentedString(deleteProtection)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
@@ -586,7 +622,7 @@ public class TargetUpdateSsh {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("delete_protection", "description", "host", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "port", "private-key", "private-key-password", "rotate-on-unlock", "ssh-password", "ssh-username", "token", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom-field", "delete_protection", "description", "host", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "port", "private-key", "private-key-password", "rotate-on-unlock", "ssh-password", "ssh-username", "token", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));

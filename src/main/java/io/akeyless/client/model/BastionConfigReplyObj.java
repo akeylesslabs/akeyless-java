@@ -24,7 +24,9 @@ import io.akeyless.client.model.SraDesktopAppConf;
 import io.akeyless.client.model.SshBastionConf;
 import io.akeyless.client.model.WebBastionConf;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -58,6 +60,11 @@ public class BastionConfigReplyObj {
   @SerializedName(SERIALIZED_NAME_CLUSTER_ID)
   @javax.annotation.Nullable
   private String clusterId;
+
+  public static final String SERIALIZED_NAME_DEPLOYMENT_LOCKED = "deployment_locked";
+  @SerializedName(SERIALIZED_NAME_DEPLOYMENT_LOCKED)
+  @javax.annotation.Nullable
+  private List<String> deploymentLocked = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_DESKTOP_APP = "desktop_app";
   @SerializedName(SERIALIZED_NAME_DESKTOP_APP)
@@ -103,6 +110,33 @@ public class BastionConfigReplyObj {
 
   public void setClusterId(@javax.annotation.Nullable String clusterId) {
     this.clusterId = clusterId;
+  }
+
+
+  public BastionConfigReplyObj deploymentLocked(@javax.annotation.Nullable List<String> deploymentLocked) {
+    this.deploymentLocked = deploymentLocked;
+    return this;
+  }
+
+  public BastionConfigReplyObj addDeploymentLockedItem(String deploymentLockedItem) {
+    if (this.deploymentLocked == null) {
+      this.deploymentLocked = new ArrayList<>();
+    }
+    this.deploymentLocked.add(deploymentLockedItem);
+    return this;
+  }
+
+  /**
+   * Remote Access settings that a bastion&#39;s deployment configuration fixes, as paths in this config, shown read only. Ignored on update
+   * @return deploymentLocked
+   */
+  @javax.annotation.Nullable
+  public List<String> getDeploymentLocked() {
+    return deploymentLocked;
+  }
+
+  public void setDeploymentLocked(@javax.annotation.Nullable List<String> deploymentLocked) {
+    this.deploymentLocked = deploymentLocked;
   }
 
 
@@ -212,6 +246,7 @@ public class BastionConfigReplyObj {
     }
     BastionConfigReplyObj bastionConfigReplyObj = (BastionConfigReplyObj) o;
     return Objects.equals(this.clusterId, bastionConfigReplyObj.clusterId) &&
+        Objects.equals(this.deploymentLocked, bastionConfigReplyObj.deploymentLocked) &&
         Objects.equals(this.desktopApp, bastionConfigReplyObj.desktopApp) &&
         Objects.equals(this.gatorClusterId, bastionConfigReplyObj.gatorClusterId) &&
         Objects.equals(this.global, bastionConfigReplyObj.global) &&
@@ -221,7 +256,7 @@ public class BastionConfigReplyObj {
 
   @Override
   public int hashCode() {
-    return Objects.hash(clusterId, desktopApp, gatorClusterId, global, sshBastion, webBastion);
+    return Objects.hash(clusterId, deploymentLocked, desktopApp, gatorClusterId, global, sshBastion, webBastion);
   }
 
   @Override
@@ -229,6 +264,7 @@ public class BastionConfigReplyObj {
     StringBuilder sb = new StringBuilder();
     sb.append("class BastionConfigReplyObj {\n");
     sb.append("    clusterId: ").append(toIndentedString(clusterId)).append("\n");
+    sb.append("    deploymentLocked: ").append(toIndentedString(deploymentLocked)).append("\n");
     sb.append("    desktopApp: ").append(toIndentedString(desktopApp)).append("\n");
     sb.append("    gatorClusterId: ").append(toIndentedString(gatorClusterId)).append("\n");
     sb.append("    global: ").append(toIndentedString(global)).append("\n");
@@ -252,7 +288,7 @@ public class BastionConfigReplyObj {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cluster_id", "desktop_app", "gator_cluster_id", "global", "ssh_bastion", "web_bastion"));
+    openapiFields = new HashSet<String>(Arrays.asList("cluster_id", "deployment_locked", "desktop_app", "gator_cluster_id", "global", "ssh_bastion", "web_bastion"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -281,6 +317,10 @@ public class BastionConfigReplyObj {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("cluster_id") != null && !jsonObj.get("cluster_id").isJsonNull()) && !jsonObj.get("cluster_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cluster_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cluster_id").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("deployment_locked") != null && !jsonObj.get("deployment_locked").isJsonNull() && !jsonObj.get("deployment_locked").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `deployment_locked` to be an array in the JSON string but got `%s`", jsonObj.get("deployment_locked").toString()));
       }
       // validate the optional field `desktop_app`
       if (jsonObj.get("desktop_app") != null && !jsonObj.get("desktop_app").isJsonNull()) {

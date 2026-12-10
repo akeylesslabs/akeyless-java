@@ -8,6 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**agenticRules** | [**AgenticRules**](AgenticRules.md) |  |  [optional] |
+|**aiConnector** | **Boolean** |  |  [optional] |
 |**certIssueDetails** | [**CertificateIssueInfo**](CertificateIssueInfo.md) |  |  [optional] |
 |**certificateChainInfo** | [**CertificateChainInfo**](CertificateChainInfo.md) |  |  [optional] |
 |**certificateFormat** | **String** |  |  [optional] |

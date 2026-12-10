@@ -9,6 +9,7 @@ targetCreateSplunk is a command that creates a new splunk target
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**audience** | **String** | Splunk token audience (required when using token authentication for rotation) |  [optional] |
+|**customField** | **Map&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 |  [optional] |
 |**deleteProtection** | **String** | Protection from accidental deletion of this object [true/false] |  [optional] |
 |**description** | **String** | Description of the object |  [optional] |
 |**json** | **Boolean** | Set output format to JSON |  [optional] |

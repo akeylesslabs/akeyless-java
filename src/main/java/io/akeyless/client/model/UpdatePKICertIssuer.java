@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -274,6 +275,11 @@ public class UpdatePKICertIssuer {
   @javax.annotation.Nullable
   private List<String> rmTag = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_SCEP_AZURE_TARGET = "scep-azure-target";
+  @SerializedName(SERIALIZED_NAME_SCEP_AZURE_TARGET)
+  @javax.annotation.Nullable
+  private String scepAzureTarget;
+
   public static final String SERIALIZED_NAME_SCEP_CHALLENGE_TYPE = "scep-challenge-type";
   @SerializedName(SERIALIZED_NAME_SCEP_CHALLENGE_TYPE)
   @javax.annotation.Nullable
@@ -283,6 +289,11 @@ public class UpdatePKICertIssuer {
   @SerializedName(SERIALIZED_NAME_SCEP_PASSWORD)
   @javax.annotation.Nullable
   private String scepPassword;
+
+  public static final String SERIALIZED_NAME_SCEP_RA_KEY_NAME = "scep-ra-key-name";
+  @SerializedName(SERIALIZED_NAME_SCEP_RA_KEY_NAME)
+  @javax.annotation.Nullable
+  private String scepRaKeyName;
 
   public static final String SERIALIZED_NAME_SCHEDULED_RENEW = "scheduled-renew";
   @SerializedName(SERIALIZED_NAME_SCHEDULED_RENEW)
@@ -721,7 +732,7 @@ public class UpdatePKICertIssuer {
   }
 
   /**
-   * A path in which to save generated certificates
+   * A path in which to save generated certificates. SCEP-issued certificates are never stored.
    * @return destinationPath
    */
   @javax.annotation.Nullable
@@ -1195,13 +1206,32 @@ public class UpdatePKICertIssuer {
   }
 
 
+  public UpdatePKICertIssuer scepAzureTarget(@javax.annotation.Nullable String scepAzureTarget) {
+    this.scepAzureTarget = scepAzureTarget;
+    return this;
+  }
+
+  /**
+   * Existing Azure target to associate in dynamic mode
+   * @return scepAzureTarget
+   */
+  @javax.annotation.Nullable
+  public String getScepAzureTarget() {
+    return scepAzureTarget;
+  }
+
+  public void setScepAzureTarget(@javax.annotation.Nullable String scepAzureTarget) {
+    this.scepAzureTarget = scepAzureTarget;
+  }
+
+
   public UpdatePKICertIssuer scepChallengeType(@javax.annotation.Nullable String scepChallengeType) {
     this.scepChallengeType = scepChallengeType;
     return this;
   }
 
   /**
-   * SCEP challenge type. Only static is supported in this stage
+   * SCEP challenge type. Supported values: static and dynamic
    * @return scepChallengeType
    */
   @javax.annotation.Nullable
@@ -1230,6 +1260,25 @@ public class UpdatePKICertIssuer {
 
   public void setScepPassword(@javax.annotation.Nullable String scepPassword) {
     this.scepPassword = scepPassword;
+  }
+
+
+  public UpdatePKICertIssuer scepRaKeyName(@javax.annotation.Nullable String scepRaKeyName) {
+    this.scepRaKeyName = scepRaKeyName;
+    return this;
+  }
+
+  /**
+   * SCEP RA key name (intune mode only)
+   * @return scepRaKeyName
+   */
+  @javax.annotation.Nullable
+  public String getScepRaKeyName() {
+    return scepRaKeyName;
+  }
+
+  public void setScepRaKeyName(@javax.annotation.Nullable String scepRaKeyName) {
+    this.scepRaKeyName = scepRaKeyName;
   }
 
 
@@ -1439,8 +1488,10 @@ public class UpdatePKICertIssuer {
         Objects.equals(this.protectCertificates, updatePKICertIssuer.protectCertificates) &&
         Objects.equals(this.province, updatePKICertIssuer.province) &&
         Objects.equals(this.rmTag, updatePKICertIssuer.rmTag) &&
+        Objects.equals(this.scepAzureTarget, updatePKICertIssuer.scepAzureTarget) &&
         Objects.equals(this.scepChallengeType, updatePKICertIssuer.scepChallengeType) &&
         Objects.equals(this.scepPassword, updatePKICertIssuer.scepPassword) &&
+        Objects.equals(this.scepRaKeyName, updatePKICertIssuer.scepRaKeyName) &&
         Objects.equals(this.scheduledRenew, updatePKICertIssuer.scheduledRenew) &&
         Objects.equals(this.serverFlag, updatePKICertIssuer.serverFlag) &&
         Objects.equals(this.signerKeyName, updatePKICertIssuer.signerKeyName) &&
@@ -1451,9 +1502,20 @@ public class UpdatePKICertIssuer {
         Objects.equals(this.uidToken, updatePKICertIssuer.uidToken);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(addTag, allowAnyName, allowCopyExtFromCsr, allowSubdomains, allowedDomains, allowedExtraExtensions, allowedIpSans, allowedUriSans, autoRenew, basicConstraints, clientFlag, codeSigningFlag, country, createPrivateCrl, createPrivateOcsp, createPublicCrl, createPublicOcsp, criticalKeyUsage, deleteProtection, description, destinationPath, disableWildcards, enableAcme, enableScep, expirationEventIn, gwClusterUrl, isCa, itemCustomFields, json, keyUsage, locality, maxPathLen, metadata, name, newName, notEnforceHostnames, notRequireCn, ocspTtl, organizationalUnits, organizations, postalCode, protectCertificates, province, rmTag, scepChallengeType, scepPassword, scheduledRenew, serverFlag, signerKeyName, splitCertificateChain, streetAddress, token, ttl, uidToken);
+    return Objects.hash(addTag, allowAnyName, allowCopyExtFromCsr, allowSubdomains, allowedDomains, allowedExtraExtensions, allowedIpSans, allowedUriSans, autoRenew, basicConstraints, clientFlag, codeSigningFlag, country, createPrivateCrl, createPrivateOcsp, createPublicCrl, createPublicOcsp, criticalKeyUsage, deleteProtection, description, destinationPath, disableWildcards, enableAcme, enableScep, expirationEventIn, gwClusterUrl, isCa, itemCustomFields, json, keyUsage, locality, maxPathLen, metadata, name, newName, notEnforceHostnames, notRequireCn, ocspTtl, organizationalUnits, organizations, postalCode, protectCertificates, province, rmTag, scepAzureTarget, scepChallengeType, scepPassword, scepRaKeyName, scheduledRenew, serverFlag, signerKeyName, splitCertificateChain, streetAddress, token, ttl, uidToken);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -1504,8 +1566,10 @@ public class UpdatePKICertIssuer {
     sb.append("    protectCertificates: ").append(toIndentedString(protectCertificates)).append("\n");
     sb.append("    province: ").append(toIndentedString(province)).append("\n");
     sb.append("    rmTag: ").append(toIndentedString(rmTag)).append("\n");
+    sb.append("    scepAzureTarget: ").append(toIndentedString(scepAzureTarget)).append("\n");
     sb.append("    scepChallengeType: ").append(toIndentedString(scepChallengeType)).append("\n");
     sb.append("    scepPassword: ").append(toIndentedString(scepPassword)).append("\n");
+    sb.append("    scepRaKeyName: ").append(toIndentedString(scepRaKeyName)).append("\n");
     sb.append("    scheduledRenew: ").append(toIndentedString(scheduledRenew)).append("\n");
     sb.append("    serverFlag: ").append(toIndentedString(serverFlag)).append("\n");
     sb.append("    signerKeyName: ").append(toIndentedString(signerKeyName)).append("\n");
@@ -1532,7 +1596,7 @@ public class UpdatePKICertIssuer {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("add-tag", "allow-any-name", "allow-copy-ext-from-csr", "allow-subdomains", "allowed-domains", "allowed-extra-extensions", "allowed-ip-sans", "allowed-uri-sans", "auto-renew", "basic-constraints", "client-flag", "code-signing-flag", "country", "create-private-crl", "create-private-ocsp", "create-public-crl", "create-public-ocsp", "critical-key-usage", "delete_protection", "description", "destination-path", "disable-wildcards", "enable-acme", "enable-scep", "expiration-event-in", "gw-cluster-url", "is-ca", "item-custom-fields", "json", "key-usage", "locality", "max-path-len", "metadata", "name", "new-name", "not-enforce-hostnames", "not-require-cn", "ocsp-ttl", "organizational-units", "organizations", "postal-code", "protect-certificates", "province", "rm-tag", "scep-challenge-type", "scep-password", "scheduled-renew", "server-flag", "signer-key-name", "split-certificate-chain", "street-address", "token", "ttl", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("add-tag", "allow-any-name", "allow-copy-ext-from-csr", "allow-subdomains", "allowed-domains", "allowed-extra-extensions", "allowed-ip-sans", "allowed-uri-sans", "auto-renew", "basic-constraints", "client-flag", "code-signing-flag", "country", "create-private-crl", "create-private-ocsp", "create-public-crl", "create-public-ocsp", "critical-key-usage", "delete_protection", "description", "destination-path", "disable-wildcards", "enable-acme", "enable-scep", "expiration-event-in", "gw-cluster-url", "is-ca", "item-custom-fields", "json", "key-usage", "locality", "max-path-len", "metadata", "name", "new-name", "not-enforce-hostnames", "not-require-cn", "ocsp-ttl", "organizational-units", "organizations", "postal-code", "protect-certificates", "province", "rm-tag", "scep-azure-target", "scep-challenge-type", "scep-password", "scep-ra-key-name", "scheduled-renew", "server-flag", "signer-key-name", "split-certificate-chain", "street-address", "token", "ttl", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "ttl"));
@@ -1641,11 +1705,17 @@ public class UpdatePKICertIssuer {
       if (jsonObj.get("rm-tag") != null && !jsonObj.get("rm-tag").isJsonNull() && !jsonObj.get("rm-tag").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rm-tag` to be an array in the JSON string but got `%s`", jsonObj.get("rm-tag").toString()));
       }
+      if ((jsonObj.get("scep-azure-target") != null && !jsonObj.get("scep-azure-target").isJsonNull()) && !jsonObj.get("scep-azure-target").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep-azure-target` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep-azure-target").toString()));
+      }
       if ((jsonObj.get("scep-challenge-type") != null && !jsonObj.get("scep-challenge-type").isJsonNull()) && !jsonObj.get("scep-challenge-type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep-challenge-type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep-challenge-type").toString()));
       }
       if ((jsonObj.get("scep-password") != null && !jsonObj.get("scep-password").isJsonNull()) && !jsonObj.get("scep-password").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep-password` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep-password").toString()));
+      }
+      if ((jsonObj.get("scep-ra-key-name") != null && !jsonObj.get("scep-ra-key-name").isJsonNull()) && !jsonObj.get("scep-ra-key-name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep-ra-key-name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep-ra-key-name").toString()));
       }
       if ((jsonObj.get("signer-key-name") != null && !jsonObj.get("signer-key-name").isJsonNull()) && !jsonObj.get("signer-key-name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `signer-key-name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("signer-key-name").toString()));

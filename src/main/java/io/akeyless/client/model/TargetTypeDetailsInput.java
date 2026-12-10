@@ -40,6 +40,7 @@ import io.akeyless.client.model.F5BigIpTargetDetails;
 import io.akeyless.client.model.GKETargetDetails;
 import io.akeyless.client.model.GcpTargetDetails;
 import io.akeyless.client.model.GeminiTargetDetails;
+import io.akeyless.client.model.GenericACMETargetDetails;
 import io.akeyless.client.model.GithubTargetDetails;
 import io.akeyless.client.model.GitlabTargetDetails;
 import io.akeyless.client.model.GlobalSignAtlasTargetDetails;
@@ -196,6 +197,11 @@ public class TargetTypeDetailsInput {
   @SerializedName(SERIALIZED_NAME_GEMINI_TARGET_DETAILS)
   @javax.annotation.Nullable
   private GeminiTargetDetails geminiTargetDetails;
+
+  public static final String SERIALIZED_NAME_GENERIC_ACME_TARGET_DETAILS = "generic_acme_target_details";
+  @SerializedName(SERIALIZED_NAME_GENERIC_ACME_TARGET_DETAILS)
+  @javax.annotation.Nullable
+  private GenericACMETargetDetails genericAcmeTargetDetails;
 
   public static final String SERIALIZED_NAME_GITHUB_TARGET_DETAILS = "github_target_details";
   @SerializedName(SERIALIZED_NAME_GITHUB_TARGET_DETAILS)
@@ -712,6 +718,25 @@ public class TargetTypeDetailsInput {
 
   public void setGeminiTargetDetails(@javax.annotation.Nullable GeminiTargetDetails geminiTargetDetails) {
     this.geminiTargetDetails = geminiTargetDetails;
+  }
+
+
+  public TargetTypeDetailsInput genericAcmeTargetDetails(@javax.annotation.Nullable GenericACMETargetDetails genericAcmeTargetDetails) {
+    this.genericAcmeTargetDetails = genericAcmeTargetDetails;
+    return this;
+  }
+
+  /**
+   * Get genericAcmeTargetDetails
+   * @return genericAcmeTargetDetails
+   */
+  @javax.annotation.Nullable
+  public GenericACMETargetDetails getGenericAcmeTargetDetails() {
+    return genericAcmeTargetDetails;
+  }
+
+  public void setGenericAcmeTargetDetails(@javax.annotation.Nullable GenericACMETargetDetails genericAcmeTargetDetails) {
+    this.genericAcmeTargetDetails = genericAcmeTargetDetails;
   }
 
 
@@ -1258,6 +1283,7 @@ public class TargetTypeDetailsInput {
         Objects.equals(this.f5BigIpTargetDetails, targetTypeDetailsInput.f5BigIpTargetDetails) &&
         Objects.equals(this.gcpTargetDetails, targetTypeDetailsInput.gcpTargetDetails) &&
         Objects.equals(this.geminiTargetDetails, targetTypeDetailsInput.geminiTargetDetails) &&
+        Objects.equals(this.genericAcmeTargetDetails, targetTypeDetailsInput.genericAcmeTargetDetails) &&
         Objects.equals(this.githubTargetDetails, targetTypeDetailsInput.githubTargetDetails) &&
         Objects.equals(this.gitlabTargetDetails, targetTypeDetailsInput.gitlabTargetDetails) &&
         Objects.equals(this.gkeTargetDetails, targetTypeDetailsInput.gkeTargetDetails) &&
@@ -1289,7 +1315,7 @@ public class TargetTypeDetailsInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(aerospikeTargetDetails, alicloudTargetDetails, anthropicTargetDetails, artifactoryTargetDetails, atlassianTargetDetails, awsTargetDetails, azureTargetDetails, bedrockTargetDetails, chefTargetDetails, cloudflareTargetDetails, customDnsTargetDetails, customLlmTargetDetails, customTargetDetails, dbTargetDetails, digicertTargetDetails, dockerhubTargetDetails, eksTargetDetails, f5BigIpTargetDetails, gcpTargetDetails, geminiTargetDetails, githubTargetDetails, gitlabTargetDetails, gkeTargetDetails, globalsignAtlasTargetDetails, globalsignTargetDetails, godaddyTargetDetails, googleTrustTargetDetails, grokTargetDetails, hashiVaultTargetDetails, keycloakTargetDetails, ldapTargetDetails, letsencryptTargetDetails, linkedTargetDetails, mongoDbTargetDetails, nativeK8sTargetDetails, oktaTargetDetails, openaiTargetDetails, pingTargetDetails, rabbitMqTargetDetails, salesforceTargetDetails, sectigoTargetDetails, splunkTargetDetails, sshTargetDetails, venafiTargetDetails, webTargetDetails, windowsTargetDetails, zerosslTargetDetails);
+    return Objects.hash(aerospikeTargetDetails, alicloudTargetDetails, anthropicTargetDetails, artifactoryTargetDetails, atlassianTargetDetails, awsTargetDetails, azureTargetDetails, bedrockTargetDetails, chefTargetDetails, cloudflareTargetDetails, customDnsTargetDetails, customLlmTargetDetails, customTargetDetails, dbTargetDetails, digicertTargetDetails, dockerhubTargetDetails, eksTargetDetails, f5BigIpTargetDetails, gcpTargetDetails, geminiTargetDetails, genericAcmeTargetDetails, githubTargetDetails, gitlabTargetDetails, gkeTargetDetails, globalsignAtlasTargetDetails, globalsignTargetDetails, godaddyTargetDetails, googleTrustTargetDetails, grokTargetDetails, hashiVaultTargetDetails, keycloakTargetDetails, ldapTargetDetails, letsencryptTargetDetails, linkedTargetDetails, mongoDbTargetDetails, nativeK8sTargetDetails, oktaTargetDetails, openaiTargetDetails, pingTargetDetails, rabbitMqTargetDetails, salesforceTargetDetails, sectigoTargetDetails, splunkTargetDetails, sshTargetDetails, venafiTargetDetails, webTargetDetails, windowsTargetDetails, zerosslTargetDetails);
   }
 
   @Override
@@ -1316,6 +1342,7 @@ public class TargetTypeDetailsInput {
     sb.append("    f5BigIpTargetDetails: ").append(toIndentedString(f5BigIpTargetDetails)).append("\n");
     sb.append("    gcpTargetDetails: ").append(toIndentedString(gcpTargetDetails)).append("\n");
     sb.append("    geminiTargetDetails: ").append(toIndentedString(geminiTargetDetails)).append("\n");
+    sb.append("    genericAcmeTargetDetails: ").append(toIndentedString(genericAcmeTargetDetails)).append("\n");
     sb.append("    githubTargetDetails: ").append(toIndentedString(githubTargetDetails)).append("\n");
     sb.append("    gitlabTargetDetails: ").append(toIndentedString(gitlabTargetDetails)).append("\n");
     sb.append("    gkeTargetDetails: ").append(toIndentedString(gkeTargetDetails)).append("\n");
@@ -1361,7 +1388,7 @@ public class TargetTypeDetailsInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("aerospike_target_details", "alicloud_target_details", "anthropic_target_details", "artifactory_target_details", "atlassian_target_details", "aws_target_details", "azure_target_details", "bedrock_target_details", "chef_target_details", "cloudflare_target_details", "custom_dns_target_details", "custom_llm_target_details", "custom_target_details", "db_target_details", "digicert_target_details", "dockerhub_target_details", "eks_target_details", "f5_big_ip_target_details", "gcp_target_details", "gemini_target_details", "github_target_details", "gitlab_target_details", "gke_target_details", "globalsign_atlas_target_details", "globalsign_target_details", "godaddy_target_details", "google_trust_target_details", "grok_target_details", "hashi_vault_target_details", "keycloak_target_details", "ldap_target_details", "letsencrypt_target_details", "linked_target_details", "mongo_db_target_details", "native_k8s_target_details", "okta_target_details", "openai_target_details", "ping_target_details", "rabbit_mq_target_details", "salesforce_target_details", "sectigo_target_details", "splunk_target_details", "ssh_target_details", "venafi_target_details", "web_target_details", "windows_target_details", "zerossl_target_details"));
+    openapiFields = new HashSet<String>(Arrays.asList("aerospike_target_details", "alicloud_target_details", "anthropic_target_details", "artifactory_target_details", "atlassian_target_details", "aws_target_details", "azure_target_details", "bedrock_target_details", "chef_target_details", "cloudflare_target_details", "custom_dns_target_details", "custom_llm_target_details", "custom_target_details", "db_target_details", "digicert_target_details", "dockerhub_target_details", "eks_target_details", "f5_big_ip_target_details", "gcp_target_details", "gemini_target_details", "generic_acme_target_details", "github_target_details", "gitlab_target_details", "gke_target_details", "globalsign_atlas_target_details", "globalsign_target_details", "godaddy_target_details", "google_trust_target_details", "grok_target_details", "hashi_vault_target_details", "keycloak_target_details", "ldap_target_details", "letsencrypt_target_details", "linked_target_details", "mongo_db_target_details", "native_k8s_target_details", "okta_target_details", "openai_target_details", "ping_target_details", "rabbit_mq_target_details", "salesforce_target_details", "sectigo_target_details", "splunk_target_details", "ssh_target_details", "venafi_target_details", "web_target_details", "windows_target_details", "zerossl_target_details"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1467,6 +1494,10 @@ public class TargetTypeDetailsInput {
       // validate the optional field `gemini_target_details`
       if (jsonObj.get("gemini_target_details") != null && !jsonObj.get("gemini_target_details").isJsonNull()) {
         GeminiTargetDetails.validateJsonElement(jsonObj.get("gemini_target_details"));
+      }
+      // validate the optional field `generic_acme_target_details`
+      if (jsonObj.get("generic_acme_target_details") != null && !jsonObj.get("generic_acme_target_details").isJsonNull()) {
+        GenericACMETargetDetails.validateJsonElement(jsonObj.get("generic_acme_target_details"));
       }
       // validate the optional field `github_target_details`
       if (jsonObj.get("github_target_details") != null && !jsonObj.get("github_target_details").isJsonNull()) {

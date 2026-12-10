@@ -31,7 +31,7 @@ createRotatedSecret is a command that creates a rotated secret [Deprecated: Use 
 |**metadata** | **String** | Deprecated - use description |  [optional] |
 |**name** | **String** | Secret name |  |
 |**passwordLength** | **String** | The length of the password to be generated |  [optional] |
-|**rotateAfterDisconnect** | **String** | StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect. |  [optional] |
+|**rotateAfterDisconnect** | **String** | Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay] |  [optional] |
 |**rotateOnUnlock** | **String** | Rotate this secret after it is unlocked |  [optional] |
 |**rotatedPassword** | **String** | rotated-username password (relevant only for rotator-type&#x3D;password) |  [optional] |
 |**rotatedUsername** | **String** | username to be rotated, if selected use-self-creds at rotator-creds-type, this username will try to rotate it&#39;s own password, if use-target-creds is selected, target credentials will be use to rotate the rotated-password (relevant only for rotator-type&#x3D;password) |  [optional] |

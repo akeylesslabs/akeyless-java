@@ -50,6 +50,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class AzurePayload {
+  public static final String SERIALIZED_NAME_AZURE_TARGET_ID = "azure_target_id";
+  @SerializedName(SERIALIZED_NAME_AZURE_TARGET_ID)
+  @javax.annotation.Nullable
+  private Long azureTargetId;
+
   public static final String SERIALIZED_NAME_CLIENT = "client";
   @SerializedName(SERIALIZED_NAME_CLIENT)
   @javax.annotation.Nullable
@@ -72,6 +77,25 @@ public class AzurePayload {
 
   public AzurePayload() {
   }
+
+  public AzurePayload azureTargetId(@javax.annotation.Nullable Long azureTargetId) {
+    this.azureTargetId = azureTargetId;
+    return this;
+  }
+
+  /**
+   * Get azureTargetId
+   * @return azureTargetId
+   */
+  @javax.annotation.Nullable
+  public Long getAzureTargetId() {
+    return azureTargetId;
+  }
+
+  public void setAzureTargetId(@javax.annotation.Nullable Long azureTargetId) {
+    this.azureTargetId = azureTargetId;
+  }
+
 
   public AzurePayload client(@javax.annotation.Nullable String client) {
     this.client = client;
@@ -159,7 +183,8 @@ public class AzurePayload {
       return false;
     }
     AzurePayload azurePayload = (AzurePayload) o;
-    return Objects.equals(this.client, azurePayload.client) &&
+    return Objects.equals(this.azureTargetId, azurePayload.azureTargetId) &&
+        Objects.equals(this.client, azurePayload.client) &&
         Objects.equals(this.name, azurePayload.name) &&
         Objects.equals(this.secret, azurePayload.secret) &&
         Objects.equals(this.tenant, azurePayload.tenant);
@@ -167,13 +192,14 @@ public class AzurePayload {
 
   @Override
   public int hashCode() {
-    return Objects.hash(client, name, secret, tenant);
+    return Objects.hash(azureTargetId, client, name, secret, tenant);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AzurePayload {\n");
+    sb.append("    azureTargetId: ").append(toIndentedString(azureTargetId)).append("\n");
     sb.append("    client: ").append(toIndentedString(client)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    secret: ").append(toIndentedString(secret)).append("\n");
@@ -196,7 +222,7 @@ public class AzurePayload {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("client", "name", "secret", "tenant"));
+    openapiFields = new HashSet<String>(Arrays.asList("azure_target_id", "client", "name", "secret", "tenant"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

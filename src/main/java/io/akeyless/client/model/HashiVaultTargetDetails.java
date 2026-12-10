@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class HashiVaultTargetDetails {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
+
   public static final String SERIALIZED_NAME_VAULT_NAMESPACES = "vault_namespaces";
   @SerializedName(SERIALIZED_NAME_VAULT_NAMESPACES)
   @javax.annotation.Nullable
@@ -67,6 +74,33 @@ public class HashiVaultTargetDetails {
 
   public HashiVaultTargetDetails() {
   }
+
+  public HashiVaultTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public HashiVaultTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+  }
+
 
   public HashiVaultTargetDetails vaultNamespaces(@javax.annotation.Nullable String vaultNamespaces) {
     this.vaultNamespaces = vaultNamespaces;
@@ -135,20 +169,22 @@ public class HashiVaultTargetDetails {
       return false;
     }
     HashiVaultTargetDetails hashiVaultTargetDetails = (HashiVaultTargetDetails) o;
-    return Objects.equals(this.vaultNamespaces, hashiVaultTargetDetails.vaultNamespaces) &&
+    return Objects.equals(this.customFields, hashiVaultTargetDetails.customFields) &&
+        Objects.equals(this.vaultNamespaces, hashiVaultTargetDetails.vaultNamespaces) &&
         Objects.equals(this.vaultToken, hashiVaultTargetDetails.vaultToken) &&
         Objects.equals(this.vaultUrl, hashiVaultTargetDetails.vaultUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(vaultNamespaces, vaultToken, vaultUrl);
+    return Objects.hash(customFields, vaultNamespaces, vaultToken, vaultUrl);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class HashiVaultTargetDetails {\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    vaultNamespaces: ").append(toIndentedString(vaultNamespaces)).append("\n");
     sb.append("    vaultToken: ").append(toIndentedString(vaultToken)).append("\n");
     sb.append("    vaultUrl: ").append(toIndentedString(vaultUrl)).append("\n");
@@ -170,7 +206,7 @@ public class HashiVaultTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("vault_namespaces", "vault_token", "vault_url"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom_fields", "vault_namespaces", "vault_token", "vault_url"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

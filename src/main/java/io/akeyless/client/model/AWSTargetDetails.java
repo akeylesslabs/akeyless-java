@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import io.akeyless.client.model.AWSGatewayCloudIdentityExternalIdOpt;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -75,6 +77,11 @@ public class AWSTargetDetails {
   @SerializedName(SERIALIZED_NAME_AWS_USER_NAME)
   @javax.annotation.Nullable
   private String awsUserName;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
 
   public static final String SERIALIZED_NAME_GW_CLOUD_IDENTITY_EXTERNAL_ID_OPT = "gw_cloud_identity_external_id_opt";
   @SerializedName(SERIALIZED_NAME_GW_CLOUD_IDENTITY_EXTERNAL_ID_OPT)
@@ -184,6 +191,33 @@ public class AWSTargetDetails {
   }
 
 
+  public AWSTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public AWSTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+  }
+
+
   public AWSTargetDetails gwCloudIdentityExternalIdOpt(@javax.annotation.Nullable AWSGatewayCloudIdentityExternalIdOpt gwCloudIdentityExternalIdOpt) {
     this.gwCloudIdentityExternalIdOpt = gwCloudIdentityExternalIdOpt;
     return this;
@@ -237,13 +271,14 @@ public class AWSTargetDetails {
         Objects.equals(this.awsSecretAccessKey, awSTargetDetails.awsSecretAccessKey) &&
         Objects.equals(this.awsSessionToken, awSTargetDetails.awsSessionToken) &&
         Objects.equals(this.awsUserName, awSTargetDetails.awsUserName) &&
+        Objects.equals(this.customFields, awSTargetDetails.customFields) &&
         Objects.equals(this.gwCloudIdentityExternalIdOpt, awSTargetDetails.gwCloudIdentityExternalIdOpt) &&
         Objects.equals(this.useGwCloudIdentity, awSTargetDetails.useGwCloudIdentity);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(awsAccessKeyId, awsRegion, awsSecretAccessKey, awsSessionToken, awsUserName, gwCloudIdentityExternalIdOpt, useGwCloudIdentity);
+    return Objects.hash(awsAccessKeyId, awsRegion, awsSecretAccessKey, awsSessionToken, awsUserName, customFields, gwCloudIdentityExternalIdOpt, useGwCloudIdentity);
   }
 
   @Override
@@ -255,6 +290,7 @@ public class AWSTargetDetails {
     sb.append("    awsSecretAccessKey: ").append(toIndentedString(awsSecretAccessKey)).append("\n");
     sb.append("    awsSessionToken: ").append(toIndentedString(awsSessionToken)).append("\n");
     sb.append("    awsUserName: ").append(toIndentedString(awsUserName)).append("\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    gwCloudIdentityExternalIdOpt: ").append(toIndentedString(gwCloudIdentityExternalIdOpt)).append("\n");
     sb.append("    useGwCloudIdentity: ").append(toIndentedString(useGwCloudIdentity)).append("\n");
     sb.append("}");
@@ -275,7 +311,7 @@ public class AWSTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("aws_access_key_id", "aws_region", "aws_secret_access_key", "aws_session_token", "aws_user_name", "gw_cloud_identity_external_id_opt", "use_gw_cloud_identity"));
+    openapiFields = new HashSet<String>(Arrays.asList("aws_access_key_id", "aws_region", "aws_secret_access_key", "aws_session_token", "aws_user_name", "custom_fields", "gw_cloud_identity_external_id_opt", "use_gw_cloud_identity"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

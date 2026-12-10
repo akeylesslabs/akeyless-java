@@ -9,6 +9,7 @@ updateWebTarget is a command that updates an existing target. [Deprecated: Use t
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**comment** | **String** | Deprecated - use description |  [optional] |
+|**customField** | **Map&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 |  [optional] |
 |**description** | **String** | Description of the object |  [optional] |
 |**json** | **Boolean** | Set output format to JSON |  [optional] |
 |**keepPrevVersion** | **String** | Whether to keep previous version [true/false]. If not set, use default according to account settings |  [optional] |

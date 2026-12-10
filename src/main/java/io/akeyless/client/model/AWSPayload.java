@@ -50,6 +50,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class AWSPayload {
+  public static final String SERIALIZED_NAME_AWS_TARGET_ID = "aws_target_id";
+  @SerializedName(SERIALIZED_NAME_AWS_TARGET_ID)
+  @javax.annotation.Nullable
+  private Long awsTargetId;
+
   public static final String SERIALIZED_NAME_KEY = "key";
   @SerializedName(SERIALIZED_NAME_KEY)
   @javax.annotation.Nullable
@@ -65,8 +70,32 @@ public class AWSPayload {
   @javax.annotation.Nullable
   private String secret;
 
+  public static final String SERIALIZED_NAME_SESSION_TOKEN = "session_token";
+  @SerializedName(SERIALIZED_NAME_SESSION_TOKEN)
+  @javax.annotation.Nullable
+  private String sessionToken;
+
   public AWSPayload() {
   }
+
+  public AWSPayload awsTargetId(@javax.annotation.Nullable Long awsTargetId) {
+    this.awsTargetId = awsTargetId;
+    return this;
+  }
+
+  /**
+   * Get awsTargetId
+   * @return awsTargetId
+   */
+  @javax.annotation.Nullable
+  public Long getAwsTargetId() {
+    return awsTargetId;
+  }
+
+  public void setAwsTargetId(@javax.annotation.Nullable Long awsTargetId) {
+    this.awsTargetId = awsTargetId;
+  }
+
 
   public AWSPayload key(@javax.annotation.Nullable String key) {
     this.key = key;
@@ -125,6 +154,25 @@ public class AWSPayload {
   }
 
 
+  public AWSPayload sessionToken(@javax.annotation.Nullable String sessionToken) {
+    this.sessionToken = sessionToken;
+    return this;
+  }
+
+  /**
+   * SessionToken is filled only at run time, from the target; a request that sets it is refused
+   * @return sessionToken
+   */
+  @javax.annotation.Nullable
+  public String getSessionToken() {
+    return sessionToken;
+  }
+
+  public void setSessionToken(@javax.annotation.Nullable String sessionToken) {
+    this.sessionToken = sessionToken;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -135,23 +183,27 @@ public class AWSPayload {
       return false;
     }
     AWSPayload awSPayload = (AWSPayload) o;
-    return Objects.equals(this.key, awSPayload.key) &&
+    return Objects.equals(this.awsTargetId, awSPayload.awsTargetId) &&
+        Objects.equals(this.key, awSPayload.key) &&
         Objects.equals(this.region, awSPayload.region) &&
-        Objects.equals(this.secret, awSPayload.secret);
+        Objects.equals(this.secret, awSPayload.secret) &&
+        Objects.equals(this.sessionToken, awSPayload.sessionToken);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, region, secret);
+    return Objects.hash(awsTargetId, key, region, secret, sessionToken);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AWSPayload {\n");
+    sb.append("    awsTargetId: ").append(toIndentedString(awsTargetId)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    region: ").append(toIndentedString(region)).append("\n");
     sb.append("    secret: ").append(toIndentedString(secret)).append("\n");
+    sb.append("    sessionToken: ").append(toIndentedString(sessionToken)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -170,7 +222,7 @@ public class AWSPayload {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("key", "region", "secret"));
+    openapiFields = new HashSet<String>(Arrays.asList("aws_target_id", "key", "region", "secret", "session_token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -205,6 +257,9 @@ public class AWSPayload {
       }
       if ((jsonObj.get("secret") != null && !jsonObj.get("secret").isJsonNull()) && !jsonObj.get("secret").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `secret` to be a primitive type in the JSON string but got `%s`", jsonObj.get("secret").toString()));
+      }
+      if ((jsonObj.get("session_token") != null && !jsonObj.get("session_token").isJsonNull()) && !jsonObj.get("session_token").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `session_token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("session_token").toString()));
       }
   }
 

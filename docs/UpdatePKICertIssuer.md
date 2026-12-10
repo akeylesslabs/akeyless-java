@@ -27,7 +27,7 @@
 |**criticalKeyUsage** | **String** | Mark key usage as critical [true/false] |  [optional] |
 |**deleteProtection** | **String** | Protection from accidental deletion of this object [true/false] |  [optional] |
 |**description** | **String** | Description of the object |  [optional] |
-|**destinationPath** | **String** | A path in which to save generated certificates |  [optional] |
+|**destinationPath** | **String** | A path in which to save generated certificates. SCEP-issued certificates are never stored. |  [optional] |
 |**disableWildcards** | **Boolean** | If set, generation of wildcard certificates will be disabled. |  [optional] |
 |**enableAcme** | **Boolean** | If set, the cert issuer will support the acme protocol |  [optional] |
 |**enableScep** | **Boolean** | If set, the cert issuer will support the scep protocol |  [optional] |
@@ -51,8 +51,10 @@
 |**protectCertificates** | **Boolean** | Whether to protect generated certificates from deletion |  [optional] |
 |**province** | **String** | A comma-separated list of provinces that will be set in the issued certificate |  [optional] |
 |**rmTag** | **List&lt;String&gt;** | List of the existent tags that will be removed from this item |  [optional] |
-|**scepChallengeType** | **String** | SCEP challenge type. Only static is supported in this stage |  [optional] |
+|**scepAzureTarget** | **String** | Existing Azure target to associate in dynamic mode |  [optional] |
+|**scepChallengeType** | **String** | SCEP challenge type. Supported values: static and dynamic |  [optional] |
 |**scepPassword** | **String** | SCEP static challenge password. Request-only; never returned by Describe |  [optional] |
+|**scepRaKeyName** | **String** | SCEP RA key name (intune mode only) |  [optional] |
 |**scheduledRenew** | **Long** | Number of days before expiration to renew certificates |  [optional] |
 |**serverFlag** | **Boolean** | If set, certificates will be flagged for server auth use |  [optional] |
 |**signerKeyName** | **String** | A key to sign the certificate with, required in Private CA mode |  [optional] |

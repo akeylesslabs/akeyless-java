@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class DockerhubTargetDetails {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
+
   public static final String SERIALIZED_NAME_PASSWORD = "password";
   @SerializedName(SERIALIZED_NAME_PASSWORD)
   @javax.annotation.Nullable
@@ -62,6 +69,33 @@ public class DockerhubTargetDetails {
 
   public DockerhubTargetDetails() {
   }
+
+  public DockerhubTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public DockerhubTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+  }
+
 
   public DockerhubTargetDetails password(@javax.annotation.Nullable String password) {
     this.password = password;
@@ -111,19 +145,21 @@ public class DockerhubTargetDetails {
       return false;
     }
     DockerhubTargetDetails dockerhubTargetDetails = (DockerhubTargetDetails) o;
-    return Objects.equals(this.password, dockerhubTargetDetails.password) &&
+    return Objects.equals(this.customFields, dockerhubTargetDetails.customFields) &&
+        Objects.equals(this.password, dockerhubTargetDetails.password) &&
         Objects.equals(this.userName, dockerhubTargetDetails.userName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(password, userName);
+    return Objects.hash(customFields, password, userName);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class DockerhubTargetDetails {\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
     sb.append("    userName: ").append(toIndentedString(userName)).append("\n");
     sb.append("}");
@@ -144,7 +180,7 @@ public class DockerhubTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("password", "user_name"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom_fields", "password", "user_name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

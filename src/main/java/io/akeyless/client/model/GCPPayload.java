@@ -55,6 +55,11 @@ public class GCPPayload {
   @javax.annotation.Nullable
   private String gcpCredentialsJson;
 
+  public static final String SERIALIZED_NAME_GCP_TARGET_ID = "gcp_target_id";
+  @SerializedName(SERIALIZED_NAME_GCP_TARGET_ID)
+  @javax.annotation.Nullable
+  private Long gcpTargetId;
+
   public static final String SERIALIZED_NAME_PROJECT_ID = "project_id";
   @SerializedName(SERIALIZED_NAME_PROJECT_ID)
   @javax.annotation.Nullable
@@ -84,6 +89,25 @@ public class GCPPayload {
 
   public void setGcpCredentialsJson(@javax.annotation.Nullable String gcpCredentialsJson) {
     this.gcpCredentialsJson = gcpCredentialsJson;
+  }
+
+
+  public GCPPayload gcpTargetId(@javax.annotation.Nullable Long gcpTargetId) {
+    this.gcpTargetId = gcpTargetId;
+    return this;
+  }
+
+  /**
+   * Get gcpTargetId
+   * @return gcpTargetId
+   */
+  @javax.annotation.Nullable
+  public Long getGcpTargetId() {
+    return gcpTargetId;
+  }
+
+  public void setGcpTargetId(@javax.annotation.Nullable Long gcpTargetId) {
+    this.gcpTargetId = gcpTargetId;
   }
 
 
@@ -136,13 +160,14 @@ public class GCPPayload {
     }
     GCPPayload gcPPayload = (GCPPayload) o;
     return Objects.equals(this.gcpCredentialsJson, gcPPayload.gcpCredentialsJson) &&
+        Objects.equals(this.gcpTargetId, gcPPayload.gcpTargetId) &&
         Objects.equals(this.projectId, gcPPayload.projectId) &&
         Objects.equals(this.useGwCloudIdentity, gcPPayload.useGwCloudIdentity);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(gcpCredentialsJson, projectId, useGwCloudIdentity);
+    return Objects.hash(gcpCredentialsJson, gcpTargetId, projectId, useGwCloudIdentity);
   }
 
   @Override
@@ -150,6 +175,7 @@ public class GCPPayload {
     StringBuilder sb = new StringBuilder();
     sb.append("class GCPPayload {\n");
     sb.append("    gcpCredentialsJson: ").append(toIndentedString(gcpCredentialsJson)).append("\n");
+    sb.append("    gcpTargetId: ").append(toIndentedString(gcpTargetId)).append("\n");
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    useGwCloudIdentity: ").append(toIndentedString(useGwCloudIdentity)).append("\n");
     sb.append("}");
@@ -170,7 +196,7 @@ public class GCPPayload {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("gcp_credentials_json", "project_id", "use_gw_cloud_identity"));
+    openapiFields = new HashSet<String>(Arrays.asList("gcp_credentials_json", "gcp_target_id", "project_id", "use_gw_cloud_identity"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

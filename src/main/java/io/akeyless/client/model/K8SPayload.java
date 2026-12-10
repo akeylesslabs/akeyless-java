@@ -67,6 +67,11 @@ public class K8SPayload {
   @javax.annotation.Nullable
   private List<Integer> clientKey = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_K8S_TARGET_ID = "k8s_target_id";
+  @SerializedName(SERIALIZED_NAME_K8S_TARGET_ID)
+  @javax.annotation.Nullable
+  private Long k8sTargetId;
+
   public static final String SERIALIZED_NAME_NAMESPACE = "namespace";
   @SerializedName(SERIALIZED_NAME_NAMESPACE)
   @javax.annotation.Nullable
@@ -178,6 +183,25 @@ public class K8SPayload {
 
   public void setClientKey(@javax.annotation.Nullable List<Integer> clientKey) {
     this.clientKey = clientKey;
+  }
+
+
+  public K8SPayload k8sTargetId(@javax.annotation.Nullable Long k8sTargetId) {
+    this.k8sTargetId = k8sTargetId;
+    return this;
+  }
+
+  /**
+   * Get k8sTargetId
+   * @return k8sTargetId
+   */
+  @javax.annotation.Nullable
+  public Long getK8sTargetId() {
+    return k8sTargetId;
+  }
+
+  public void setK8sTargetId(@javax.annotation.Nullable Long k8sTargetId) {
+    this.k8sTargetId = k8sTargetId;
   }
 
 
@@ -308,6 +332,7 @@ public class K8SPayload {
     return Objects.equals(this.ca, k8SPayload.ca) &&
         Objects.equals(this.clientCert, k8SPayload.clientCert) &&
         Objects.equals(this.clientKey, k8SPayload.clientKey) &&
+        Objects.equals(this.k8sTargetId, k8SPayload.k8sTargetId) &&
         Objects.equals(this.namespace, k8SPayload.namespace) &&
         Objects.equals(this.password, k8SPayload.password) &&
         Objects.equals(this.server, k8SPayload.server) &&
@@ -318,7 +343,7 @@ public class K8SPayload {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ca, clientCert, clientKey, namespace, password, server, skipSystem, token, username);
+    return Objects.hash(ca, clientCert, clientKey, k8sTargetId, namespace, password, server, skipSystem, token, username);
   }
 
   @Override
@@ -328,6 +353,7 @@ public class K8SPayload {
     sb.append("    ca: ").append(toIndentedString(ca)).append("\n");
     sb.append("    clientCert: ").append(toIndentedString(clientCert)).append("\n");
     sb.append("    clientKey: ").append(toIndentedString(clientKey)).append("\n");
+    sb.append("    k8sTargetId: ").append(toIndentedString(k8sTargetId)).append("\n");
     sb.append("    namespace: ").append(toIndentedString(namespace)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
     sb.append("    server: ").append(toIndentedString(server)).append("\n");
@@ -352,7 +378,7 @@ public class K8SPayload {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("ca", "client_cert", "client_key", "namespace", "password", "server", "skip_system", "token", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("ca", "client_cert", "client_key", "k8s_target_id", "namespace", "password", "server", "skip_system", "token", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

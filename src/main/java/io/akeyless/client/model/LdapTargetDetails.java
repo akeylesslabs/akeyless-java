@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class LdapTargetDetails {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
+
   public static final String SERIALIZED_NAME_IMPLEMENTATION_TYPE = "implementation_type";
   @SerializedName(SERIALIZED_NAME_IMPLEMENTATION_TYPE)
   @javax.annotation.Nullable
@@ -92,6 +99,33 @@ public class LdapTargetDetails {
 
   public LdapTargetDetails() {
   }
+
+  public LdapTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public LdapTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+  }
+
 
   public LdapTargetDetails implementationType(@javax.annotation.Nullable String implementationType) {
     this.implementationType = implementationType;
@@ -255,7 +289,8 @@ public class LdapTargetDetails {
       return false;
     }
     LdapTargetDetails ldapTargetDetails = (LdapTargetDetails) o;
-    return Objects.equals(this.implementationType, ldapTargetDetails.implementationType) &&
+    return Objects.equals(this.customFields, ldapTargetDetails.customFields) &&
+        Objects.equals(this.implementationType, ldapTargetDetails.implementationType) &&
         Objects.equals(this.ldapAudience, ldapTargetDetails.ldapAudience) &&
         Objects.equals(this.ldapBindDn, ldapTargetDetails.ldapBindDn) &&
         Objects.equals(this.ldapBindPassword, ldapTargetDetails.ldapBindPassword) &&
@@ -267,13 +302,14 @@ public class LdapTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(implementationType, ldapAudience, ldapBindDn, ldapBindPassword, ldapCertificate, ldapTokenExpiration, ldapUrl, ldapUsername);
+    return Objects.hash(customFields, implementationType, ldapAudience, ldapBindDn, ldapBindPassword, ldapCertificate, ldapTokenExpiration, ldapUrl, ldapUsername);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LdapTargetDetails {\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    implementationType: ").append(toIndentedString(implementationType)).append("\n");
     sb.append("    ldapAudience: ").append(toIndentedString(ldapAudience)).append("\n");
     sb.append("    ldapBindDn: ").append(toIndentedString(ldapBindDn)).append("\n");
@@ -300,7 +336,7 @@ public class LdapTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("implementation_type", "ldap_audience", "ldap_bind_dn", "ldap_bind_password", "ldap_certificate", "ldap_token_expiration", "ldap_url", "ldap_username"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom_fields", "implementation_type", "ldap_audience", "ldap_bind_dn", "ldap_bind_password", "ldap_certificate", "ldap_token_expiration", "ldap_url", "ldap_username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

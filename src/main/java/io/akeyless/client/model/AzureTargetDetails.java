@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -95,6 +97,11 @@ public class AzureTargetDetails {
   @SerializedName(SERIALIZED_NAME_CONNECTION_TYPE)
   @javax.annotation.Nullable
   private String connectionType;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
 
   public static final String SERIALIZED_NAME_EXPIRATION_DATE = "expiration_date";
   @SerializedName(SERIALIZED_NAME_EXPIRATION_DATE)
@@ -285,6 +292,33 @@ public class AzureTargetDetails {
   }
 
 
+  public AzureTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public AzureTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+  }
+
+
   public AzureTargetDetails expirationDate(@javax.annotation.Nullable OffsetDateTime expirationDate) {
     this.expirationDate = expirationDate;
     return this;
@@ -361,6 +395,7 @@ public class AzureTargetDetails {
         Objects.equals(this.azureTenantId, azureTargetDetails.azureTenantId) &&
         Objects.equals(this.azureUsername, azureTargetDetails.azureUsername) &&
         Objects.equals(this.connectionType, azureTargetDetails.connectionType) &&
+        Objects.equals(this.customFields, azureTargetDetails.customFields) &&
         Objects.equals(this.expirationDate, azureTargetDetails.expirationDate) &&
         Objects.equals(this.graceRotatedSecretKey, azureTargetDetails.graceRotatedSecretKey) &&
         Objects.equals(this.useGwCloudIdentity, azureTargetDetails.useGwCloudIdentity);
@@ -368,7 +403,7 @@ public class AzureTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(azureClientId, azureClientSecret, azureCloud, azureResourceGroupName, azureResourceName, azureSubscriptionId, azureTenantId, azureUsername, connectionType, expirationDate, graceRotatedSecretKey, useGwCloudIdentity);
+    return Objects.hash(azureClientId, azureClientSecret, azureCloud, azureResourceGroupName, azureResourceName, azureSubscriptionId, azureTenantId, azureUsername, connectionType, customFields, expirationDate, graceRotatedSecretKey, useGwCloudIdentity);
   }
 
   @Override
@@ -384,6 +419,7 @@ public class AzureTargetDetails {
     sb.append("    azureTenantId: ").append(toIndentedString(azureTenantId)).append("\n");
     sb.append("    azureUsername: ").append(toIndentedString(azureUsername)).append("\n");
     sb.append("    connectionType: ").append(toIndentedString(connectionType)).append("\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     sb.append("    graceRotatedSecretKey: ").append(toIndentedString(graceRotatedSecretKey)).append("\n");
     sb.append("    useGwCloudIdentity: ").append(toIndentedString(useGwCloudIdentity)).append("\n");
@@ -405,7 +441,7 @@ public class AzureTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("azure_client_id", "azure_client_secret", "azure_cloud", "azure_resource_group_name", "azure_resource_name", "azure_subscription_id", "azure_tenant_id", "azure_username", "connection_type", "expiration_date", "grace_rotated_secret_key", "use_gw_cloud_identity"));
+    openapiFields = new HashSet<String>(Arrays.asList("azure_client_id", "azure_client_secret", "azure_cloud", "azure_resource_group_name", "azure_resource_name", "azure_subscription_id", "azure_tenant_id", "azure_username", "connection_type", "custom_fields", "expiration_date", "grace_rotated_secret_key", "use_gw_cloud_identity"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

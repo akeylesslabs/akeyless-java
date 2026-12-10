@@ -27,6 +27,7 @@ DbTargetDetails
 |**dbTenantId** | **String** |  |  [optional] |
 |**dbUserName** | **String** |  |  [optional] |
 |**enableMtls** | **Boolean** | (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB |  [optional] |
+|**oracleStandbyDetails** | [**OracleStandbyDetails**](OracleStandbyDetails.md) |  |  [optional] |
 |**oracleWalletDetails** | [**WalletDetails**](WalletDetails.md) |  |  [optional] |
 |**sfAccount** | **String** |  |  [optional] |
 |**skipServerNameValidation** | **String** | (Optional) SkipServerNameValidation disables server name verification while still validating the certificate chain. Postgres treats empty as legacy \&quot;skip hostname validation\&quot;; MySQL treats empty as false. |  [optional] |

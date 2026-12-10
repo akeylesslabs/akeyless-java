@@ -46,15 +46,10 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * GenerateIntermediateCAOutput
+ * The SCEP URL is not returned: build it as &lt;device-reachable Gateway URL&gt;/scep/&lt;issuer_display_id&gt;.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GenerateIntermediateCAOutput {
-  public static final String SERIALIZED_NAME_CERTIFICATE_NAME = "certificate_name";
-  @SerializedName(SERIALIZED_NAME_CERTIFICATE_NAME)
-  @javax.annotation.Nullable
-  private String certificateName;
-
   public static final String SERIALIZED_NAME_ISSUER_DISPLAY_ID = "issuer_display_id";
   @SerializedName(SERIALIZED_NAME_ISSUER_DISPLAY_ID)
   @javax.annotation.Nullable
@@ -70,32 +65,13 @@ public class GenerateIntermediateCAOutput {
   @javax.annotation.Nullable
   private String keyName;
 
-  public static final String SERIALIZED_NAME_SCEP_URL = "scep_url";
-  @SerializedName(SERIALIZED_NAME_SCEP_URL)
+  public static final String SERIALIZED_NAME_RA_KEY_NAME = "ra_key_name";
+  @SerializedName(SERIALIZED_NAME_RA_KEY_NAME)
   @javax.annotation.Nullable
-  private String scepUrl;
+  private String raKeyName;
 
   public GenerateIntermediateCAOutput() {
   }
-
-  public GenerateIntermediateCAOutput certificateName(@javax.annotation.Nullable String certificateName) {
-    this.certificateName = certificateName;
-    return this;
-  }
-
-  /**
-   * Get certificateName
-   * @return certificateName
-   */
-  @javax.annotation.Nullable
-  public String getCertificateName() {
-    return certificateName;
-  }
-
-  public void setCertificateName(@javax.annotation.Nullable String certificateName) {
-    this.certificateName = certificateName;
-  }
-
 
   public GenerateIntermediateCAOutput issuerDisplayId(@javax.annotation.Nullable String issuerDisplayId) {
     this.issuerDisplayId = issuerDisplayId;
@@ -154,22 +130,22 @@ public class GenerateIntermediateCAOutput {
   }
 
 
-  public GenerateIntermediateCAOutput scepUrl(@javax.annotation.Nullable String scepUrl) {
-    this.scepUrl = scepUrl;
+  public GenerateIntermediateCAOutput raKeyName(@javax.annotation.Nullable String raKeyName) {
+    this.raKeyName = raKeyName;
     return this;
   }
 
   /**
-   * Get scepUrl
-   * @return scepUrl
+   * Get raKeyName
+   * @return raKeyName
    */
   @javax.annotation.Nullable
-  public String getScepUrl() {
-    return scepUrl;
+  public String getRaKeyName() {
+    return raKeyName;
   }
 
-  public void setScepUrl(@javax.annotation.Nullable String scepUrl) {
-    this.scepUrl = scepUrl;
+  public void setRaKeyName(@javax.annotation.Nullable String raKeyName) {
+    this.raKeyName = raKeyName;
   }
 
 
@@ -183,27 +159,25 @@ public class GenerateIntermediateCAOutput {
       return false;
     }
     GenerateIntermediateCAOutput generateIntermediateCAOutput = (GenerateIntermediateCAOutput) o;
-    return Objects.equals(this.certificateName, generateIntermediateCAOutput.certificateName) &&
-        Objects.equals(this.issuerDisplayId, generateIntermediateCAOutput.issuerDisplayId) &&
+    return Objects.equals(this.issuerDisplayId, generateIntermediateCAOutput.issuerDisplayId) &&
         Objects.equals(this.issuerName, generateIntermediateCAOutput.issuerName) &&
         Objects.equals(this.keyName, generateIntermediateCAOutput.keyName) &&
-        Objects.equals(this.scepUrl, generateIntermediateCAOutput.scepUrl);
+        Objects.equals(this.raKeyName, generateIntermediateCAOutput.raKeyName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(certificateName, issuerDisplayId, issuerName, keyName, scepUrl);
+    return Objects.hash(issuerDisplayId, issuerName, keyName, raKeyName);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GenerateIntermediateCAOutput {\n");
-    sb.append("    certificateName: ").append(toIndentedString(certificateName)).append("\n");
     sb.append("    issuerDisplayId: ").append(toIndentedString(issuerDisplayId)).append("\n");
     sb.append("    issuerName: ").append(toIndentedString(issuerName)).append("\n");
     sb.append("    keyName: ").append(toIndentedString(keyName)).append("\n");
-    sb.append("    scepUrl: ").append(toIndentedString(scepUrl)).append("\n");
+    sb.append("    raKeyName: ").append(toIndentedString(raKeyName)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -222,7 +196,7 @@ public class GenerateIntermediateCAOutput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("certificate_name", "issuer_display_id", "issuer_name", "key_name", "scep_url"));
+    openapiFields = new HashSet<String>(Arrays.asList("issuer_display_id", "issuer_name", "key_name", "ra_key_name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -249,9 +223,6 @@ public class GenerateIntermediateCAOutput {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("certificate_name") != null && !jsonObj.get("certificate_name").isJsonNull()) && !jsonObj.get("certificate_name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `certificate_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("certificate_name").toString()));
-      }
       if ((jsonObj.get("issuer_display_id") != null && !jsonObj.get("issuer_display_id").isJsonNull()) && !jsonObj.get("issuer_display_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `issuer_display_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("issuer_display_id").toString()));
       }
@@ -261,8 +232,8 @@ public class GenerateIntermediateCAOutput {
       if ((jsonObj.get("key_name") != null && !jsonObj.get("key_name").isJsonNull()) && !jsonObj.get("key_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `key_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("key_name").toString()));
       }
-      if ((jsonObj.get("scep_url") != null && !jsonObj.get("scep_url").isJsonNull()) && !jsonObj.get("scep_url").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scep_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scep_url").toString()));
+      if ((jsonObj.get("ra_key_name") != null && !jsonObj.get("ra_key_name").isJsonNull()) && !jsonObj.get("ra_key_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ra_key_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ra_key_name").toString()));
       }
   }
 

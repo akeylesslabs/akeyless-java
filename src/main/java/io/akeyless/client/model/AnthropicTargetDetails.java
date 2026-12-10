@@ -60,6 +60,11 @@ public class AnthropicTargetDetails {
   @javax.annotation.Nullable
   private String apiKey;
 
+  public static final String SERIALIZED_NAME_COMPLIANCE_KEY = "compliance_key";
+  @SerializedName(SERIALIZED_NAME_COMPLIANCE_KEY)
+  @javax.annotation.Nullable
+  private String complianceKey;
+
   public static final String SERIALIZED_NAME_USE_GW_CLOUD_IDENTITY = "use_gw_cloud_identity";
   @SerializedName(SERIALIZED_NAME_USE_GW_CLOUD_IDENTITY)
   @javax.annotation.Nullable
@@ -136,6 +141,25 @@ public class AnthropicTargetDetails {
   }
 
 
+  public AnthropicTargetDetails complianceKey(@javax.annotation.Nullable String complianceKey) {
+    this.complianceKey = complianceKey;
+    return this;
+  }
+
+  /**
+   * ComplianceKey is an optional Compliance key (sk-ant-api01-...) created in claude.ai &gt; Organization settings &gt; API. It is a second credential next to the API key or the Gateway Cloud Identity, never a replacement: the ISI scanner reads the Compliance API with it. Allowed in both credential modes.
+   * @return complianceKey
+   */
+  @javax.annotation.Nullable
+  public String getComplianceKey() {
+    return complianceKey;
+  }
+
+  public void setComplianceKey(@javax.annotation.Nullable String complianceKey) {
+    this.complianceKey = complianceKey;
+  }
+
+
   public AnthropicTargetDetails useGwCloudIdentity(@javax.annotation.Nullable Boolean useGwCloudIdentity) {
     this.useGwCloudIdentity = useGwCloudIdentity;
     return this;
@@ -199,7 +223,7 @@ public class AnthropicTargetDetails {
   }
 
   /**
-   * WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
+   * WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), kubernetes (TokenRequest for the Gateway&#39;s own service account), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
    * @return wifIdentityTokenSource
    */
   @javax.annotation.Nullable
@@ -281,6 +305,7 @@ public class AnthropicTargetDetails {
     AnthropicTargetDetails anthropicTargetDetails = (AnthropicTargetDetails) o;
     return Objects.equals(this.anthropicUrl, anthropicTargetDetails.anthropicUrl) &&
         Objects.equals(this.apiKey, anthropicTargetDetails.apiKey) &&
+        Objects.equals(this.complianceKey, anthropicTargetDetails.complianceKey) &&
         Objects.equals(this.useGwCloudIdentity, anthropicTargetDetails.useGwCloudIdentity) &&
         Objects.equals(this.wifAzureAudience, anthropicTargetDetails.wifAzureAudience) &&
         Objects.equals(this.wifFederationRuleId, anthropicTargetDetails.wifFederationRuleId) &&
@@ -292,7 +317,7 @@ public class AnthropicTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(anthropicUrl, apiKey, useGwCloudIdentity, wifAzureAudience, wifFederationRuleId, wifIdentityTokenSource, wifOrganizationId, wifServiceAccountId, wifWorkspaceId);
+    return Objects.hash(anthropicUrl, apiKey, complianceKey, useGwCloudIdentity, wifAzureAudience, wifFederationRuleId, wifIdentityTokenSource, wifOrganizationId, wifServiceAccountId, wifWorkspaceId);
   }
 
   @Override
@@ -301,6 +326,7 @@ public class AnthropicTargetDetails {
     sb.append("class AnthropicTargetDetails {\n");
     sb.append("    anthropicUrl: ").append(toIndentedString(anthropicUrl)).append("\n");
     sb.append("    apiKey: ").append(toIndentedString(apiKey)).append("\n");
+    sb.append("    complianceKey: ").append(toIndentedString(complianceKey)).append("\n");
     sb.append("    useGwCloudIdentity: ").append(toIndentedString(useGwCloudIdentity)).append("\n");
     sb.append("    wifAzureAudience: ").append(toIndentedString(wifAzureAudience)).append("\n");
     sb.append("    wifFederationRuleId: ").append(toIndentedString(wifFederationRuleId)).append("\n");
@@ -326,7 +352,7 @@ public class AnthropicTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("anthropic_url", "api_key", "use_gw_cloud_identity", "wif_azure_audience", "wif_federation_rule_id", "wif_identity_token_source", "wif_organization_id", "wif_service_account_id", "wif_workspace_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("anthropic_url", "api_key", "compliance_key", "use_gw_cloud_identity", "wif_azure_audience", "wif_federation_rule_id", "wif_identity_token_source", "wif_organization_id", "wif_service_account_id", "wif_workspace_id"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -358,6 +384,9 @@ public class AnthropicTargetDetails {
       }
       if ((jsonObj.get("api_key") != null && !jsonObj.get("api_key").isJsonNull()) && !jsonObj.get("api_key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `api_key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("api_key").toString()));
+      }
+      if ((jsonObj.get("compliance_key") != null && !jsonObj.get("compliance_key").isJsonNull()) && !jsonObj.get("compliance_key").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `compliance_key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("compliance_key").toString()));
       }
       if ((jsonObj.get("wif_azure_audience") != null && !jsonObj.get("wif_azure_audience").isJsonNull()) && !jsonObj.get("wif_azure_audience").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `wif_azure_audience` to be a primitive type in the JSON string but got `%s`", jsonObj.get("wif_azure_audience").toString()));

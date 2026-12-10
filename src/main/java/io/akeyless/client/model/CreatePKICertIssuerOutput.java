@@ -55,6 +55,11 @@ public class CreatePKICertIssuerOutput {
   @javax.annotation.Nullable
   private String name;
 
+  public static final String SERIALIZED_NAME_RA_KEY_NAME = "ra_key_name";
+  @SerializedName(SERIALIZED_NAME_RA_KEY_NAME)
+  @javax.annotation.Nullable
+  private String raKeyName;
+
   public CreatePKICertIssuerOutput() {
   }
 
@@ -77,6 +82,25 @@ public class CreatePKICertIssuerOutput {
   }
 
 
+  public CreatePKICertIssuerOutput raKeyName(@javax.annotation.Nullable String raKeyName) {
+    this.raKeyName = raKeyName;
+    return this;
+  }
+
+  /**
+   * Get raKeyName
+   * @return raKeyName
+   */
+  @javax.annotation.Nullable
+  public String getRaKeyName() {
+    return raKeyName;
+  }
+
+  public void setRaKeyName(@javax.annotation.Nullable String raKeyName) {
+    this.raKeyName = raKeyName;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -87,12 +111,13 @@ public class CreatePKICertIssuerOutput {
       return false;
     }
     CreatePKICertIssuerOutput createPKICertIssuerOutput = (CreatePKICertIssuerOutput) o;
-    return Objects.equals(this.name, createPKICertIssuerOutput.name);
+    return Objects.equals(this.name, createPKICertIssuerOutput.name) &&
+        Objects.equals(this.raKeyName, createPKICertIssuerOutput.raKeyName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    return Objects.hash(name, raKeyName);
   }
 
   @Override
@@ -100,6 +125,7 @@ public class CreatePKICertIssuerOutput {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreatePKICertIssuerOutput {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    raKeyName: ").append(toIndentedString(raKeyName)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -118,7 +144,7 @@ public class CreatePKICertIssuerOutput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "ra_key_name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -147,6 +173,9 @@ public class CreatePKICertIssuerOutput {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if ((jsonObj.get("ra_key_name") != null && !jsonObj.get("ra_key_name").isJsonNull()) && !jsonObj.get("ra_key_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ra_key_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ra_key_name").toString()));
       }
   }
 

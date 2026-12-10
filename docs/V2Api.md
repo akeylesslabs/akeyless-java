@@ -9,6 +9,9 @@ All URIs are relative to *https://api.akeyless.io*
 | [**accountCustomFieldGet**](V2Api.md#accountCustomFieldGet) | **POST** /account-custom-field-get | Get an account custom field by ID. |
 | [**accountCustomFieldList**](V2Api.md#accountCustomFieldList) | **POST** /account-custom-field-list | List all account custom fields. |
 | [**accountCustomFieldUpdate**](V2Api.md#accountCustomFieldUpdate) | **POST** /account-custom-field-update | Update a custom field. |
+| [**aiConnectorAdd**](V2Api.md#aiConnectorAdd) | **POST** /ai-connector-add |  |
+| [**aiConnectorList**](V2Api.md#aiConnectorList) | **POST** /ai-connector-list |  |
+| [**aiConnectorRemove**](V2Api.md#aiConnectorRemove) | **POST** /ai-connector-remove |  |
 | [**aliasDetails**](V2Api.md#aliasDetails) | **POST** /alias-details |  |
 | [**assocRoleAuthMethod**](V2Api.md#assocRoleAuthMethod) | **POST** /assoc-role-am |  |
 | [**assocTargetItem**](V2Api.md#assocTargetItem) | **POST** /assoc-target-item |  |
@@ -520,6 +523,7 @@ All URIs are relative to *https://api.akeyless.io*
 | [**targetCreateF5BigIp**](V2Api.md#targetCreateF5BigIp) | **POST** /target-create-f5-big-ip |  |
 | [**targetCreateGcp**](V2Api.md#targetCreateGcp) | **POST** /target-create-gcp |  |
 | [**targetCreateGemini**](V2Api.md#targetCreateGemini) | **POST** /target-create-gemini |  |
+| [**targetCreateGenericACME**](V2Api.md#targetCreateGenericACME) | **POST** /target-create-acme |  |
 | [**targetCreateGithub**](V2Api.md#targetCreateGithub) | **POST** /target-create-github |  |
 | [**targetCreateGitlab**](V2Api.md#targetCreateGitlab) | **POST** /target-create-gitlab |  |
 | [**targetCreateGke**](V2Api.md#targetCreateGke) | **POST** /target-create-gke |  |
@@ -567,6 +571,7 @@ All URIs are relative to *https://api.akeyless.io*
 | [**targetUpdateF5BigIp**](V2Api.md#targetUpdateF5BigIp) | **POST** /target-update-f5-big-ip |  |
 | [**targetUpdateGcp**](V2Api.md#targetUpdateGcp) | **POST** /target-update-gcp |  |
 | [**targetUpdateGemini**](V2Api.md#targetUpdateGemini) | **POST** /target-update-gemini |  |
+| [**targetUpdateGenericACME**](V2Api.md#targetUpdateGenericACME) | **POST** /target-update-acme |  |
 | [**targetUpdateGithub**](V2Api.md#targetUpdateGithub) | **POST** /target-update-github |  |
 | [**targetUpdateGitlab**](V2Api.md#targetUpdateGitlab) | **POST** /target-update-gitlab |  |
 | [**targetUpdateGke**](V2Api.md#targetUpdateGke) | **POST** /target-update-gke |  |
@@ -987,6 +992,189 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | accountCustomFieldUpdateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAdd"></a>
+# **aiConnectorAdd**
+> AIConnectorOutput aiConnectorAdd(aiConnectorAdd)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAdd aiConnectorAdd = new AiConnectorAdd(); // AiConnectorAdd | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAdd(aiConnectorAdd);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAdd");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAdd** | [**AiConnectorAdd**](AiConnectorAdd.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorList"></a>
+# **aiConnectorList**
+> ListItemsInPathOutput aiConnectorList(aiConnectorList)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorList aiConnectorList = new AiConnectorList(); // AiConnectorList | 
+    try {
+      ListItemsInPathOutput result = apiInstance.aiConnectorList(aiConnectorList);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorList");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorList** | [**AiConnectorList**](AiConnectorList.md)|  | |
+
+### Return type
+
+[**ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorRemove"></a>
+# **aiConnectorRemove**
+> AIConnectorOutput aiConnectorRemove(aiConnectorRemove)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorRemove aiConnectorRemove = new AiConnectorRemove(); // AiConnectorRemove | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorRemove(aiConnectorRemove);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorRemove");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorRemove** | [**AiConnectorRemove**](AiConnectorRemove.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
 | **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
 
 <a id="aliasDetails"></a>
@@ -32148,6 +32336,67 @@ No authorization required
 | **201** | targetCreateGeminiResponse wraps response body. |  -  |
 | **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
 
+<a id="targetCreateGenericACME"></a>
+# **targetCreateGenericACME**
+> TargetCreateOutput targetCreateGenericACME(targetCreateGenericACME)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    TargetCreateGenericACME targetCreateGenericACME = new TargetCreateGenericACME(); // TargetCreateGenericACME | 
+    try {
+      TargetCreateOutput result = apiInstance.targetCreateGenericACME(targetCreateGenericACME);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#targetCreateGenericACME");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **targetCreateGenericACME** | [**TargetCreateGenericACME**](TargetCreateGenericACME.md)|  | |
+
+### Return type
+
+[**TargetCreateOutput**](TargetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | targetCreateGenericACMEResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
 <a id="targetCreateGithub"></a>
 # **targetCreateGithub**
 > TargetCreateOutput targetCreateGithub(targetCreateGithub)
@@ -35013,6 +35262,67 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | targetUpdateGeminiResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="targetUpdateGenericACME"></a>
+# **targetUpdateGenericACME**
+> TargetUpdateOutput targetUpdateGenericACME(targetUpdateGenericACME)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    TargetUpdateGenericACME targetUpdateGenericACME = new TargetUpdateGenericACME(); // TargetUpdateGenericACME | 
+    try {
+      TargetUpdateOutput result = apiInstance.targetUpdateGenericACME(targetUpdateGenericACME);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#targetUpdateGenericACME");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **targetUpdateGenericACME** | [**TargetUpdateGenericACME**](TargetUpdateGenericACME.md)|  | |
+
+### Return type
+
+[**TargetUpdateOutput**](TargetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | targetUpdateGenericACMEResponse wraps response body. |  -  |
 | **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
 
 <a id="targetUpdateGithub"></a>

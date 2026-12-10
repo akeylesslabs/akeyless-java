@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +56,11 @@ public class CreateF5BigIpTarget {
   @SerializedName(SERIALIZED_NAME_COMMENT)
   @javax.annotation.Nullable
   private String comment;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
@@ -139,6 +146,33 @@ public class CreateF5BigIpTarget {
 
   public void setComment(@javax.annotation.Nullable String comment) {
     this.comment = comment;
+  }
+
+
+  public CreateF5BigIpTarget customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public CreateF5BigIpTarget putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -400,6 +434,7 @@ public class CreateF5BigIpTarget {
     }
     CreateF5BigIpTarget createF5BigIpTarget = (CreateF5BigIpTarget) o;
     return Objects.equals(this.comment, createF5BigIpTarget.comment) &&
+        Objects.equals(this.customField, createF5BigIpTarget.customField) &&
         Objects.equals(this.description, createF5BigIpTarget.description) &&
         Objects.equals(this.json, createF5BigIpTarget.json) &&
         Objects.equals(this.key, createF5BigIpTarget.key) &&
@@ -417,7 +452,7 @@ public class CreateF5BigIpTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(comment, description, json, key, lockOnRead, lockTtl, maxVersions, name, password, rotateOnUnlock, token, uidToken, url, username);
+    return Objects.hash(comment, customField, description, json, key, lockOnRead, lockTtl, maxVersions, name, password, rotateOnUnlock, token, uidToken, url, username);
   }
 
   @Override
@@ -425,6 +460,7 @@ public class CreateF5BigIpTarget {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateF5BigIpTarget {\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
@@ -456,7 +492,7 @@ public class CreateF5BigIpTarget {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("comment", "description", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "password", "rotate-on-unlock", "token", "uid-token", "url", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("comment", "custom-field", "description", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "password", "rotate-on-unlock", "token", "uid-token", "url", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "url", "username"));

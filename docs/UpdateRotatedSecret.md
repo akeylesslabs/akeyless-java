@@ -30,7 +30,7 @@ updateRotatedSecret is a command that updates rotated secret. [Deprecated: Use r
 |**newName** | **String** | New item name |  [optional] |
 |**newVersion** | **Boolean** | Deprecated |  [optional] |
 |**rmTag** | **List&lt;String&gt;** | List of the existent tags that will be removed from this item |  [optional] |
-|**rotateAfterDisconnect** | **String** | StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect. |  [optional] |
+|**rotateAfterDisconnect** | **String** | Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay] |  [optional] |
 |**rotateOnUnlock** | **String** | Rotate this secret after it is unlocked |  [optional] |
 |**rotatedPassword** | **String** | rotated-username password |  [optional] |
 |**rotatedUsername** | **String** | username to be rotated, if selected use-self-creds at rotator-creds-type, this username will try to rotate it&#39;s own password, if use-target-creds is selected, target credentials will be use to rotate the rotated-password |  [optional] |

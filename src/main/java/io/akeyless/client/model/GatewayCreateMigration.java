@@ -1948,7 +1948,7 @@ public class GatewayCreateMigration {
   }
 
   /**
-   * Name of existing target to use to create the migration
+   * Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
    * @return targetName
    */
   @javax.annotation.Nullable

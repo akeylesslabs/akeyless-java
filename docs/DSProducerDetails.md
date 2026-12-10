@@ -102,6 +102,7 @@
 |**clusterMode** | **Boolean** |  |  [optional] |
 |**connectionType** | **String** |  |  [optional] |
 |**createSyncUrl** | **String** |  |  [optional] |
+|**customFields** | **Map&lt;String, String&gt;** |  |  [optional] |
 |**dbClientId** | **String** |  |  [optional] |
 |**dbClientSecret** | **String** |  |  [optional] |
 |**dbHostName** | **String** |  |  [optional] |
@@ -249,6 +250,7 @@
 |**openaiUrl** | **String** |  |  [optional] |
 |**oracleCreationStatements** | **String** |  |  [optional] |
 |**oracleRevocationStatements** | **String** |  |  [optional] |
+|**oracleStandbyDetails** | [**OracleStandbyDetails**](OracleStandbyDetails.md) |  |  [optional] |
 |**oracleWalletDetails** | [**WalletDetails**](WalletDetails.md) |  |  [optional] |
 |**organizationId** | **String** |  |  [optional] |
 |**password** | **String** |  |  [optional] |

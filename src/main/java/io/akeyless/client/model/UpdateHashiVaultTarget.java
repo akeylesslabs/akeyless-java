@@ -22,7 +22,9 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,6 +54,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class UpdateHashiVaultTarget {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
+
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   @javax.annotation.Nullable
@@ -134,6 +141,33 @@ public class UpdateHashiVaultTarget {
 
   public UpdateHashiVaultTarget() {
   }
+
+  public UpdateHashiVaultTarget customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public UpdateHashiVaultTarget putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+  }
+
 
   public UpdateHashiVaultTarget description(@javax.annotation.Nullable String description) {
     this.description = description;
@@ -457,7 +491,8 @@ public class UpdateHashiVaultTarget {
       return false;
     }
     UpdateHashiVaultTarget updateHashiVaultTarget = (UpdateHashiVaultTarget) o;
-    return Objects.equals(this.description, updateHashiVaultTarget.description) &&
+    return Objects.equals(this.customField, updateHashiVaultTarget.customField) &&
+        Objects.equals(this.description, updateHashiVaultTarget.description) &&
         Objects.equals(this.hashiUrl, updateHashiVaultTarget.hashiUrl) &&
         Objects.equals(this.json, updateHashiVaultTarget.json) &&
         Objects.equals(this.keepPrevVersion, updateHashiVaultTarget.keepPrevVersion) &&
@@ -477,13 +512,14 @@ public class UpdateHashiVaultTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(description, hashiUrl, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, namespace, newName, rotateOnUnlock, token, uidToken, updateVersion, vaultToken);
+    return Objects.hash(customField, description, hashiUrl, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, namespace, newName, rotateOnUnlock, token, uidToken, updateVersion, vaultToken);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateHashiVaultTarget {\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    hashiUrl: ").append(toIndentedString(hashiUrl)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
@@ -518,7 +554,7 @@ public class UpdateHashiVaultTarget {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("description", "hashi-url", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "namespace", "new-name", "rotate-on-unlock", "token", "uid-token", "update-version", "vault-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom-field", "description", "hashi-url", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "namespace", "new-name", "rotate-on-unlock", "token", "uid-token", "update-version", "vault-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));

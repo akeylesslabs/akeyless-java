@@ -5,7 +5,9 @@ README.md
 api/openapi.yaml
 build.gradle
 build.sbt
+docs/AIConnectorOutput.md
 docs/APIKeyAccessRules.md
+docs/ARAAllowedHosts.md
 docs/AWSGatewayCloudIdentityExternalIdOpt.md
 docs/AWSIAMAccessRules.md
 docs/AWSPayload.md
@@ -31,6 +33,9 @@ docs/AdminsConfigPart.md
 docs/AerospikeTargetDetails.md
 docs/AgenticRule.md
 docs/AgenticRules.md
+docs/AiConnectorAdd.md
+docs/AiConnectorList.md
+docs/AiConnectorRemove.md
 docs/AiInsightsConfigPart.md
 docs/AiInsightsSetting.md
 docs/AiModelEntry.md
@@ -664,6 +669,7 @@ docs/GenerateCsr.md
 docs/GenerateCsrOutput.md
 docs/GenerateIntermediateCA.md
 docs/GenerateIntermediateCAOutput.md
+docs/GenericACMETargetDetails.md
 docs/GetAccountSettings.md
 docs/GetAccountSettingsCommandOutput.md
 docs/GetAnalyticsData.md
@@ -865,6 +871,7 @@ docs/OktaTargetDetails.md
 docs/OnePasswordMigration.md
 docs/OnePasswordPayload.md
 docs/OpenAITargetDetails.md
+docs/OracleStandbyDetails.md
 docs/PKICertificateIssueDetails.md
 docs/PasswordBreachInfo.md
 docs/PasswordExpirationInfo.md
@@ -1064,6 +1071,7 @@ docs/TargetCreateEks.md
 docs/TargetCreateF5BigIp.md
 docs/TargetCreateGcp.md
 docs/TargetCreateGemini.md
+docs/TargetCreateGenericACME.md
 docs/TargetCreateGithub.md
 docs/TargetCreateGitlab.md
 docs/TargetCreateGke.md
@@ -1117,6 +1125,7 @@ docs/TargetUpdateEks.md
 docs/TargetUpdateF5BigIp.md
 docs/TargetUpdateGcp.md
 docs/TargetUpdateGemini.md
+docs/TargetUpdateGenericACME.md
 docs/TargetUpdateGithub.md
 docs/TargetUpdateGitlab.md
 docs/TargetUpdateGke.md
@@ -1337,7 +1346,9 @@ src/main/java/io/akeyless/client/auth/ApiKeyAuth.java
 src/main/java/io/akeyless/client/auth/Authentication.java
 src/main/java/io/akeyless/client/auth/HttpBasicAuth.java
 src/main/java/io/akeyless/client/auth/HttpBearerAuth.java
+src/main/java/io/akeyless/client/model/AIConnectorOutput.java
 src/main/java/io/akeyless/client/model/APIKeyAccessRules.java
+src/main/java/io/akeyless/client/model/ARAAllowedHosts.java
 src/main/java/io/akeyless/client/model/AWSGatewayCloudIdentityExternalIdOpt.java
 src/main/java/io/akeyless/client/model/AWSIAMAccessRules.java
 src/main/java/io/akeyless/client/model/AWSPayload.java
@@ -1364,6 +1375,9 @@ src/main/java/io/akeyless/client/model/AdminsConfigPart.java
 src/main/java/io/akeyless/client/model/AerospikeTargetDetails.java
 src/main/java/io/akeyless/client/model/AgenticRule.java
 src/main/java/io/akeyless/client/model/AgenticRules.java
+src/main/java/io/akeyless/client/model/AiConnectorAdd.java
+src/main/java/io/akeyless/client/model/AiConnectorList.java
+src/main/java/io/akeyless/client/model/AiConnectorRemove.java
 src/main/java/io/akeyless/client/model/AiInsightsConfigPart.java
 src/main/java/io/akeyless/client/model/AiInsightsSetting.java
 src/main/java/io/akeyless/client/model/AiModelEntry.java
@@ -1997,6 +2011,7 @@ src/main/java/io/akeyless/client/model/GenerateCsr.java
 src/main/java/io/akeyless/client/model/GenerateCsrOutput.java
 src/main/java/io/akeyless/client/model/GenerateIntermediateCA.java
 src/main/java/io/akeyless/client/model/GenerateIntermediateCAOutput.java
+src/main/java/io/akeyless/client/model/GenericACMETargetDetails.java
 src/main/java/io/akeyless/client/model/GetAccountSettings.java
 src/main/java/io/akeyless/client/model/GetAccountSettingsCommandOutput.java
 src/main/java/io/akeyless/client/model/GetAnalyticsData.java
@@ -2198,6 +2213,7 @@ src/main/java/io/akeyless/client/model/OktaTargetDetails.java
 src/main/java/io/akeyless/client/model/OnePasswordMigration.java
 src/main/java/io/akeyless/client/model/OnePasswordPayload.java
 src/main/java/io/akeyless/client/model/OpenAITargetDetails.java
+src/main/java/io/akeyless/client/model/OracleStandbyDetails.java
 src/main/java/io/akeyless/client/model/PKICertificateIssueDetails.java
 src/main/java/io/akeyless/client/model/PasswordBreachInfo.java
 src/main/java/io/akeyless/client/model/PasswordExpirationInfo.java
@@ -2397,6 +2413,7 @@ src/main/java/io/akeyless/client/model/TargetCreateEks.java
 src/main/java/io/akeyless/client/model/TargetCreateF5BigIp.java
 src/main/java/io/akeyless/client/model/TargetCreateGcp.java
 src/main/java/io/akeyless/client/model/TargetCreateGemini.java
+src/main/java/io/akeyless/client/model/TargetCreateGenericACME.java
 src/main/java/io/akeyless/client/model/TargetCreateGithub.java
 src/main/java/io/akeyless/client/model/TargetCreateGitlab.java
 src/main/java/io/akeyless/client/model/TargetCreateGke.java
@@ -2450,6 +2467,7 @@ src/main/java/io/akeyless/client/model/TargetUpdateEks.java
 src/main/java/io/akeyless/client/model/TargetUpdateF5BigIp.java
 src/main/java/io/akeyless/client/model/TargetUpdateGcp.java
 src/main/java/io/akeyless/client/model/TargetUpdateGemini.java
+src/main/java/io/akeyless/client/model/TargetUpdateGenericACME.java
 src/main/java/io/akeyless/client/model/TargetUpdateGithub.java
 src/main/java/io/akeyless/client/model/TargetUpdateGitlab.java
 src/main/java/io/akeyless/client/model/TargetUpdateGke.java
@@ -2642,3 +2660,12 @@ src/main/java/io/akeyless/client/model/WindowsService.java
 src/main/java/io/akeyless/client/model/WindowsServiceAttributes.java
 src/main/java/io/akeyless/client/model/WindowsTargetDetails.java
 src/main/java/io/akeyless/client/model/ZeroSSLTargetDetails.java
+src/test/java/io/akeyless/client/model/AIConnectorOutputTest.java
+src/test/java/io/akeyless/client/model/ARAAllowedHostsTest.java
+src/test/java/io/akeyless/client/model/AiConnectorAddTest.java
+src/test/java/io/akeyless/client/model/AiConnectorListTest.java
+src/test/java/io/akeyless/client/model/AiConnectorRemoveTest.java
+src/test/java/io/akeyless/client/model/GenericACMETargetDetailsTest.java
+src/test/java/io/akeyless/client/model/OracleStandbyDetailsTest.java
+src/test/java/io/akeyless/client/model/TargetCreateGenericACMETest.java
+src/test/java/io/akeyless/client/model/TargetUpdateGenericACMETest.java

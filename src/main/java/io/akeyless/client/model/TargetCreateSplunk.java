@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +56,11 @@ public class TargetCreateSplunk {
   @SerializedName(SERIALIZED_NAME_AUDIENCE)
   @javax.annotation.Nullable
   private String audience;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DELETE_PROTECTION = "delete_protection";
   @SerializedName(SERIALIZED_NAME_DELETE_PROTECTION)
@@ -159,6 +166,33 @@ public class TargetCreateSplunk {
 
   public void setAudience(@javax.annotation.Nullable String audience) {
     this.audience = audience;
+  }
+
+
+  public TargetCreateSplunk customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public TargetCreateSplunk putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -496,6 +530,7 @@ public class TargetCreateSplunk {
     }
     TargetCreateSplunk targetCreateSplunk = (TargetCreateSplunk) o;
     return Objects.equals(this.audience, targetCreateSplunk.audience) &&
+        Objects.equals(this.customField, targetCreateSplunk.customField) &&
         Objects.equals(this.deleteProtection, targetCreateSplunk.deleteProtection) &&
         Objects.equals(this.description, targetCreateSplunk.description) &&
         Objects.equals(this.json, targetCreateSplunk.json) &&
@@ -517,7 +552,7 @@ public class TargetCreateSplunk {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audience, deleteProtection, description, json, key, lockOnRead, lockTtl, maxVersions, name, password, rotateOnUnlock, splunkToken, token, tokenOwner, uidToken, url, useTls, username);
+    return Objects.hash(audience, customField, deleteProtection, description, json, key, lockOnRead, lockTtl, maxVersions, name, password, rotateOnUnlock, splunkToken, token, tokenOwner, uidToken, url, useTls, username);
   }
 
   @Override
@@ -525,6 +560,7 @@ public class TargetCreateSplunk {
     StringBuilder sb = new StringBuilder();
     sb.append("class TargetCreateSplunk {\n");
     sb.append("    audience: ").append(toIndentedString(audience)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    deleteProtection: ").append(toIndentedString(deleteProtection)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
@@ -560,7 +596,7 @@ public class TargetCreateSplunk {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audience", "delete_protection", "description", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "password", "rotate-on-unlock", "splunk-token", "token", "token-owner", "uid-token", "url", "use-tls", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("audience", "custom-field", "delete_protection", "description", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "password", "rotate-on-unlock", "splunk-token", "token", "token-owner", "uid-token", "url", "use-tls", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "url"));

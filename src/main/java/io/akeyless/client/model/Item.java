@@ -91,6 +91,11 @@ public class Item {
   @javax.annotation.Nullable
   private BastionsList bastionDetails;
 
+  public static final String SERIALIZED_NAME_CERT_ISSUER_SCEP_RA_KEY_NAME = "cert_issuer_scep_ra_key_name";
+  @SerializedName(SERIALIZED_NAME_CERT_ISSUER_SCEP_RA_KEY_NAME)
+  @javax.annotation.Nullable
+  private String certIssuerScepRaKeyName;
+
   public static final String SERIALIZED_NAME_CERT_ISSUER_SIGNER_KEY_NAME = "cert_issuer_signer_key_name";
   @SerializedName(SERIALIZED_NAME_CERT_ISSUER_SIGNER_KEY_NAME)
   @javax.annotation.Nullable
@@ -276,6 +281,11 @@ public class Item {
   @javax.annotation.Nullable
   private Long rotationInterval;
 
+  public static final String SERIALIZED_NAME_ROTATOR_TARGET_WITH_CUSTOMER_FRAGMENT = "rotator_target_with_customer_fragment";
+  @SerializedName(SERIALIZED_NAME_ROTATOR_TARGET_WITH_CUSTOMER_FRAGMENT)
+  @javax.annotation.Nullable
+  private Boolean rotatorTargetWithCustomerFragment;
+
   public static final String SERIALIZED_NAME_SHARED_BY = "shared_by";
   @SerializedName(SERIALIZED_NAME_SHARED_BY)
   @javax.annotation.Nullable
@@ -391,6 +401,25 @@ public class Item {
 
   public void setBastionDetails(@javax.annotation.Nullable BastionsList bastionDetails) {
     this.bastionDetails = bastionDetails;
+  }
+
+
+  public Item certIssuerScepRaKeyName(@javax.annotation.Nullable String certIssuerScepRaKeyName) {
+    this.certIssuerScepRaKeyName = certIssuerScepRaKeyName;
+    return this;
+  }
+
+  /**
+   * Get certIssuerScepRaKeyName
+   * @return certIssuerScepRaKeyName
+   */
+  @javax.annotation.Nullable
+  public String getCertIssuerScepRaKeyName() {
+    return certIssuerScepRaKeyName;
+  }
+
+  public void setCertIssuerScepRaKeyName(@javax.annotation.Nullable String certIssuerScepRaKeyName) {
+    this.certIssuerScepRaKeyName = certIssuerScepRaKeyName;
   }
 
 
@@ -1145,6 +1174,25 @@ public class Item {
   }
 
 
+  public Item rotatorTargetWithCustomerFragment(@javax.annotation.Nullable Boolean rotatorTargetWithCustomerFragment) {
+    this.rotatorTargetWithCustomerFragment = rotatorTargetWithCustomerFragment;
+    return this;
+  }
+
+  /**
+   * For rotated secrets with rotator type target: whether the protection key of the associated target&#39;s current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key
+   * @return rotatorTargetWithCustomerFragment
+   */
+  @javax.annotation.Nullable
+  public Boolean getRotatorTargetWithCustomerFragment() {
+    return rotatorTargetWithCustomerFragment;
+  }
+
+  public void setRotatorTargetWithCustomerFragment(@javax.annotation.Nullable Boolean rotatorTargetWithCustomerFragment) {
+    this.rotatorTargetWithCustomerFragment = rotatorTargetWithCustomerFragment;
+  }
+
+
   public Item sharedBy(@javax.annotation.Nullable RuleAssigner sharedBy) {
     this.sharedBy = sharedBy;
     return this;
@@ -1252,6 +1300,7 @@ public class Item {
         Objects.equals(this.accessRequestStatus, item.accessRequestStatus) &&
         Objects.equals(this.autoRotate, item.autoRotate) &&
         Objects.equals(this.bastionDetails, item.bastionDetails) &&
+        Objects.equals(this.certIssuerScepRaKeyName, item.certIssuerScepRaKeyName) &&
         Objects.equals(this.certIssuerSignerKeyName, item.certIssuerSignerKeyName) &&
         Objects.equals(this.certificateIssueDetails, item.certificateIssueDetails) &&
         Objects.equals(this.certificates, item.certificates) &&
@@ -1289,6 +1338,7 @@ public class Item {
         Objects.equals(this.protectionKeyType, item.protectionKeyType) &&
         Objects.equals(this.publicValue, item.publicValue) &&
         Objects.equals(this.rotationInterval, item.rotationInterval) &&
+        Objects.equals(this.rotatorTargetWithCustomerFragment, item.rotatorTargetWithCustomerFragment) &&
         Objects.equals(this.sharedBy, item.sharedBy) &&
         Objects.equals(this.targetVersions, item.targetVersions) &&
         Objects.equals(this.uscSyncAssociatedItems, item.uscSyncAssociatedItems) &&
@@ -1297,7 +1347,7 @@ public class Item {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessDate, accessDateDisplay, accessRequestStatus, autoRotate, bastionDetails, certIssuerSignerKeyName, certificateIssueDetails, certificates, clientPermissions, creationDate, customerFragmentId, deleteProtection, deletionDate, displayId, fileDownload, gatewayDetails, isAccessRequestEnabled, isEnabled, itemAccessibility, itemCustomFieldsDetails, itemGeneralInfo, itemId, itemMetadata, itemName, itemSize, itemState, itemSubType, itemTags, itemTargetsAssoc, itemType, itemVersions, lastAccessRequestStatus, lastRotationDate, lastVersion, linkedDetails, lockingInfo, modificationDate, nextRotationDate, protectionKeyName, protectionKeyType, publicValue, rotationInterval, sharedBy, targetVersions, uscSyncAssociatedItems, withCustomerFragment);
+    return Objects.hash(accessDate, accessDateDisplay, accessRequestStatus, autoRotate, bastionDetails, certIssuerScepRaKeyName, certIssuerSignerKeyName, certificateIssueDetails, certificates, clientPermissions, creationDate, customerFragmentId, deleteProtection, deletionDate, displayId, fileDownload, gatewayDetails, isAccessRequestEnabled, isEnabled, itemAccessibility, itemCustomFieldsDetails, itemGeneralInfo, itemId, itemMetadata, itemName, itemSize, itemState, itemSubType, itemTags, itemTargetsAssoc, itemType, itemVersions, lastAccessRequestStatus, lastRotationDate, lastVersion, linkedDetails, lockingInfo, modificationDate, nextRotationDate, protectionKeyName, protectionKeyType, publicValue, rotationInterval, rotatorTargetWithCustomerFragment, sharedBy, targetVersions, uscSyncAssociatedItems, withCustomerFragment);
   }
 
   @Override
@@ -1309,6 +1359,7 @@ public class Item {
     sb.append("    accessRequestStatus: ").append(toIndentedString(accessRequestStatus)).append("\n");
     sb.append("    autoRotate: ").append(toIndentedString(autoRotate)).append("\n");
     sb.append("    bastionDetails: ").append(toIndentedString(bastionDetails)).append("\n");
+    sb.append("    certIssuerScepRaKeyName: ").append(toIndentedString(certIssuerScepRaKeyName)).append("\n");
     sb.append("    certIssuerSignerKeyName: ").append(toIndentedString(certIssuerSignerKeyName)).append("\n");
     sb.append("    certificateIssueDetails: ").append(toIndentedString(certificateIssueDetails)).append("\n");
     sb.append("    certificates: ").append(toIndentedString(certificates)).append("\n");
@@ -1346,6 +1397,7 @@ public class Item {
     sb.append("    protectionKeyType: ").append(toIndentedString(protectionKeyType)).append("\n");
     sb.append("    publicValue: ").append(toIndentedString(publicValue)).append("\n");
     sb.append("    rotationInterval: ").append(toIndentedString(rotationInterval)).append("\n");
+    sb.append("    rotatorTargetWithCustomerFragment: ").append(toIndentedString(rotatorTargetWithCustomerFragment)).append("\n");
     sb.append("    sharedBy: ").append(toIndentedString(sharedBy)).append("\n");
     sb.append("    targetVersions: ").append(toIndentedString(targetVersions)).append("\n");
     sb.append("    uscSyncAssociatedItems: ").append(toIndentedString(uscSyncAssociatedItems)).append("\n");
@@ -1368,7 +1420,7 @@ public class Item {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access_date", "access_date_display", "access_request_status", "auto_rotate", "bastion_details", "cert_issuer_signer_key_name", "certificate_issue_details", "certificates", "client_permissions", "creation_date", "customer_fragment_id", "delete_protection", "deletion_date", "display_id", "file_download", "gateway_details", "is_access_request_enabled", "is_enabled", "item_accessibility", "item_custom_fields_details", "item_general_info", "item_id", "item_metadata", "item_name", "item_size", "item_state", "item_sub_type", "item_tags", "item_targets_assoc", "item_type", "item_versions", "last_access_request_status", "last_rotation_date", "last_version", "linked_details", "locking_info", "modification_date", "next_rotation_date", "protection_key_name", "protection_key_type", "public_value", "rotation_interval", "shared_by", "target_versions", "usc_sync_associated_items", "with_customer_fragment"));
+    openapiFields = new HashSet<String>(Arrays.asList("access_date", "access_date_display", "access_request_status", "auto_rotate", "bastion_details", "cert_issuer_scep_ra_key_name", "cert_issuer_signer_key_name", "certificate_issue_details", "certificates", "client_permissions", "creation_date", "customer_fragment_id", "delete_protection", "deletion_date", "display_id", "file_download", "gateway_details", "is_access_request_enabled", "is_enabled", "item_accessibility", "item_custom_fields_details", "item_general_info", "item_id", "item_metadata", "item_name", "item_size", "item_state", "item_sub_type", "item_tags", "item_targets_assoc", "item_type", "item_versions", "last_access_request_status", "last_rotation_date", "last_version", "linked_details", "locking_info", "modification_date", "next_rotation_date", "protection_key_name", "protection_key_type", "public_value", "rotation_interval", "rotator_target_with_customer_fragment", "shared_by", "target_versions", "usc_sync_associated_items", "with_customer_fragment"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1404,6 +1456,9 @@ public class Item {
       // validate the optional field `bastion_details`
       if (jsonObj.get("bastion_details") != null && !jsonObj.get("bastion_details").isJsonNull()) {
         BastionsList.validateJsonElement(jsonObj.get("bastion_details"));
+      }
+      if ((jsonObj.get("cert_issuer_scep_ra_key_name") != null && !jsonObj.get("cert_issuer_scep_ra_key_name").isJsonNull()) && !jsonObj.get("cert_issuer_scep_ra_key_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cert_issuer_scep_ra_key_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cert_issuer_scep_ra_key_name").toString()));
       }
       if ((jsonObj.get("cert_issuer_signer_key_name") != null && !jsonObj.get("cert_issuer_signer_key_name").isJsonNull()) && !jsonObj.get("cert_issuer_signer_key_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cert_issuer_signer_key_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cert_issuer_signer_key_name").toString()));

@@ -62,6 +62,11 @@ public class ListItems {
   @javax.annotation.Nullable
   private String advancedFilter;
 
+  public static final String SERIALIZED_NAME_AI_CONNECTOR_ONLY = "ai-connector-only";
+  @SerializedName(SERIALIZED_NAME_AI_CONNECTOR_ONLY)
+  @javax.annotation.Nullable
+  private Boolean aiConnectorOnly = false;
+
   public static final String SERIALIZED_NAME_ARA_ONLY = "ara-only";
   @SerializedName(SERIALIZED_NAME_ARA_ONLY)
   @javax.annotation.Nullable
@@ -178,13 +183,32 @@ public class ListItems {
   }
 
 
+  public ListItems aiConnectorOnly(@javax.annotation.Nullable Boolean aiConnectorOnly) {
+    this.aiConnectorOnly = aiConnectorOnly;
+    return this;
+  }
+
+  /**
+   * Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which --minimal-view cannot reveal because it omits the marker.
+   * @return aiConnectorOnly
+   */
+  @javax.annotation.Nullable
+  public Boolean getAiConnectorOnly() {
+    return aiConnectorOnly;
+  }
+
+  public void setAiConnectorOnly(@javax.annotation.Nullable Boolean aiConnectorOnly) {
+    this.aiConnectorOnly = aiConnectorOnly;
+  }
+
+
   public ListItems araOnly(@javax.annotation.Nullable Boolean araOnly) {
     this.araOnly = araOnly;
     return this;
   }
 
   /**
-   * Filter by items with ARA functionality enabled
+   * Filter by AI connectors that an ARA rule lets the caller use
    * @return araOnly
    */
   @javax.annotation.Nullable
@@ -382,7 +406,7 @@ public class ListItems {
   }
 
   /**
-   * Get subTypes
+   * The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type.
    * @return subTypes
    */
   @javax.annotation.Nullable
@@ -491,6 +515,7 @@ public class ListItems {
     ListItems listItems = (ListItems) o;
     return Objects.equals(this.accessibility, listItems.accessibility) &&
         Objects.equals(this.advancedFilter, listItems.advancedFilter) &&
+        Objects.equals(this.aiConnectorOnly, listItems.aiConnectorOnly) &&
         Objects.equals(this.araOnly, listItems.araOnly) &&
         Objects.equals(this.autoPagination, listItems.autoPagination) &&
         Objects.equals(this.currentFolder, listItems.currentFolder) &&
@@ -510,7 +535,7 @@ public class ListItems {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessibility, advancedFilter, araOnly, autoPagination, currentFolder, filter, json, minimalView, modifiedAfter, paginationToken, path, sraOnly, subTypes, tag, token, type, uidToken);
+    return Objects.hash(accessibility, advancedFilter, aiConnectorOnly, araOnly, autoPagination, currentFolder, filter, json, minimalView, modifiedAfter, paginationToken, path, sraOnly, subTypes, tag, token, type, uidToken);
   }
 
   @Override
@@ -519,6 +544,7 @@ public class ListItems {
     sb.append("class ListItems {\n");
     sb.append("    accessibility: ").append(toIndentedString(accessibility)).append("\n");
     sb.append("    advancedFilter: ").append(toIndentedString(advancedFilter)).append("\n");
+    sb.append("    aiConnectorOnly: ").append(toIndentedString(aiConnectorOnly)).append("\n");
     sb.append("    araOnly: ").append(toIndentedString(araOnly)).append("\n");
     sb.append("    autoPagination: ").append(toIndentedString(autoPagination)).append("\n");
     sb.append("    currentFolder: ").append(toIndentedString(currentFolder)).append("\n");
@@ -552,7 +578,7 @@ public class ListItems {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("accessibility", "advanced-filter", "ara-only", "auto-pagination", "current-folder", "filter", "json", "minimal-view", "modified-after", "pagination-token", "path", "sra-only", "sub-types", "tag", "token", "type", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("accessibility", "advanced-filter", "ai-connector-only", "ara-only", "auto-pagination", "current-folder", "filter", "json", "minimal-view", "modified-after", "pagination-token", "path", "sra-only", "sub-types", "tag", "token", "type", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

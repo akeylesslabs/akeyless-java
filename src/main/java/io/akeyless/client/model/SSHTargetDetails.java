@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +56,11 @@ public class SSHTargetDetails {
   @SerializedName(SERIALIZED_NAME_AUTH_TYPE)
   @javax.annotation.Nullable
   private String authType;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
 
   public static final String SERIALIZED_NAME_HOST = "host";
   @SerializedName(SERIALIZED_NAME_HOST)
@@ -104,6 +111,33 @@ public class SSHTargetDetails {
 
   public void setAuthType(@javax.annotation.Nullable String authType) {
     this.authType = authType;
+  }
+
+
+  public SSHTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public SSHTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
   }
 
 
@@ -232,6 +266,7 @@ public class SSHTargetDetails {
     }
     SSHTargetDetails ssHTargetDetails = (SSHTargetDetails) o;
     return Objects.equals(this.authType, ssHTargetDetails.authType) &&
+        Objects.equals(this.customFields, ssHTargetDetails.customFields) &&
         Objects.equals(this.host, ssHTargetDetails.host) &&
         Objects.equals(this.password, ssHTargetDetails.password) &&
         Objects.equals(this.port, ssHTargetDetails.port) &&
@@ -242,7 +277,7 @@ public class SSHTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(authType, host, password, port, privateKey, privateKeyPassword, username);
+    return Objects.hash(authType, customFields, host, password, port, privateKey, privateKeyPassword, username);
   }
 
   @Override
@@ -250,6 +285,7 @@ public class SSHTargetDetails {
     StringBuilder sb = new StringBuilder();
     sb.append("class SSHTargetDetails {\n");
     sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    host: ").append(toIndentedString(host)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
     sb.append("    port: ").append(toIndentedString(port)).append("\n");
@@ -274,7 +310,7 @@ public class SSHTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("auth_type", "host", "password", "port", "private_key", "private_key_password", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("auth_type", "custom_fields", "host", "password", "port", "private_key", "private_key_password", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

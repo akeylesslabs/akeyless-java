@@ -22,7 +22,9 @@ import com.google.gson.stream.JsonWriter;
 import io.akeyless.client.model.LogForwardingConfigPart;
 import io.akeyless.client.model.SshBastionSessionTermination;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,6 +54,26 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class SshBastionConf {
+  public static final String SERIALIZED_NAME_ALLOW_AGENT_FORWARDING = "allow_agent_forwarding";
+  @SerializedName(SERIALIZED_NAME_ALLOW_AGENT_FORWARDING)
+  @javax.annotation.Nullable
+  private Boolean allowAgentForwarding;
+
+  public static final String SERIALIZED_NAME_ALLOW_PORT_FORWARDING = "allow_port_forwarding";
+  @SerializedName(SERIALIZED_NAME_ALLOW_PORT_FORWARDING)
+  @javax.annotation.Nullable
+  private Boolean allowPortForwarding;
+
+  public static final String SERIALIZED_NAME_CAPTURE_KEYSTROKES = "capture_keystrokes";
+  @SerializedName(SERIALIZED_NAME_CAPTURE_KEYSTROKES)
+  @javax.annotation.Nullable
+  private Boolean captureKeystrokes;
+
+  public static final String SERIALIZED_NAME_CAPTURE_OUTPUT = "capture_output";
+  @SerializedName(SERIALIZED_NAME_CAPTURE_OUTPUT)
+  @javax.annotation.Nullable
+  private Boolean captureOutput;
+
   public static final String SERIALIZED_NAME_HIDE_SESSION_RECORDING = "hide_session_recording";
   @SerializedName(SERIALIZED_NAME_HIDE_SESSION_RECORDING)
   @javax.annotation.Nullable
@@ -67,6 +89,21 @@ public class SshBastionConf {
   @javax.annotation.Nullable
   private LogForwardingConfigPart logForwarding;
 
+  public static final String SERIALIZED_NAME_MASK_PATTERNS = "mask_patterns";
+  @SerializedName(SERIALIZED_NAME_MASK_PATTERNS)
+  @javax.annotation.Nullable
+  private List<String> maskPatterns = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_MASK_SECRETS = "mask_secrets";
+  @SerializedName(SERIALIZED_NAME_MASK_SECRETS)
+  @javax.annotation.Nullable
+  private Boolean maskSecrets;
+
+  public static final String SERIALIZED_NAME_RECORDING_LOCKED = "recording_locked";
+  @SerializedName(SERIALIZED_NAME_RECORDING_LOCKED)
+  @javax.annotation.Nullable
+  private List<String> recordingLocked = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_SESSION_TERMINATION = "session_termination";
   @SerializedName(SERIALIZED_NAME_SESSION_TERMINATION)
   @javax.annotation.Nullable
@@ -74,6 +111,82 @@ public class SshBastionConf {
 
   public SshBastionConf() {
   }
+
+  public SshBastionConf allowAgentForwarding(@javax.annotation.Nullable Boolean allowAgentForwarding) {
+    this.allowAgentForwarding = allowAgentForwarding;
+    return this;
+  }
+
+  /**
+   * Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)
+   * @return allowAgentForwarding
+   */
+  @javax.annotation.Nullable
+  public Boolean getAllowAgentForwarding() {
+    return allowAgentForwarding;
+  }
+
+  public void setAllowAgentForwarding(@javax.annotation.Nullable Boolean allowAgentForwarding) {
+    this.allowAgentForwarding = allowAgentForwarding;
+  }
+
+
+  public SshBastionConf allowPortForwarding(@javax.annotation.Nullable Boolean allowPortForwarding) {
+    this.allowPortForwarding = allowPortForwarding;
+    return this;
+  }
+
+  /**
+   * Allow SSH port forwarding through the bastion (default false)
+   * @return allowPortForwarding
+   */
+  @javax.annotation.Nullable
+  public Boolean getAllowPortForwarding() {
+    return allowPortForwarding;
+  }
+
+  public void setAllowPortForwarding(@javax.annotation.Nullable Boolean allowPortForwarding) {
+    this.allowPortForwarding = allowPortForwarding;
+  }
+
+
+  public SshBastionConf captureKeystrokes(@javax.annotation.Nullable Boolean captureKeystrokes) {
+    this.captureKeystrokes = captureKeystrokes;
+    return this;
+  }
+
+  /**
+   * Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)
+   * @return captureKeystrokes
+   */
+  @javax.annotation.Nullable
+  public Boolean getCaptureKeystrokes() {
+    return captureKeystrokes;
+  }
+
+  public void setCaptureKeystrokes(@javax.annotation.Nullable Boolean captureKeystrokes) {
+    this.captureKeystrokes = captureKeystrokes;
+  }
+
+
+  public SshBastionConf captureOutput(@javax.annotation.Nullable Boolean captureOutput) {
+    this.captureOutput = captureOutput;
+    return this;
+  }
+
+  /**
+   * Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)
+   * @return captureOutput
+   */
+  @javax.annotation.Nullable
+  public Boolean getCaptureOutput() {
+    return captureOutput;
+  }
+
+  public void setCaptureOutput(@javax.annotation.Nullable Boolean captureOutput) {
+    this.captureOutput = captureOutput;
+  }
+
 
   public SshBastionConf hideSessionRecording(@javax.annotation.Nullable Boolean hideSessionRecording) {
     this.hideSessionRecording = hideSessionRecording;
@@ -132,6 +245,79 @@ public class SshBastionConf {
   }
 
 
+  public SshBastionConf maskPatterns(@javax.annotation.Nullable List<String> maskPatterns) {
+    this.maskPatterns = maskPatterns;
+    return this;
+  }
+
+  public SshBastionConf addMaskPatternsItem(String maskPatternsItem) {
+    if (this.maskPatterns == null) {
+      this.maskPatterns = new ArrayList<>();
+    }
+    this.maskPatterns.add(maskPatternsItem);
+    return this;
+  }
+
+  /**
+   * Additional RE2 regular expressions for redacting values from SSH session logs
+   * @return maskPatterns
+   */
+  @javax.annotation.Nullable
+  public List<String> getMaskPatterns() {
+    return maskPatterns;
+  }
+
+  public void setMaskPatterns(@javax.annotation.Nullable List<String> maskPatterns) {
+    this.maskPatterns = maskPatterns;
+  }
+
+
+  public SshBastionConf maskSecrets(@javax.annotation.Nullable Boolean maskSecrets) {
+    this.maskSecrets = maskSecrets;
+    return this;
+  }
+
+  /**
+   * Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)
+   * @return maskSecrets
+   */
+  @javax.annotation.Nullable
+  public Boolean getMaskSecrets() {
+    return maskSecrets;
+  }
+
+  public void setMaskSecrets(@javax.annotation.Nullable Boolean maskSecrets) {
+    this.maskSecrets = maskSecrets;
+  }
+
+
+  public SshBastionConf recordingLocked(@javax.annotation.Nullable List<String> recordingLocked) {
+    this.recordingLocked = recordingLocked;
+    return this;
+  }
+
+  public SshBastionConf addRecordingLockedItem(String recordingLockedItem) {
+    if (this.recordingLocked == null) {
+      this.recordingLocked = new ArrayList<>();
+    }
+    this.recordingLocked.add(recordingLockedItem);
+    return this;
+  }
+
+  /**
+   * Recording settings fixed by a bastion&#39;s deployment configuration, shown read only. Ignored on update
+   * @return recordingLocked
+   */
+  @javax.annotation.Nullable
+  public List<String> getRecordingLocked() {
+    return recordingLocked;
+  }
+
+  public void setRecordingLocked(@javax.annotation.Nullable List<String> recordingLocked) {
+    this.recordingLocked = recordingLocked;
+  }
+
+
   public SshBastionConf sessionTermination(@javax.annotation.Nullable SshBastionSessionTermination sessionTermination) {
     this.sessionTermination = sessionTermination;
     return this;
@@ -161,24 +347,38 @@ public class SshBastionConf {
       return false;
     }
     SshBastionConf sshBastionConf = (SshBastionConf) o;
-    return Objects.equals(this.hideSessionRecording, sshBastionConf.hideSessionRecording) &&
+    return Objects.equals(this.allowAgentForwarding, sshBastionConf.allowAgentForwarding) &&
+        Objects.equals(this.allowPortForwarding, sshBastionConf.allowPortForwarding) &&
+        Objects.equals(this.captureKeystrokes, sshBastionConf.captureKeystrokes) &&
+        Objects.equals(this.captureOutput, sshBastionConf.captureOutput) &&
+        Objects.equals(this.hideSessionRecording, sshBastionConf.hideSessionRecording) &&
         Objects.equals(this.kexalgs, sshBastionConf.kexalgs) &&
         Objects.equals(this.logForwarding, sshBastionConf.logForwarding) &&
+        Objects.equals(this.maskPatterns, sshBastionConf.maskPatterns) &&
+        Objects.equals(this.maskSecrets, sshBastionConf.maskSecrets) &&
+        Objects.equals(this.recordingLocked, sshBastionConf.recordingLocked) &&
         Objects.equals(this.sessionTermination, sshBastionConf.sessionTermination);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hideSessionRecording, kexalgs, logForwarding, sessionTermination);
+    return Objects.hash(allowAgentForwarding, allowPortForwarding, captureKeystrokes, captureOutput, hideSessionRecording, kexalgs, logForwarding, maskPatterns, maskSecrets, recordingLocked, sessionTermination);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SshBastionConf {\n");
+    sb.append("    allowAgentForwarding: ").append(toIndentedString(allowAgentForwarding)).append("\n");
+    sb.append("    allowPortForwarding: ").append(toIndentedString(allowPortForwarding)).append("\n");
+    sb.append("    captureKeystrokes: ").append(toIndentedString(captureKeystrokes)).append("\n");
+    sb.append("    captureOutput: ").append(toIndentedString(captureOutput)).append("\n");
     sb.append("    hideSessionRecording: ").append(toIndentedString(hideSessionRecording)).append("\n");
     sb.append("    kexalgs: ").append(toIndentedString(kexalgs)).append("\n");
     sb.append("    logForwarding: ").append(toIndentedString(logForwarding)).append("\n");
+    sb.append("    maskPatterns: ").append(toIndentedString(maskPatterns)).append("\n");
+    sb.append("    maskSecrets: ").append(toIndentedString(maskSecrets)).append("\n");
+    sb.append("    recordingLocked: ").append(toIndentedString(recordingLocked)).append("\n");
     sb.append("    sessionTermination: ").append(toIndentedString(sessionTermination)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -198,7 +398,7 @@ public class SshBastionConf {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("hide_session_recording", "kexalgs", "log_forwarding", "session_termination"));
+    openapiFields = new HashSet<String>(Arrays.asList("allow_agent_forwarding", "allow_port_forwarding", "capture_keystrokes", "capture_output", "hide_session_recording", "kexalgs", "log_forwarding", "mask_patterns", "mask_secrets", "recording_locked", "session_termination"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -231,6 +431,14 @@ public class SshBastionConf {
       // validate the optional field `log_forwarding`
       if (jsonObj.get("log_forwarding") != null && !jsonObj.get("log_forwarding").isJsonNull()) {
         LogForwardingConfigPart.validateJsonElement(jsonObj.get("log_forwarding"));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("mask_patterns") != null && !jsonObj.get("mask_patterns").isJsonNull() && !jsonObj.get("mask_patterns").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mask_patterns` to be an array in the JSON string but got `%s`", jsonObj.get("mask_patterns").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("recording_locked") != null && !jsonObj.get("recording_locked").isJsonNull() && !jsonObj.get("recording_locked").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `recording_locked` to be an array in the JSON string but got `%s`", jsonObj.get("recording_locked").toString()));
       }
       // validate the optional field `session_termination`
       if (jsonObj.get("session_termination") != null && !jsonObj.get("session_termination").isJsonNull()) {

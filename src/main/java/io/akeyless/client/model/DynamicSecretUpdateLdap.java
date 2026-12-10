@@ -307,7 +307,7 @@ public class DynamicSecretUpdateLdap {
   }
 
   /**
-   * Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+   * Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
    * @return araEnabled
    */
   @javax.annotation.Nullable
@@ -421,7 +421,7 @@ public class DynamicSecretUpdateLdap {
   }
 
   /**
-   * EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+   * Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
    * @return enableAgenticRuntimeAuthority
    */
   @javax.annotation.Nullable
@@ -440,7 +440,7 @@ public class DynamicSecretUpdateLdap {
   }
 
   /**
-   * Turns on AI Quorum checks for this item.
+   * Deprecated, use update-item. Turns on AI Quorum checks for this item.
    * @return enableAiQuorum
    */
   @javax.annotation.Nullable
@@ -543,7 +543,7 @@ public class DynamicSecretUpdateLdap {
   }
 
   /**
-   * Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+   * Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
    * @return inputRule
    */
   @javax.annotation.Nullable
@@ -692,7 +692,7 @@ public class DynamicSecretUpdateLdap {
   }
 
   /**
-   * Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
+   * Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
    * @return outputRule
    */
   @javax.annotation.Nullable

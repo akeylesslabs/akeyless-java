@@ -73,6 +73,11 @@ public class ItemGeneralInfo {
   @javax.annotation.Nullable
   private AgenticRules agenticRules;
 
+  public static final String SERIALIZED_NAME_AI_CONNECTOR = "ai_connector";
+  @SerializedName(SERIALIZED_NAME_AI_CONNECTOR)
+  @javax.annotation.Nullable
+  private Boolean aiConnector;
+
   public static final String SERIALIZED_NAME_CERT_ISSUE_DETAILS = "cert_issue_details";
   @SerializedName(SERIALIZED_NAME_CERT_ISSUE_DETAILS)
   @javax.annotation.Nullable
@@ -202,6 +207,25 @@ public class ItemGeneralInfo {
 
   public void setAgenticRules(@javax.annotation.Nullable AgenticRules agenticRules) {
     this.agenticRules = agenticRules;
+  }
+
+
+  public ItemGeneralInfo aiConnector(@javax.annotation.Nullable Boolean aiConnector) {
+    this.aiConnector = aiConnector;
+    return this;
+  }
+
+  /**
+   * Get aiConnector
+   * @return aiConnector
+   */
+  @javax.annotation.Nullable
+  public Boolean getAiConnector() {
+    return aiConnector;
+  }
+
+  public void setAiConnector(@javax.annotation.Nullable Boolean aiConnector) {
+    this.aiConnector = aiConnector;
   }
 
 
@@ -650,6 +674,7 @@ public class ItemGeneralInfo {
     }
     ItemGeneralInfo itemGeneralInfo = (ItemGeneralInfo) o;
     return Objects.equals(this.agenticRules, itemGeneralInfo.agenticRules) &&
+        Objects.equals(this.aiConnector, itemGeneralInfo.aiConnector) &&
         Objects.equals(this.certIssueDetails, itemGeneralInfo.certIssueDetails) &&
         Objects.equals(this.certificateChainInfo, itemGeneralInfo.certificateChainInfo) &&
         Objects.equals(this.certificateFormat, itemGeneralInfo.certificateFormat) &&
@@ -676,7 +701,7 @@ public class ItemGeneralInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(agenticRules, certIssueDetails, certificateChainInfo, certificateFormat, certificatesTemplateInfo, classicKeyDetails, clusterGwUrl, displayMetadata, dynamicSecretProducerDetails, expirationEvents, importerInfo, issuerOverviewInfo, lockOnRead, lockTtl, nextRotationEvents, oidcClientInfo, passwordPolicy, pendingRotateOnUnlock, rotateOnUnlock, rotatedSecretDetails, secureRemoteAccessDetails, staticSecretInfo, tokenizerInfo);
+    return Objects.hash(agenticRules, aiConnector, certIssueDetails, certificateChainInfo, certificateFormat, certificatesTemplateInfo, classicKeyDetails, clusterGwUrl, displayMetadata, dynamicSecretProducerDetails, expirationEvents, importerInfo, issuerOverviewInfo, lockOnRead, lockTtl, nextRotationEvents, oidcClientInfo, passwordPolicy, pendingRotateOnUnlock, rotateOnUnlock, rotatedSecretDetails, secureRemoteAccessDetails, staticSecretInfo, tokenizerInfo);
   }
 
   @Override
@@ -684,6 +709,7 @@ public class ItemGeneralInfo {
     StringBuilder sb = new StringBuilder();
     sb.append("class ItemGeneralInfo {\n");
     sb.append("    agenticRules: ").append(toIndentedString(agenticRules)).append("\n");
+    sb.append("    aiConnector: ").append(toIndentedString(aiConnector)).append("\n");
     sb.append("    certIssueDetails: ").append(toIndentedString(certIssueDetails)).append("\n");
     sb.append("    certificateChainInfo: ").append(toIndentedString(certificateChainInfo)).append("\n");
     sb.append("    certificateFormat: ").append(toIndentedString(certificateFormat)).append("\n");
@@ -724,7 +750,7 @@ public class ItemGeneralInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("agentic_rules", "cert_issue_details", "certificate_chain_info", "certificate_format", "certificates_template_info", "classic_key_details", "cluster_gw_url", "display_metadata", "dynamic_secret_producer_details", "expiration_events", "importer_info", "issuer_overview_info", "lock_on_read", "lock_ttl", "next_rotation_events", "oidc_client_info", "password_policy", "pending_rotate_on_unlock", "rotate_on_unlock", "rotated_secret_details", "secure_remote_access_details", "static_secret_info", "tokenizer_info"));
+    openapiFields = new HashSet<String>(Arrays.asList("agentic_rules", "ai_connector", "cert_issue_details", "certificate_chain_info", "certificate_format", "certificates_template_info", "classic_key_details", "cluster_gw_url", "display_metadata", "dynamic_secret_producer_details", "expiration_events", "importer_info", "issuer_overview_info", "lock_on_read", "lock_ttl", "next_rotation_events", "oidc_client_info", "password_policy", "pending_rotate_on_unlock", "rotate_on_unlock", "rotated_secret_details", "secure_remote_access_details", "static_secret_info", "tokenizer_info"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

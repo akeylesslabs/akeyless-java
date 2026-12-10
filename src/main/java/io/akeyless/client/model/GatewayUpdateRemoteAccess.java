@@ -20,7 +20,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,21 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GatewayUpdateRemoteAccess {
+  public static final String SERIALIZED_NAME_ALLOW_AGENT_FORWARDING = "allow-agent-forwarding";
+  @SerializedName(SERIALIZED_NAME_ALLOW_AGENT_FORWARDING)
+  @javax.annotation.Nullable
+  private String allowAgentForwarding;
+
+  public static final String SERIALIZED_NAME_ALLOW_PORT_FORWARDING = "allow-port-forwarding";
+  @SerializedName(SERIALIZED_NAME_ALLOW_PORT_FORWARDING)
+  @javax.annotation.Nullable
+  private String allowPortForwarding;
+
+  public static final String SERIALIZED_NAME_ALLOWED_ACCESS_IDS = "allowed-access-ids";
+  @SerializedName(SERIALIZED_NAME_ALLOWED_ACCESS_IDS)
+  @javax.annotation.Nullable
+  private List<String> allowedAccessIds = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ALLOWED_SSH_URL = "allowed-ssh-url";
   @SerializedName(SERIALIZED_NAME_ALLOWED_SSH_URL)
   @javax.annotation.Nullable
@@ -59,6 +76,21 @@ public class GatewayUpdateRemoteAccess {
   @SerializedName(SERIALIZED_NAME_ALLOWED_URLS)
   @javax.annotation.Nullable
   private String allowedUrls = "use-existing";
+
+  public static final String SERIALIZED_NAME_BLOCKED_ACCESS_IDS = "blocked-access-ids";
+  @SerializedName(SERIALIZED_NAME_BLOCKED_ACCESS_IDS)
+  @javax.annotation.Nullable
+  private List<String> blockedAccessIds = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_CAPTURE_KEYSTROKES = "capture-keystrokes";
+  @SerializedName(SERIALIZED_NAME_CAPTURE_KEYSTROKES)
+  @javax.annotation.Nullable
+  private String captureKeystrokes;
+
+  public static final String SERIALIZED_NAME_CAPTURE_OUTPUT = "capture-output";
+  @SerializedName(SERIALIZED_NAME_CAPTURE_OUTPUT)
+  @javax.annotation.Nullable
+  private String captureOutput;
 
   public static final String SERIALIZED_NAME_DEFAULT_SESSION_TTL_MINUTES = "default-session-ttl-minutes";
   @SerializedName(SERIALIZED_NAME_DEFAULT_SESSION_TTL_MINUTES)
@@ -90,6 +122,16 @@ public class GatewayUpdateRemoteAccess {
   @javax.annotation.Nullable
   private String legacySshAlgorithm;
 
+  public static final String SERIALIZED_NAME_MASK_PATTERNS = "mask-patterns";
+  @SerializedName(SERIALIZED_NAME_MASK_PATTERNS)
+  @javax.annotation.Nullable
+  private List<String> maskPatterns = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_MASK_SECRETS = "mask-secrets";
+  @SerializedName(SERIALIZED_NAME_MASK_SECRETS)
+  @javax.annotation.Nullable
+  private String maskSecrets;
+
   public static final String SERIALIZED_NAME_RDP_TARGET_CONFIGURATION = "rdp-target-configuration";
   @SerializedName(SERIALIZED_NAME_RDP_TARGET_CONFIGURATION)
   @javax.annotation.Nullable
@@ -112,6 +154,71 @@ public class GatewayUpdateRemoteAccess {
 
   public GatewayUpdateRemoteAccess() {
   }
+
+  public GatewayUpdateRemoteAccess allowAgentForwarding(@javax.annotation.Nullable String allowAgentForwarding) {
+    this.allowAgentForwarding = allowAgentForwarding;
+    return this;
+  }
+
+  /**
+   * Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]
+   * @return allowAgentForwarding
+   */
+  @javax.annotation.Nullable
+  public String getAllowAgentForwarding() {
+    return allowAgentForwarding;
+  }
+
+  public void setAllowAgentForwarding(@javax.annotation.Nullable String allowAgentForwarding) {
+    this.allowAgentForwarding = allowAgentForwarding;
+  }
+
+
+  public GatewayUpdateRemoteAccess allowPortForwarding(@javax.annotation.Nullable String allowPortForwarding) {
+    this.allowPortForwarding = allowPortForwarding;
+    return this;
+  }
+
+  /**
+   * Allow SSH port forwarding through the bastion [true/false]
+   * @return allowPortForwarding
+   */
+  @javax.annotation.Nullable
+  public String getAllowPortForwarding() {
+    return allowPortForwarding;
+  }
+
+  public void setAllowPortForwarding(@javax.annotation.Nullable String allowPortForwarding) {
+    this.allowPortForwarding = allowPortForwarding;
+  }
+
+
+  public GatewayUpdateRemoteAccess allowedAccessIds(@javax.annotation.Nullable List<String> allowedAccessIds) {
+    this.allowedAccessIds = allowedAccessIds;
+    return this;
+  }
+
+  public GatewayUpdateRemoteAccess addAllowedAccessIdsItem(String allowedAccessIdsItem) {
+    if (this.allowedAccessIds == null) {
+      this.allowedAccessIds = new ArrayList<>();
+    }
+    this.allowedAccessIds.add(allowedAccessIdsItem);
+    return this;
+  }
+
+  /**
+   * Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list
+   * @return allowedAccessIds
+   */
+  @javax.annotation.Nullable
+  public List<String> getAllowedAccessIds() {
+    return allowedAccessIds;
+  }
+
+  public void setAllowedAccessIds(@javax.annotation.Nullable List<String> allowedAccessIds) {
+    this.allowedAccessIds = allowedAccessIds;
+  }
+
 
   public GatewayUpdateRemoteAccess allowedSshUrl(@javax.annotation.Nullable String allowedSshUrl) {
     this.allowedSshUrl = allowedSshUrl;
@@ -148,6 +255,71 @@ public class GatewayUpdateRemoteAccess {
 
   public void setAllowedUrls(@javax.annotation.Nullable String allowedUrls) {
     this.allowedUrls = allowedUrls;
+  }
+
+
+  public GatewayUpdateRemoteAccess blockedAccessIds(@javax.annotation.Nullable List<String> blockedAccessIds) {
+    this.blockedAccessIds = blockedAccessIds;
+    return this;
+  }
+
+  public GatewayUpdateRemoteAccess addBlockedAccessIdsItem(String blockedAccessIdsItem) {
+    if (this.blockedAccessIds == null) {
+      this.blockedAccessIds = new ArrayList<>();
+    }
+    this.blockedAccessIds.add(blockedAccessIdsItem);
+    return this;
+  }
+
+  /**
+   * Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list
+   * @return blockedAccessIds
+   */
+  @javax.annotation.Nullable
+  public List<String> getBlockedAccessIds() {
+    return blockedAccessIds;
+  }
+
+  public void setBlockedAccessIds(@javax.annotation.Nullable List<String> blockedAccessIds) {
+    this.blockedAccessIds = blockedAccessIds;
+  }
+
+
+  public GatewayUpdateRemoteAccess captureKeystrokes(@javax.annotation.Nullable String captureKeystrokes) {
+    this.captureKeystrokes = captureKeystrokes;
+    return this;
+  }
+
+  /**
+   * Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]
+   * @return captureKeystrokes
+   */
+  @javax.annotation.Nullable
+  public String getCaptureKeystrokes() {
+    return captureKeystrokes;
+  }
+
+  public void setCaptureKeystrokes(@javax.annotation.Nullable String captureKeystrokes) {
+    this.captureKeystrokes = captureKeystrokes;
+  }
+
+
+  public GatewayUpdateRemoteAccess captureOutput(@javax.annotation.Nullable String captureOutput) {
+    this.captureOutput = captureOutput;
+    return this;
+  }
+
+  /**
+   * Include the target&#39;s terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]
+   * @return captureOutput
+   */
+  @javax.annotation.Nullable
+  public String getCaptureOutput() {
+    return captureOutput;
+  }
+
+  public void setCaptureOutput(@javax.annotation.Nullable String captureOutput) {
+    this.captureOutput = captureOutput;
   }
 
 
@@ -265,6 +437,52 @@ public class GatewayUpdateRemoteAccess {
   }
 
 
+  public GatewayUpdateRemoteAccess maskPatterns(@javax.annotation.Nullable List<String> maskPatterns) {
+    this.maskPatterns = maskPatterns;
+    return this;
+  }
+
+  public GatewayUpdateRemoteAccess addMaskPatternsItem(String maskPatternsItem) {
+    if (this.maskPatterns == null) {
+      this.maskPatterns = new ArrayList<>();
+    }
+    this.maskPatterns.add(maskPatternsItem);
+    return this;
+  }
+
+  /**
+   * An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns
+   * @return maskPatterns
+   */
+  @javax.annotation.Nullable
+  public List<String> getMaskPatterns() {
+    return maskPatterns;
+  }
+
+  public void setMaskPatterns(@javax.annotation.Nullable List<String> maskPatterns) {
+    this.maskPatterns = maskPatterns;
+  }
+
+
+  public GatewayUpdateRemoteAccess maskSecrets(@javax.annotation.Nullable String maskSecrets) {
+    this.maskSecrets = maskSecrets;
+    return this;
+  }
+
+  /**
+   * Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]
+   * @return maskSecrets
+   */
+  @javax.annotation.Nullable
+  public String getMaskSecrets() {
+    return maskSecrets;
+  }
+
+  public void setMaskSecrets(@javax.annotation.Nullable String maskSecrets) {
+    this.maskSecrets = maskSecrets;
+  }
+
+
   public GatewayUpdateRemoteAccess rdpTargetConfiguration(@javax.annotation.Nullable String rdpTargetConfiguration) {
     this.rdpTargetConfiguration = rdpTargetConfiguration;
     return this;
@@ -351,14 +569,22 @@ public class GatewayUpdateRemoteAccess {
       return false;
     }
     GatewayUpdateRemoteAccess gatewayUpdateRemoteAccess = (GatewayUpdateRemoteAccess) o;
-    return Objects.equals(this.allowedSshUrl, gatewayUpdateRemoteAccess.allowedSshUrl) &&
+    return Objects.equals(this.allowAgentForwarding, gatewayUpdateRemoteAccess.allowAgentForwarding) &&
+        Objects.equals(this.allowPortForwarding, gatewayUpdateRemoteAccess.allowPortForwarding) &&
+        Objects.equals(this.allowedAccessIds, gatewayUpdateRemoteAccess.allowedAccessIds) &&
+        Objects.equals(this.allowedSshUrl, gatewayUpdateRemoteAccess.allowedSshUrl) &&
         Objects.equals(this.allowedUrls, gatewayUpdateRemoteAccess.allowedUrls) &&
+        Objects.equals(this.blockedAccessIds, gatewayUpdateRemoteAccess.blockedAccessIds) &&
+        Objects.equals(this.captureKeystrokes, gatewayUpdateRemoteAccess.captureKeystrokes) &&
+        Objects.equals(this.captureOutput, gatewayUpdateRemoteAccess.captureOutput) &&
         Objects.equals(this.defaultSessionTtlMinutes, gatewayUpdateRemoteAccess.defaultSessionTtlMinutes) &&
         Objects.equals(this.hideSessionRecording, gatewayUpdateRemoteAccess.hideSessionRecording) &&
         Objects.equals(this.json, gatewayUpdateRemoteAccess.json) &&
         Objects.equals(this.kexalgs, gatewayUpdateRemoteAccess.kexalgs) &&
         Objects.equals(this.keyboardLayout, gatewayUpdateRemoteAccess.keyboardLayout) &&
         Objects.equals(this.legacySshAlgorithm, gatewayUpdateRemoteAccess.legacySshAlgorithm) &&
+        Objects.equals(this.maskPatterns, gatewayUpdateRemoteAccess.maskPatterns) &&
+        Objects.equals(this.maskSecrets, gatewayUpdateRemoteAccess.maskSecrets) &&
         Objects.equals(this.rdpTargetConfiguration, gatewayUpdateRemoteAccess.rdpTargetConfiguration) &&
         Objects.equals(this.sshTargetConfiguration, gatewayUpdateRemoteAccess.sshTargetConfiguration) &&
         Objects.equals(this.token, gatewayUpdateRemoteAccess.token) &&
@@ -367,21 +593,29 @@ public class GatewayUpdateRemoteAccess {
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowedSshUrl, allowedUrls, defaultSessionTtlMinutes, hideSessionRecording, json, kexalgs, keyboardLayout, legacySshAlgorithm, rdpTargetConfiguration, sshTargetConfiguration, token, uidToken);
+    return Objects.hash(allowAgentForwarding, allowPortForwarding, allowedAccessIds, allowedSshUrl, allowedUrls, blockedAccessIds, captureKeystrokes, captureOutput, defaultSessionTtlMinutes, hideSessionRecording, json, kexalgs, keyboardLayout, legacySshAlgorithm, maskPatterns, maskSecrets, rdpTargetConfiguration, sshTargetConfiguration, token, uidToken);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GatewayUpdateRemoteAccess {\n");
+    sb.append("    allowAgentForwarding: ").append(toIndentedString(allowAgentForwarding)).append("\n");
+    sb.append("    allowPortForwarding: ").append(toIndentedString(allowPortForwarding)).append("\n");
+    sb.append("    allowedAccessIds: ").append(toIndentedString(allowedAccessIds)).append("\n");
     sb.append("    allowedSshUrl: ").append(toIndentedString(allowedSshUrl)).append("\n");
     sb.append("    allowedUrls: ").append(toIndentedString(allowedUrls)).append("\n");
+    sb.append("    blockedAccessIds: ").append(toIndentedString(blockedAccessIds)).append("\n");
+    sb.append("    captureKeystrokes: ").append(toIndentedString(captureKeystrokes)).append("\n");
+    sb.append("    captureOutput: ").append(toIndentedString(captureOutput)).append("\n");
     sb.append("    defaultSessionTtlMinutes: ").append(toIndentedString(defaultSessionTtlMinutes)).append("\n");
     sb.append("    hideSessionRecording: ").append(toIndentedString(hideSessionRecording)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
     sb.append("    kexalgs: ").append(toIndentedString(kexalgs)).append("\n");
     sb.append("    keyboardLayout: ").append(toIndentedString(keyboardLayout)).append("\n");
     sb.append("    legacySshAlgorithm: ").append(toIndentedString(legacySshAlgorithm)).append("\n");
+    sb.append("    maskPatterns: ").append(toIndentedString(maskPatterns)).append("\n");
+    sb.append("    maskSecrets: ").append(toIndentedString(maskSecrets)).append("\n");
     sb.append("    rdpTargetConfiguration: ").append(toIndentedString(rdpTargetConfiguration)).append("\n");
     sb.append("    sshTargetConfiguration: ").append(toIndentedString(sshTargetConfiguration)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
@@ -404,7 +638,7 @@ public class GatewayUpdateRemoteAccess {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("allowed-ssh-url", "allowed-urls", "default-session-ttl-minutes", "hide-session-recording", "json", "kexalgs", "keyboard-layout", "legacy-ssh-algorithm", "rdp-target-configuration", "ssh-target-configuration", "token", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("allow-agent-forwarding", "allow-port-forwarding", "allowed-access-ids", "allowed-ssh-url", "allowed-urls", "blocked-access-ids", "capture-keystrokes", "capture-output", "default-session-ttl-minutes", "hide-session-recording", "json", "kexalgs", "keyboard-layout", "legacy-ssh-algorithm", "mask-patterns", "mask-secrets", "rdp-target-configuration", "ssh-target-configuration", "token", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -431,11 +665,31 @@ public class GatewayUpdateRemoteAccess {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("allow-agent-forwarding") != null && !jsonObj.get("allow-agent-forwarding").isJsonNull()) && !jsonObj.get("allow-agent-forwarding").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allow-agent-forwarding` to be a primitive type in the JSON string but got `%s`", jsonObj.get("allow-agent-forwarding").toString()));
+      }
+      if ((jsonObj.get("allow-port-forwarding") != null && !jsonObj.get("allow-port-forwarding").isJsonNull()) && !jsonObj.get("allow-port-forwarding").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allow-port-forwarding` to be a primitive type in the JSON string but got `%s`", jsonObj.get("allow-port-forwarding").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("allowed-access-ids") != null && !jsonObj.get("allowed-access-ids").isJsonNull() && !jsonObj.get("allowed-access-ids").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed-access-ids` to be an array in the JSON string but got `%s`", jsonObj.get("allowed-access-ids").toString()));
+      }
       if ((jsonObj.get("allowed-ssh-url") != null && !jsonObj.get("allowed-ssh-url").isJsonNull()) && !jsonObj.get("allowed-ssh-url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed-ssh-url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("allowed-ssh-url").toString()));
       }
       if ((jsonObj.get("allowed-urls") != null && !jsonObj.get("allowed-urls").isJsonNull()) && !jsonObj.get("allowed-urls").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed-urls` to be a primitive type in the JSON string but got `%s`", jsonObj.get("allowed-urls").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("blocked-access-ids") != null && !jsonObj.get("blocked-access-ids").isJsonNull() && !jsonObj.get("blocked-access-ids").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `blocked-access-ids` to be an array in the JSON string but got `%s`", jsonObj.get("blocked-access-ids").toString()));
+      }
+      if ((jsonObj.get("capture-keystrokes") != null && !jsonObj.get("capture-keystrokes").isJsonNull()) && !jsonObj.get("capture-keystrokes").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `capture-keystrokes` to be a primitive type in the JSON string but got `%s`", jsonObj.get("capture-keystrokes").toString()));
+      }
+      if ((jsonObj.get("capture-output") != null && !jsonObj.get("capture-output").isJsonNull()) && !jsonObj.get("capture-output").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `capture-output` to be a primitive type in the JSON string but got `%s`", jsonObj.get("capture-output").toString()));
       }
       if ((jsonObj.get("default-session-ttl-minutes") != null && !jsonObj.get("default-session-ttl-minutes").isJsonNull()) && !jsonObj.get("default-session-ttl-minutes").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `default-session-ttl-minutes` to be a primitive type in the JSON string but got `%s`", jsonObj.get("default-session-ttl-minutes").toString()));
@@ -451,6 +705,13 @@ public class GatewayUpdateRemoteAccess {
       }
       if ((jsonObj.get("legacy-ssh-algorithm") != null && !jsonObj.get("legacy-ssh-algorithm").isJsonNull()) && !jsonObj.get("legacy-ssh-algorithm").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `legacy-ssh-algorithm` to be a primitive type in the JSON string but got `%s`", jsonObj.get("legacy-ssh-algorithm").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("mask-patterns") != null && !jsonObj.get("mask-patterns").isJsonNull() && !jsonObj.get("mask-patterns").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mask-patterns` to be an array in the JSON string but got `%s`", jsonObj.get("mask-patterns").toString()));
+      }
+      if ((jsonObj.get("mask-secrets") != null && !jsonObj.get("mask-secrets").isJsonNull()) && !jsonObj.get("mask-secrets").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mask-secrets` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mask-secrets").toString()));
       }
       if ((jsonObj.get("rdp-target-configuration") != null && !jsonObj.get("rdp-target-configuration").isJsonNull()) && !jsonObj.get("rdp-target-configuration").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rdp-target-configuration` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rdp-target-configuration").toString()));

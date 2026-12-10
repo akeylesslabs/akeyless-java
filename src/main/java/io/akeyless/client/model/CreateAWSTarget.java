@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -64,6 +66,11 @@ public class CreateAWSTarget {
   @SerializedName(SERIALIZED_NAME_COMMENT)
   @javax.annotation.Nullable
   private String comment;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
@@ -197,6 +204,33 @@ public class CreateAWSTarget {
 
   public void setComment(@javax.annotation.Nullable String comment) {
     this.comment = comment;
+  }
+
+
+  public CreateAWSTarget customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public CreateAWSTarget putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -498,6 +532,7 @@ public class CreateAWSTarget {
     return Objects.equals(this.accessKey, createAWSTarget.accessKey) &&
         Objects.equals(this.accessKeyId, createAWSTarget.accessKeyId) &&
         Objects.equals(this.comment, createAWSTarget.comment) &&
+        Objects.equals(this.customField, createAWSTarget.customField) &&
         Objects.equals(this.description, createAWSTarget.description) &&
         Objects.equals(this.generateExternalId, createAWSTarget.generateExternalId) &&
         Objects.equals(this.json, createAWSTarget.json) &&
@@ -517,7 +552,7 @@ public class CreateAWSTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessKey, accessKeyId, comment, description, generateExternalId, json, key, lockOnRead, lockTtl, maxVersions, name, region, roleArn, rotateOnUnlock, sessionToken, token, uidToken, useGwCloudIdentity);
+    return Objects.hash(accessKey, accessKeyId, comment, customField, description, generateExternalId, json, key, lockOnRead, lockTtl, maxVersions, name, region, roleArn, rotateOnUnlock, sessionToken, token, uidToken, useGwCloudIdentity);
   }
 
   @Override
@@ -527,6 +562,7 @@ public class CreateAWSTarget {
     sb.append("    accessKey: ").append(toIndentedString(accessKey)).append("\n");
     sb.append("    accessKeyId: ").append(toIndentedString(accessKeyId)).append("\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    generateExternalId: ").append(toIndentedString(generateExternalId)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
@@ -560,7 +596,7 @@ public class CreateAWSTarget {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-key", "access-key-id", "comment", "description", "generate-external-id", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "region", "role-arn", "rotate-on-unlock", "session-token", "token", "uid-token", "use-gw-cloud-identity"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-key", "access-key-id", "comment", "custom-field", "description", "generate-external-id", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "region", "role-arn", "rotate-on-unlock", "session-token", "token", "uid-token", "use-gw-cloud-identity"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("access-key", "access-key-id", "name"));

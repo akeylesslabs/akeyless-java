@@ -27,6 +27,7 @@
 |**f5BigIpTargetDetails** | [**F5BigIpTargetDetails**](F5BigIpTargetDetails.md) |  |  [optional] |
 |**gcpTargetDetails** | [**GcpTargetDetails**](GcpTargetDetails.md) |  |  [optional] |
 |**geminiTargetDetails** | [**GeminiTargetDetails**](GeminiTargetDetails.md) |  |  [optional] |
+|**genericAcmeTargetDetails** | [**GenericACMETargetDetails**](GenericACMETargetDetails.md) |  |  [optional] |
 |**githubTargetDetails** | [**GithubTargetDetails**](GithubTargetDetails.md) |  |  [optional] |
 |**gitlabTargetDetails** | [**GitlabTargetDetails**](GitlabTargetDetails.md) |  |  [optional] |
 |**gkeTargetDetails** | [**GKETargetDetails**](GKETargetDetails.md) |  |  [optional] |

@@ -74,6 +74,11 @@ public class RotatedSecretCreateLdap {
   @javax.annotation.Nullable
   private String autoRotate;
 
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
+
   public static final String SERIALIZED_NAME_DELETE_PROTECTION = "delete_protection";
   @SerializedName(SERIALIZED_NAME_DELETE_PROTECTION)
   @javax.annotation.Nullable
@@ -332,7 +337,7 @@ public class RotatedSecretCreateLdap {
   }
 
   /**
-   * Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+   * Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
    * @return araEnabled
    */
   @javax.annotation.Nullable
@@ -383,6 +388,33 @@ public class RotatedSecretCreateLdap {
   }
 
 
+  public RotatedSecretCreateLdap customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public RotatedSecretCreateLdap putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+  }
+
+
   public RotatedSecretCreateLdap deleteProtection(@javax.annotation.Nullable String deleteProtection) {
     this.deleteProtection = deleteProtection;
     return this;
@@ -427,7 +459,7 @@ public class RotatedSecretCreateLdap {
   }
 
   /**
-   * EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+   * Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
    * @return enableAgenticRuntimeAuthority
    */
   @javax.annotation.Nullable
@@ -446,7 +478,7 @@ public class RotatedSecretCreateLdap {
   }
 
   /**
-   * Turns on AI Quorum checks for this item.
+   * Deprecated, use update-item. Turns on AI Quorum checks for this item.
    * @return enableAiQuorum
    */
   @javax.annotation.Nullable
@@ -492,7 +524,7 @@ public class RotatedSecretCreateLdap {
   }
 
   /**
-   * Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
+   * Deprecated, use update-item. Agentic input rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Sanitize input)
    * @return inputRule
    */
   @javax.annotation.Nullable
@@ -679,7 +711,7 @@ public class RotatedSecretCreateLdap {
   }
 
   /**
-   * Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
+   * Deprecated, use update-item. Agentic output rule in name&#x3D;...,rule&#x3D;... format (e.g. name&#x3D;rule1,rule&#x3D;Mask secrets)
    * @return outputRule
    */
   @javax.annotation.Nullable
@@ -717,7 +749,7 @@ public class RotatedSecretCreateLdap {
   }
 
   /**
-   * StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+   * Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
    * @return rotateAfterDisconnect
    */
   @javax.annotation.Nullable
@@ -1327,6 +1359,7 @@ public class RotatedSecretCreateLdap {
         Objects.equals(this.araEnabled, rotatedSecretCreateLdap.araEnabled) &&
         Objects.equals(this.authenticationCredentials, rotatedSecretCreateLdap.authenticationCredentials) &&
         Objects.equals(this.autoRotate, rotatedSecretCreateLdap.autoRotate) &&
+        Objects.equals(this.customField, rotatedSecretCreateLdap.customField) &&
         Objects.equals(this.deleteProtection, rotatedSecretCreateLdap.deleteProtection) &&
         Objects.equals(this.description, rotatedSecretCreateLdap.description) &&
         Objects.equals(this.enableAgenticRuntimeAuthority, rotatedSecretCreateLdap.enableAgenticRuntimeAuthority) &&
@@ -1377,7 +1410,7 @@ public class RotatedSecretCreateLdap {
 
   @Override
   public int hashCode() {
-    return Objects.hash(providerType, araEnabled, authenticationCredentials, autoRotate, deleteProtection, description, enableAgenticRuntimeAuthority, enableAiQuorum, hostProvider, inputRule, itemCustomFields, json, key, lockDuringSraSession, lockOnRead, lockTtl, maxVersions, name, outputRule, passwordLength, rotateAfterDisconnect, rotateOnUnlock, rotatedPassword, rotatedUsername, rotationEventIn, rotationHour, rotationInterval, rotatorType, secureAccessBastionIssuer, secureAccessCertificateIssuer, secureAccessEnable, secureAccessEnforceHostsRestriction, secureAccessHost, secureAccessRdpDomain, secureAccessUrl, secureAccessWeb, secureAccessWebBrowsing, secureAccessWebProxy, skipDryRun, tags, target, targetName, token, uidToken, useCapitalLetters, useLowerLetters, useNumbers, useSpecialCharacters, userAttribute, userDn);
+    return Objects.hash(providerType, araEnabled, authenticationCredentials, autoRotate, customField, deleteProtection, description, enableAgenticRuntimeAuthority, enableAiQuorum, hostProvider, inputRule, itemCustomFields, json, key, lockDuringSraSession, lockOnRead, lockTtl, maxVersions, name, outputRule, passwordLength, rotateAfterDisconnect, rotateOnUnlock, rotatedPassword, rotatedUsername, rotationEventIn, rotationHour, rotationInterval, rotatorType, secureAccessBastionIssuer, secureAccessCertificateIssuer, secureAccessEnable, secureAccessEnforceHostsRestriction, secureAccessHost, secureAccessRdpDomain, secureAccessUrl, secureAccessWeb, secureAccessWebBrowsing, secureAccessWebProxy, skipDryRun, tags, target, targetName, token, uidToken, useCapitalLetters, useLowerLetters, useNumbers, useSpecialCharacters, userAttribute, userDn);
   }
 
   @Override
@@ -1388,6 +1421,7 @@ public class RotatedSecretCreateLdap {
     sb.append("    araEnabled: ").append(toIndentedString(araEnabled)).append("\n");
     sb.append("    authenticationCredentials: ").append(toIndentedString(authenticationCredentials)).append("\n");
     sb.append("    autoRotate: ").append(toIndentedString(autoRotate)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    deleteProtection: ").append(toIndentedString(deleteProtection)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    enableAgenticRuntimeAuthority: ").append(toIndentedString(enableAgenticRuntimeAuthority)).append("\n");
@@ -1452,7 +1486,7 @@ public class RotatedSecretCreateLdap {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("ProviderType", "ara-enabled", "authentication-credentials", "auto-rotate", "delete_protection", "description", "enable-agentic-runtime-authority", "enable-ai-quorum", "host-provider", "input-rule", "item-custom-fields", "json", "key", "lock-during-sra-session", "lock-on-read", "lock-ttl", "max-versions", "name", "output-rule", "password-length", "rotate-after-disconnect", "rotate-on-unlock", "rotated-password", "rotated-username", "rotation-event-in", "rotation-hour", "rotation-interval", "rotator-type", "secure-access-bastion-issuer", "secure-access-certificate-issuer", "secure-access-enable", "secure-access-enforce-hosts-restriction", "secure-access-host", "secure-access-rdp-domain", "secure-access-url", "secure-access-web", "secure-access-web-browsing", "secure-access-web-proxy", "skip-dry-run", "tags", "target", "target-name", "token", "uid-token", "use-capital-letters", "use-lower-letters", "use-numbers", "use-special-characters", "user-attribute", "user-dn"));
+    openapiFields = new HashSet<String>(Arrays.asList("ProviderType", "ara-enabled", "authentication-credentials", "auto-rotate", "custom-field", "delete_protection", "description", "enable-agentic-runtime-authority", "enable-ai-quorum", "host-provider", "input-rule", "item-custom-fields", "json", "key", "lock-during-sra-session", "lock-on-read", "lock-ttl", "max-versions", "name", "output-rule", "password-length", "rotate-after-disconnect", "rotate-on-unlock", "rotated-password", "rotated-username", "rotation-event-in", "rotation-hour", "rotation-interval", "rotator-type", "secure-access-bastion-issuer", "secure-access-certificate-issuer", "secure-access-enable", "secure-access-enforce-hosts-restriction", "secure-access-host", "secure-access-rdp-domain", "secure-access-url", "secure-access-web", "secure-access-web-browsing", "secure-access-web-proxy", "skip-dry-run", "tags", "target", "target-name", "token", "uid-token", "use-capital-letters", "use-lower-letters", "use-numbers", "use-special-characters", "user-attribute", "user-dn"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "rotator-type", "target-name"));

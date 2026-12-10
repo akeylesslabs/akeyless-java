@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +61,11 @@ public class CreateWindowsTarget {
   @SerializedName(SERIALIZED_NAME_CONNECTION_TYPE)
   @javax.annotation.Nullable
   private String connectionType = "credentials";
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
@@ -183,6 +190,33 @@ public class CreateWindowsTarget {
 
   public void setConnectionType(@javax.annotation.Nullable String connectionType) {
     this.connectionType = connectionType;
+  }
+
+
+  public CreateWindowsTarget customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public CreateWindowsTarget putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -521,6 +555,7 @@ public class CreateWindowsTarget {
     CreateWindowsTarget createWindowsTarget = (CreateWindowsTarget) o;
     return Objects.equals(this.certificate, createWindowsTarget.certificate) &&
         Objects.equals(this.connectionType, createWindowsTarget.connectionType) &&
+        Objects.equals(this.customField, createWindowsTarget.customField) &&
         Objects.equals(this.description, createWindowsTarget.description) &&
         Objects.equals(this.domain, createWindowsTarget.domain) &&
         Objects.equals(this.hostname, createWindowsTarget.hostname) &&
@@ -542,7 +577,7 @@ public class CreateWindowsTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(certificate, connectionType, description, domain, hostname, json, key, lockOnRead, lockTtl, maxVersions, name, parentTargetName, password, port, rotateOnUnlock, token, uidToken, useTls, username);
+    return Objects.hash(certificate, connectionType, customField, description, domain, hostname, json, key, lockOnRead, lockTtl, maxVersions, name, parentTargetName, password, port, rotateOnUnlock, token, uidToken, useTls, username);
   }
 
   @Override
@@ -551,6 +586,7 @@ public class CreateWindowsTarget {
     sb.append("class CreateWindowsTarget {\n");
     sb.append("    certificate: ").append(toIndentedString(certificate)).append("\n");
     sb.append("    connectionType: ").append(toIndentedString(connectionType)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    hostname: ").append(toIndentedString(hostname)).append("\n");
@@ -586,7 +622,7 @@ public class CreateWindowsTarget {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("certificate", "connection-type", "description", "domain", "hostname", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "parent-target-name", "password", "port", "rotate-on-unlock", "token", "uid-token", "use-tls", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("certificate", "connection-type", "custom-field", "description", "domain", "hostname", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "parent-target-name", "password", "port", "rotate-on-unlock", "token", "uid-token", "use-tls", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("hostname", "name", "password", "username"));

@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import io.akeyless.client.model.AWSGatewayCloudIdentityExternalIdOpt;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -60,6 +62,11 @@ public class AliCloudTargetDetails {
   @SerializedName(SERIALIZED_NAME_ACCESS_KEY_ID)
   @javax.annotation.Nullable
   private String accessKeyId;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
 
   public static final String SERIALIZED_NAME_GW_CLOUD_IDENTITY_EXTERNAL_ID_OPT = "gw_cloud_identity_external_id_opt";
   @SerializedName(SERIALIZED_NAME_GW_CLOUD_IDENTITY_EXTERNAL_ID_OPT)
@@ -119,6 +126,33 @@ public class AliCloudTargetDetails {
 
   public void setAccessKeyId(@javax.annotation.Nullable String accessKeyId) {
     this.accessKeyId = accessKeyId;
+  }
+
+
+  public AliCloudTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public AliCloudTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
   }
 
 
@@ -210,6 +244,7 @@ public class AliCloudTargetDetails {
     AliCloudTargetDetails aliCloudTargetDetails = (AliCloudTargetDetails) o;
     return Objects.equals(this.accessKey, aliCloudTargetDetails.accessKey) &&
         Objects.equals(this.accessKeyId, aliCloudTargetDetails.accessKeyId) &&
+        Objects.equals(this.customFields, aliCloudTargetDetails.customFields) &&
         Objects.equals(this.gwCloudIdentityExternalIdOpt, aliCloudTargetDetails.gwCloudIdentityExternalIdOpt) &&
         Objects.equals(this.region, aliCloudTargetDetails.region) &&
         Objects.equals(this.sessionToken, aliCloudTargetDetails.sessionToken) &&
@@ -218,7 +253,7 @@ public class AliCloudTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessKey, accessKeyId, gwCloudIdentityExternalIdOpt, region, sessionToken, useGwCloudIdentity);
+    return Objects.hash(accessKey, accessKeyId, customFields, gwCloudIdentityExternalIdOpt, region, sessionToken, useGwCloudIdentity);
   }
 
   @Override
@@ -227,6 +262,7 @@ public class AliCloudTargetDetails {
     sb.append("class AliCloudTargetDetails {\n");
     sb.append("    accessKey: ").append(toIndentedString(accessKey)).append("\n");
     sb.append("    accessKeyId: ").append(toIndentedString(accessKeyId)).append("\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    gwCloudIdentityExternalIdOpt: ").append(toIndentedString(gwCloudIdentityExternalIdOpt)).append("\n");
     sb.append("    region: ").append(toIndentedString(region)).append("\n");
     sb.append("    sessionToken: ").append(toIndentedString(sessionToken)).append("\n");
@@ -249,7 +285,7 @@ public class AliCloudTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access_key", "access_key_id", "gw_cloud_identity_external_id_opt", "region", "session_token", "use_gw_cloud_identity"));
+    openapiFields = new HashSet<String>(Arrays.asList("access_key", "access_key_id", "custom_fields", "gw_cloud_identity_external_id_opt", "region", "session_token", "use_gw_cloud_identity"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

@@ -63,10 +63,25 @@ public class ListItemsOutput {
   @javax.annotation.Nullable
   private List<Item> items = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_KEY_DETAILS_INCLUDED = "key_details_included";
+  @SerializedName(SERIALIZED_NAME_KEY_DETAILS_INCLUDED)
+  @javax.annotation.Nullable
+  private Boolean keyDetailsIncluded;
+
+  public static final String SERIALIZED_NAME_KEY_DETAILS_PARTIAL = "key_details_partial";
+  @SerializedName(SERIALIZED_NAME_KEY_DETAILS_PARTIAL)
+  @javax.annotation.Nullable
+  private Boolean keyDetailsPartial;
+
   public static final String SERIALIZED_NAME_NEXT_PAGE = "next_page";
   @SerializedName(SERIALIZED_NAME_NEXT_PAGE)
   @javax.annotation.Nullable
   private String nextPage;
+
+  public static final String SERIALIZED_NAME_PROTECTION_KEY_NAMES_PARTIAL = "protection_key_names_partial";
+  @SerializedName(SERIALIZED_NAME_PROTECTION_KEY_NAMES_PARTIAL)
+  @javax.annotation.Nullable
+  private Boolean protectionKeyNamesPartial;
 
   public ListItemsOutput() {
   }
@@ -117,6 +132,44 @@ public class ListItemsOutput {
   }
 
 
+  public ListItemsOutput keyDetailsIncluded(@javax.annotation.Nullable Boolean keyDetailsIncluded) {
+    this.keyDetailsIncluded = keyDetailsIncluded;
+    return this;
+  }
+
+  /**
+   * KeyDetailsIncluded is set when WithKeyDetails was asked for and served; a server without the option leaves it false.
+   * @return keyDetailsIncluded
+   */
+  @javax.annotation.Nullable
+  public Boolean getKeyDetailsIncluded() {
+    return keyDetailsIncluded;
+  }
+
+  public void setKeyDetailsIncluded(@javax.annotation.Nullable Boolean keyDetailsIncluded) {
+    this.keyDetailsIncluded = keyDetailsIncluded;
+  }
+
+
+  public ListItemsOutput keyDetailsPartial(@javax.annotation.Nullable Boolean keyDetailsPartial) {
+    this.keyDetailsPartial = keyDetailsPartial;
+    return this;
+  }
+
+  /**
+   * KeyDetailsPartial is set when the key details of some keys of this page could not be read: those keys are listed without them.
+   * @return keyDetailsPartial
+   */
+  @javax.annotation.Nullable
+  public Boolean getKeyDetailsPartial() {
+    return keyDetailsPartial;
+  }
+
+  public void setKeyDetailsPartial(@javax.annotation.Nullable Boolean keyDetailsPartial) {
+    this.keyDetailsPartial = keyDetailsPartial;
+  }
+
+
   public ListItemsOutput nextPage(@javax.annotation.Nullable String nextPage) {
     this.nextPage = nextPage;
     return this;
@@ -136,6 +189,25 @@ public class ListItemsOutput {
   }
 
 
+  public ListItemsOutput protectionKeyNamesPartial(@javax.annotation.Nullable Boolean protectionKeyNamesPartial) {
+    this.protectionKeyNamesPartial = protectionKeyNamesPartial;
+    return this;
+  }
+
+  /**
+   * ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked for and the protection keys of some secrets of this page could not be read: those secrets are listed without the name.
+   * @return protectionKeyNamesPartial
+   */
+  @javax.annotation.Nullable
+  public Boolean getProtectionKeyNamesPartial() {
+    return protectionKeyNamesPartial;
+  }
+
+  public void setProtectionKeyNamesPartial(@javax.annotation.Nullable Boolean protectionKeyNamesPartial) {
+    this.protectionKeyNamesPartial = protectionKeyNamesPartial;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -148,12 +220,15 @@ public class ListItemsOutput {
     ListItemsOutput listItemsOutput = (ListItemsOutput) o;
     return Objects.equals(this.hasNext, listItemsOutput.hasNext) &&
         Objects.equals(this.items, listItemsOutput.items) &&
-        Objects.equals(this.nextPage, listItemsOutput.nextPage);
+        Objects.equals(this.keyDetailsIncluded, listItemsOutput.keyDetailsIncluded) &&
+        Objects.equals(this.keyDetailsPartial, listItemsOutput.keyDetailsPartial) &&
+        Objects.equals(this.nextPage, listItemsOutput.nextPage) &&
+        Objects.equals(this.protectionKeyNamesPartial, listItemsOutput.protectionKeyNamesPartial);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hasNext, items, nextPage);
+    return Objects.hash(hasNext, items, keyDetailsIncluded, keyDetailsPartial, nextPage, protectionKeyNamesPartial);
   }
 
   @Override
@@ -162,7 +237,10 @@ public class ListItemsOutput {
     sb.append("class ListItemsOutput {\n");
     sb.append("    hasNext: ").append(toIndentedString(hasNext)).append("\n");
     sb.append("    items: ").append(toIndentedString(items)).append("\n");
+    sb.append("    keyDetailsIncluded: ").append(toIndentedString(keyDetailsIncluded)).append("\n");
+    sb.append("    keyDetailsPartial: ").append(toIndentedString(keyDetailsPartial)).append("\n");
     sb.append("    nextPage: ").append(toIndentedString(nextPage)).append("\n");
+    sb.append("    protectionKeyNamesPartial: ").append(toIndentedString(protectionKeyNamesPartial)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -181,7 +259,7 @@ public class ListItemsOutput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("has_next", "items", "next_page"));
+    openapiFields = new HashSet<String>(Arrays.asList("has_next", "items", "key_details_included", "key_details_partial", "next_page", "protection_key_names_partial"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

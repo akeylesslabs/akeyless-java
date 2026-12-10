@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +56,11 @@ public class TargetUpdateOkta {
   @SerializedName(SERIALIZED_NAME_API_TOKEN)
   @javax.annotation.Nullable
   private String apiToken;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DELETE_PROTECTION = "delete_protection";
   @SerializedName(SERIALIZED_NAME_DELETE_PROTECTION)
@@ -144,6 +151,33 @@ public class TargetUpdateOkta {
 
   public void setApiToken(@javax.annotation.Nullable String apiToken) {
     this.apiToken = apiToken;
+  }
+
+
+  public TargetUpdateOkta customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public TargetUpdateOkta putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -424,6 +458,7 @@ public class TargetUpdateOkta {
     }
     TargetUpdateOkta targetUpdateOkta = (TargetUpdateOkta) o;
     return Objects.equals(this.apiToken, targetUpdateOkta.apiToken) &&
+        Objects.equals(this.customField, targetUpdateOkta.customField) &&
         Objects.equals(this.deleteProtection, targetUpdateOkta.deleteProtection) &&
         Objects.equals(this.description, targetUpdateOkta.description) &&
         Objects.equals(this.json, targetUpdateOkta.json) &&
@@ -442,7 +477,7 @@ public class TargetUpdateOkta {
 
   @Override
   public int hashCode() {
-    return Objects.hash(apiToken, deleteProtection, description, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, rotateOnUnlock, token, uidToken, url);
+    return Objects.hash(apiToken, customField, deleteProtection, description, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, rotateOnUnlock, token, uidToken, url);
   }
 
   @Override
@@ -450,6 +485,7 @@ public class TargetUpdateOkta {
     StringBuilder sb = new StringBuilder();
     sb.append("class TargetUpdateOkta {\n");
     sb.append("    apiToken: ").append(toIndentedString(apiToken)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    deleteProtection: ").append(toIndentedString(deleteProtection)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
@@ -482,7 +518,7 @@ public class TargetUpdateOkta {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("api-token", "delete_protection", "description", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "rotate-on-unlock", "token", "uid-token", "url"));
+    openapiFields = new HashSet<String>(Arrays.asList("api-token", "custom-field", "delete_protection", "description", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "rotate-on-unlock", "token", "uid-token", "url"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));

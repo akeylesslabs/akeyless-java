@@ -10,6 +10,7 @@ targetCreateAnthropic is a command that creates a new anthropic target
 |------------ | ------------- | ------------- | -------------|
 |**anthropicUrl** | **String** | Base URL of the Anthropic API |  [optional] |
 |**apiKey** | **String** | API key for Anthropic |  [optional] |
+|**complianceKey** | **String** | Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity |  [optional] |
 |**deleteProtection** | **String** | Protection from accidental deletion of this object [true/false] |  [optional] |
 |**description** | **String** | Description of the object |  [optional] |
 |**json** | **Boolean** | Set output format to JSON |  [optional] |
@@ -24,7 +25,7 @@ targetCreateAnthropic is a command that creates a new anthropic target
 |**useGwCloudIdentity** | **Boolean** | Use the Gateway&#39;s cloud identity (Anthropic Workload Identity Federation) instead of an API key |  [optional] |
 |**wifAzureAudience** | **String** | Identifier URI (api://&lt;app-id&gt;) of the Entra app registration for the Claude API audience, required with the azure source |  [optional] |
 |**wifFederationRuleId** | **String** | Federation rule ID (fdrl_...), required with use-gw-cloud-identity |  [optional] |
-|**wifIdentityTokenSource** | **String** | Where the Gateway reads its identity token: file (default), gcp, aws or azure |  [optional] |
+|**wifIdentityTokenSource** | **String** | Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure |  [optional] |
 |**wifOrganizationId** | **String** | Anthropic organization ID (UUID), required with use-gw-cloud-identity |  [optional] |
 |**wifServiceAccountId** | **String** | Claude service account ID (svac_...), required with use-gw-cloud-identity |  [optional] |
 |**wifWorkspaceId** | **String** | Workspace ID (wrkspc_...), needed only when the federation rule covers more than one workspace |  [optional] |

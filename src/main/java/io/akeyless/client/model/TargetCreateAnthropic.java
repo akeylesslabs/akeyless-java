@@ -60,6 +60,11 @@ public class TargetCreateAnthropic {
   @javax.annotation.Nullable
   private String apiKey;
 
+  public static final String SERIALIZED_NAME_COMPLIANCE_KEY = "compliance-key";
+  @SerializedName(SERIALIZED_NAME_COMPLIANCE_KEY)
+  @javax.annotation.Nullable
+  private String complianceKey;
+
   public static final String SERIALIZED_NAME_DELETE_PROTECTION = "delete_protection";
   @SerializedName(SERIALIZED_NAME_DELETE_PROTECTION)
   @javax.annotation.Nullable
@@ -188,6 +193,25 @@ public class TargetCreateAnthropic {
 
   public void setApiKey(@javax.annotation.Nullable String apiKey) {
     this.apiKey = apiKey;
+  }
+
+
+  public TargetCreateAnthropic complianceKey(@javax.annotation.Nullable String complianceKey) {
+    this.complianceKey = complianceKey;
+    return this;
+  }
+
+  /**
+   * Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
+   * @return complianceKey
+   */
+  @javax.annotation.Nullable
+  public String getComplianceKey() {
+    return complianceKey;
+  }
+
+  public void setComplianceKey(@javax.annotation.Nullable String complianceKey) {
+    this.complianceKey = complianceKey;
   }
 
 
@@ -463,7 +487,7 @@ public class TargetCreateAnthropic {
   }
 
   /**
-   * Where the Gateway reads its identity token: file (default), gcp, aws or azure
+   * Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure
    * @return wifIdentityTokenSource
    */
   @javax.annotation.Nullable
@@ -545,6 +569,7 @@ public class TargetCreateAnthropic {
     TargetCreateAnthropic targetCreateAnthropic = (TargetCreateAnthropic) o;
     return Objects.equals(this.anthropicUrl, targetCreateAnthropic.anthropicUrl) &&
         Objects.equals(this.apiKey, targetCreateAnthropic.apiKey) &&
+        Objects.equals(this.complianceKey, targetCreateAnthropic.complianceKey) &&
         Objects.equals(this.deleteProtection, targetCreateAnthropic.deleteProtection) &&
         Objects.equals(this.description, targetCreateAnthropic.description) &&
         Objects.equals(this.json, targetCreateAnthropic.json) &&
@@ -567,7 +592,7 @@ public class TargetCreateAnthropic {
 
   @Override
   public int hashCode() {
-    return Objects.hash(anthropicUrl, apiKey, deleteProtection, description, json, key, lockOnRead, lockTtl, maxVersions, name, rotateOnUnlock, token, uidToken, useGwCloudIdentity, wifAzureAudience, wifFederationRuleId, wifIdentityTokenSource, wifOrganizationId, wifServiceAccountId, wifWorkspaceId);
+    return Objects.hash(anthropicUrl, apiKey, complianceKey, deleteProtection, description, json, key, lockOnRead, lockTtl, maxVersions, name, rotateOnUnlock, token, uidToken, useGwCloudIdentity, wifAzureAudience, wifFederationRuleId, wifIdentityTokenSource, wifOrganizationId, wifServiceAccountId, wifWorkspaceId);
   }
 
   @Override
@@ -576,6 +601,7 @@ public class TargetCreateAnthropic {
     sb.append("class TargetCreateAnthropic {\n");
     sb.append("    anthropicUrl: ").append(toIndentedString(anthropicUrl)).append("\n");
     sb.append("    apiKey: ").append(toIndentedString(apiKey)).append("\n");
+    sb.append("    complianceKey: ").append(toIndentedString(complianceKey)).append("\n");
     sb.append("    deleteProtection: ").append(toIndentedString(deleteProtection)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
@@ -612,7 +638,7 @@ public class TargetCreateAnthropic {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("anthropic-url", "api-key", "delete_protection", "description", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "rotate-on-unlock", "token", "uid-token", "use-gw-cloud-identity", "wif-azure-audience", "wif-federation-rule-id", "wif-identity-token-source", "wif-organization-id", "wif-service-account-id", "wif-workspace-id"));
+    openapiFields = new HashSet<String>(Arrays.asList("anthropic-url", "api-key", "compliance-key", "delete_protection", "description", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "rotate-on-unlock", "token", "uid-token", "use-gw-cloud-identity", "wif-azure-audience", "wif-federation-rule-id", "wif-identity-token-source", "wif-organization-id", "wif-service-account-id", "wif-workspace-id"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -651,6 +677,9 @@ public class TargetCreateAnthropic {
       }
       if ((jsonObj.get("api-key") != null && !jsonObj.get("api-key").isJsonNull()) && !jsonObj.get("api-key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `api-key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("api-key").toString()));
+      }
+      if ((jsonObj.get("compliance-key") != null && !jsonObj.get("compliance-key").isJsonNull()) && !jsonObj.get("compliance-key").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `compliance-key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("compliance-key").toString()));
       }
       if ((jsonObj.get("delete_protection") != null && !jsonObj.get("delete_protection").isJsonNull()) && !jsonObj.get("delete_protection").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `delete_protection` to be a primitive type in the JSON string but got `%s`", jsonObj.get("delete_protection").toString()));

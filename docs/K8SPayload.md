@@ -10,6 +10,7 @@
 |**ca** | **List&lt;Integer&gt;** |  |  [optional] |
 |**clientCert** | **List&lt;Integer&gt;** |  |  [optional] |
 |**clientKey** | **List&lt;Integer&gt;** |  |  [optional] |
+|**k8sTargetId** | **Long** |  |  [optional] |
 |**namespace** | **String** |  |  [optional] |
 |**password** | **String** |  |  [optional] |
 |**server** | **String** |  |  [optional] |

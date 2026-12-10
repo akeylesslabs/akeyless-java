@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class F5BigIpTargetDetails {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
+
   public static final String SERIALIZED_NAME_PASSWORD = "password";
   @SerializedName(SERIALIZED_NAME_PASSWORD)
   @javax.annotation.Nullable
@@ -67,6 +74,33 @@ public class F5BigIpTargetDetails {
 
   public F5BigIpTargetDetails() {
   }
+
+  public F5BigIpTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public F5BigIpTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+  }
+
 
   public F5BigIpTargetDetails password(@javax.annotation.Nullable String password) {
     this.password = password;
@@ -135,20 +169,22 @@ public class F5BigIpTargetDetails {
       return false;
     }
     F5BigIpTargetDetails f5BigIpTargetDetails = (F5BigIpTargetDetails) o;
-    return Objects.equals(this.password, f5BigIpTargetDetails.password) &&
+    return Objects.equals(this.customFields, f5BigIpTargetDetails.customFields) &&
+        Objects.equals(this.password, f5BigIpTargetDetails.password) &&
         Objects.equals(this.url, f5BigIpTargetDetails.url) &&
         Objects.equals(this.username, f5BigIpTargetDetails.username);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(password, url, username);
+    return Objects.hash(customFields, password, url, username);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class F5BigIpTargetDetails {\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
     sb.append("    url: ").append(toIndentedString(url)).append("\n");
     sb.append("    username: ").append(toIndentedString(username)).append("\n");
@@ -170,7 +206,7 @@ public class F5BigIpTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("password", "url", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom_fields", "password", "url", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

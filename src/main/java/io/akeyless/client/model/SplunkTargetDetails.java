@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import io.akeyless.client.model.SplunkPayload;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -60,6 +62,11 @@ public class SplunkTargetDetails {
   @SerializedName(SERIALIZED_NAME_AUTH_MODE)
   @javax.annotation.Nullable
   private String authMode;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
 
   public static final String SERIALIZED_NAME_PASSWORD = "password";
   @SerializedName(SERIALIZED_NAME_PASSWORD)
@@ -134,6 +141,33 @@ public class SplunkTargetDetails {
 
   public void setAuthMode(@javax.annotation.Nullable String authMode) {
     this.authMode = authMode;
+  }
+
+
+  public SplunkTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public SplunkTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
   }
 
 
@@ -282,6 +316,7 @@ public class SplunkTargetDetails {
     SplunkTargetDetails splunkTargetDetails = (SplunkTargetDetails) o;
     return Objects.equals(this.audience, splunkTargetDetails.audience) &&
         Objects.equals(this.authMode, splunkTargetDetails.authMode) &&
+        Objects.equals(this.customFields, splunkTargetDetails.customFields) &&
         Objects.equals(this.password, splunkTargetDetails.password) &&
         Objects.equals(this.splunkPayload, splunkTargetDetails.splunkPayload) &&
         Objects.equals(this.splunkUrl, splunkTargetDetails.splunkUrl) &&
@@ -293,7 +328,7 @@ public class SplunkTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audience, authMode, password, splunkPayload, splunkUrl, token, tokenOwner, useTls, username);
+    return Objects.hash(audience, authMode, customFields, password, splunkPayload, splunkUrl, token, tokenOwner, useTls, username);
   }
 
   @Override
@@ -302,6 +337,7 @@ public class SplunkTargetDetails {
     sb.append("class SplunkTargetDetails {\n");
     sb.append("    audience: ").append(toIndentedString(audience)).append("\n");
     sb.append("    authMode: ").append(toIndentedString(authMode)).append("\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
     sb.append("    splunkPayload: ").append(toIndentedString(splunkPayload)).append("\n");
     sb.append("    splunkUrl: ").append(toIndentedString(splunkUrl)).append("\n");
@@ -327,7 +363,7 @@ public class SplunkTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audience", "auth_mode", "password", "splunk_payload", "splunk_url", "token", "token_owner", "use_tls", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("audience", "auth_mode", "custom_fields", "password", "splunk_payload", "splunk_url", "token", "token_owner", "use_tls", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

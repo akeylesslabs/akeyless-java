@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +56,11 @@ public class CreateDockerhubTarget {
   @SerializedName(SERIALIZED_NAME_COMMENT)
   @javax.annotation.Nullable
   private String comment;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
@@ -134,6 +141,33 @@ public class CreateDockerhubTarget {
 
   public void setComment(@javax.annotation.Nullable String comment) {
     this.comment = comment;
+  }
+
+
+  public CreateDockerhubTarget customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public CreateDockerhubTarget putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -376,6 +410,7 @@ public class CreateDockerhubTarget {
     }
     CreateDockerhubTarget createDockerhubTarget = (CreateDockerhubTarget) o;
     return Objects.equals(this.comment, createDockerhubTarget.comment) &&
+        Objects.equals(this.customField, createDockerhubTarget.customField) &&
         Objects.equals(this.description, createDockerhubTarget.description) &&
         Objects.equals(this.dockerhubPassword, createDockerhubTarget.dockerhubPassword) &&
         Objects.equals(this.dockerhubUsername, createDockerhubTarget.dockerhubUsername) &&
@@ -392,7 +427,7 @@ public class CreateDockerhubTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(comment, description, dockerhubPassword, dockerhubUsername, json, key, lockOnRead, lockTtl, maxVersions, name, rotateOnUnlock, token, uidToken);
+    return Objects.hash(comment, customField, description, dockerhubPassword, dockerhubUsername, json, key, lockOnRead, lockTtl, maxVersions, name, rotateOnUnlock, token, uidToken);
   }
 
   @Override
@@ -400,6 +435,7 @@ public class CreateDockerhubTarget {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateDockerhubTarget {\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    dockerhubPassword: ").append(toIndentedString(dockerhubPassword)).append("\n");
     sb.append("    dockerhubUsername: ").append(toIndentedString(dockerhubUsername)).append("\n");
@@ -430,7 +466,7 @@ public class CreateDockerhubTarget {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("comment", "description", "dockerhub-password", "dockerhub-username", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "rotate-on-unlock", "token", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("comment", "custom-field", "description", "dockerhub-password", "dockerhub-username", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "rotate-on-unlock", "token", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));

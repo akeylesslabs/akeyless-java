@@ -10,6 +10,7 @@ SplunkTargetDetails defines details related to connecting to a Splunk server
 |------------ | ------------- | ------------- | -------------|
 |**audience** | **String** | Token audience |  [optional] |
 |**authMode** | **String** | Authentication mode: \&quot;username\&quot; or \&quot;token\&quot; |  [optional] |
+|**customFields** | **Map&lt;String, String&gt;** |  |  [optional] |
 |**password** | **String** |  |  [optional] |
 |**splunkPayload** | [**SplunkPayload**](SplunkPayload.md) |  |  [optional] |
 |**splunkUrl** | **String** | Splunk server URL |  [optional] |

@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.akeyless.client.model.OracleStandbyDetails;
 import io.akeyless.client.model.WalletDetails;
 import java.io.IOException;
 import java.util.Arrays;
@@ -145,6 +146,11 @@ public class DbTargetDetails {
   @SerializedName(SERIALIZED_NAME_ENABLE_MTLS)
   @javax.annotation.Nullable
   private Boolean enableMtls;
+
+  public static final String SERIALIZED_NAME_ORACLE_STANDBY_DETAILS = "oracle_standby_details";
+  @SerializedName(SERIALIZED_NAME_ORACLE_STANDBY_DETAILS)
+  @javax.annotation.Nullable
+  private OracleStandbyDetails oracleStandbyDetails;
 
   public static final String SERIALIZED_NAME_ORACLE_WALLET_DETAILS = "oracle_wallet_details";
   @SerializedName(SERIALIZED_NAME_ORACLE_WALLET_DETAILS)
@@ -535,6 +541,25 @@ public class DbTargetDetails {
   }
 
 
+  public DbTargetDetails oracleStandbyDetails(@javax.annotation.Nullable OracleStandbyDetails oracleStandbyDetails) {
+    this.oracleStandbyDetails = oracleStandbyDetails;
+    return this;
+  }
+
+  /**
+   * Get oracleStandbyDetails
+   * @return oracleStandbyDetails
+   */
+  @javax.annotation.Nullable
+  public OracleStandbyDetails getOracleStandbyDetails() {
+    return oracleStandbyDetails;
+  }
+
+  public void setOracleStandbyDetails(@javax.annotation.Nullable OracleStandbyDetails oracleStandbyDetails) {
+    this.oracleStandbyDetails = oracleStandbyDetails;
+  }
+
+
   public DbTargetDetails oracleWalletDetails(@javax.annotation.Nullable WalletDetails oracleWalletDetails) {
     this.oracleWalletDetails = oracleWalletDetails;
     return this;
@@ -659,6 +684,7 @@ public class DbTargetDetails {
         Objects.equals(this.dbTenantId, dbTargetDetails.dbTenantId) &&
         Objects.equals(this.dbUserName, dbTargetDetails.dbUserName) &&
         Objects.equals(this.enableMtls, dbTargetDetails.enableMtls) &&
+        Objects.equals(this.oracleStandbyDetails, dbTargetDetails.oracleStandbyDetails) &&
         Objects.equals(this.oracleWalletDetails, dbTargetDetails.oracleWalletDetails) &&
         Objects.equals(this.sfAccount, dbTargetDetails.sfAccount) &&
         Objects.equals(this.skipServerNameValidation, dbTargetDetails.skipServerNameValidation) &&
@@ -668,7 +694,7 @@ public class DbTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientCertificate, clientKeyPassphrase, clientPrivateKey, cloudServiceProvider, clusterMode, connectionType, dbClientId, dbClientSecret, dbHostName, dbName, dbPort, dbPrivateKey, dbPrivateKeyPassphrase, dbPwd, dbServerCertificates, dbServerName, dbTenantId, dbUserName, enableMtls, oracleWalletDetails, sfAccount, skipServerNameValidation, sslConnectionCertificate, sslConnectionMode);
+    return Objects.hash(clientCertificate, clientKeyPassphrase, clientPrivateKey, cloudServiceProvider, clusterMode, connectionType, dbClientId, dbClientSecret, dbHostName, dbName, dbPort, dbPrivateKey, dbPrivateKeyPassphrase, dbPwd, dbServerCertificates, dbServerName, dbTenantId, dbUserName, enableMtls, oracleStandbyDetails, oracleWalletDetails, sfAccount, skipServerNameValidation, sslConnectionCertificate, sslConnectionMode);
   }
 
   @Override
@@ -694,6 +720,7 @@ public class DbTargetDetails {
     sb.append("    dbTenantId: ").append(toIndentedString(dbTenantId)).append("\n");
     sb.append("    dbUserName: ").append(toIndentedString(dbUserName)).append("\n");
     sb.append("    enableMtls: ").append(toIndentedString(enableMtls)).append("\n");
+    sb.append("    oracleStandbyDetails: ").append(toIndentedString(oracleStandbyDetails)).append("\n");
     sb.append("    oracleWalletDetails: ").append(toIndentedString(oracleWalletDetails)).append("\n");
     sb.append("    sfAccount: ").append(toIndentedString(sfAccount)).append("\n");
     sb.append("    skipServerNameValidation: ").append(toIndentedString(skipServerNameValidation)).append("\n");
@@ -717,7 +744,7 @@ public class DbTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("client_certificate", "client_key_passphrase", "client_private_key", "cloud_service_provider", "cluster_mode", "connection_type", "db_client_id", "db_client_secret", "db_host_name", "db_name", "db_port", "db_private_key", "db_private_key_passphrase", "db_pwd", "db_server_certificates", "db_server_name", "db_tenant_id", "db_user_name", "enable_mtls", "oracle_wallet_details", "sf_account", "skip_server_name_validation", "ssl_connection_certificate", "ssl_connection_mode"));
+    openapiFields = new HashSet<String>(Arrays.asList("client_certificate", "client_key_passphrase", "client_private_key", "cloud_service_provider", "cluster_mode", "connection_type", "db_client_id", "db_client_secret", "db_host_name", "db_name", "db_port", "db_private_key", "db_private_key_passphrase", "db_pwd", "db_server_certificates", "db_server_name", "db_tenant_id", "db_user_name", "enable_mtls", "oracle_standby_details", "oracle_wallet_details", "sf_account", "skip_server_name_validation", "ssl_connection_certificate", "ssl_connection_mode"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -794,6 +821,10 @@ public class DbTargetDetails {
       }
       if ((jsonObj.get("db_user_name") != null && !jsonObj.get("db_user_name").isJsonNull()) && !jsonObj.get("db_user_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `db_user_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("db_user_name").toString()));
+      }
+      // validate the optional field `oracle_standby_details`
+      if (jsonObj.get("oracle_standby_details") != null && !jsonObj.get("oracle_standby_details").isJsonNull()) {
+        OracleStandbyDetails.validateJsonElement(jsonObj.get("oracle_standby_details"));
       }
       // validate the optional field `oracle_wallet_details`
       if (jsonObj.get("oracle_wallet_details") != null && !jsonObj.get("oracle_wallet_details").isJsonNull()) {

@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import io.akeyless.client.model.AIConnectorOutput;
 import io.akeyless.client.model.AccountCustomField;
 import io.akeyless.client.model.AccountCustomFieldCreate;
 import io.akeyless.client.model.AccountCustomFieldCreateOutput;
@@ -35,6 +36,9 @@ import io.akeyless.client.model.AccountCustomFieldGet;
 import io.akeyless.client.model.AccountCustomFieldGetOutput;
 import io.akeyless.client.model.AccountCustomFieldList;
 import io.akeyless.client.model.AccountCustomFieldUpdate;
+import io.akeyless.client.model.AiConnectorAdd;
+import io.akeyless.client.model.AiConnectorList;
+import io.akeyless.client.model.AiConnectorRemove;
 import io.akeyless.client.model.AkeylessGatewayConfig;
 import io.akeyless.client.model.AliasDetails;
 import io.akeyless.client.model.AllAnalyticsData;
@@ -805,6 +809,7 @@ import io.akeyless.client.model.TargetCreateEks;
 import io.akeyless.client.model.TargetCreateF5BigIp;
 import io.akeyless.client.model.TargetCreateGcp;
 import io.akeyless.client.model.TargetCreateGemini;
+import io.akeyless.client.model.TargetCreateGenericACME;
 import io.akeyless.client.model.TargetCreateGithub;
 import io.akeyless.client.model.TargetCreateGitlab;
 import io.akeyless.client.model.TargetCreateGke;
@@ -853,6 +858,7 @@ import io.akeyless.client.model.TargetUpdateEks;
 import io.akeyless.client.model.TargetUpdateF5BigIp;
 import io.akeyless.client.model.TargetUpdateGcp;
 import io.akeyless.client.model.TargetUpdateGemini;
+import io.akeyless.client.model.TargetUpdateGenericACME;
 import io.akeyless.client.model.TargetUpdateGithub;
 import io.akeyless.client.model.TargetUpdateGitlab;
 import io.akeyless.client.model.TargetUpdateGke;
@@ -1715,6 +1721,399 @@ public class V2Api {
 
         okhttp3.Call localVarCall = accountCustomFieldUpdateValidateBeforeCall(accountCustomFieldUpdate, _callback);
         Type localVarReturnType = new TypeToken<Object>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for aiConnectorAdd
+     * @param aiConnectorAdd  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call aiConnectorAddCall(@javax.annotation.Nonnull AiConnectorAdd aiConnectorAdd, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = aiConnectorAdd;
+
+        // create path and map variables
+        String localVarPath = "/ai-connector-add";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call aiConnectorAddValidateBeforeCall(@javax.annotation.Nonnull AiConnectorAdd aiConnectorAdd, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'aiConnectorAdd' is set
+        if (aiConnectorAdd == null) {
+            throw new ApiException("Missing the required parameter 'aiConnectorAdd' when calling aiConnectorAdd(Async)");
+        }
+
+        return aiConnectorAddCall(aiConnectorAdd, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param aiConnectorAdd  (required)
+     * @return AIConnectorOutput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public AIConnectorOutput aiConnectorAdd(@javax.annotation.Nonnull AiConnectorAdd aiConnectorAdd) throws ApiException {
+        ApiResponse<AIConnectorOutput> localVarResp = aiConnectorAddWithHttpInfo(aiConnectorAdd);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param aiConnectorAdd  (required)
+     * @return ApiResponse&lt;AIConnectorOutput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AIConnectorOutput> aiConnectorAddWithHttpInfo(@javax.annotation.Nonnull AiConnectorAdd aiConnectorAdd) throws ApiException {
+        okhttp3.Call localVarCall = aiConnectorAddValidateBeforeCall(aiConnectorAdd, null);
+        Type localVarReturnType = new TypeToken<AIConnectorOutput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param aiConnectorAdd  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call aiConnectorAddAsync(@javax.annotation.Nonnull AiConnectorAdd aiConnectorAdd, final ApiCallback<AIConnectorOutput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = aiConnectorAddValidateBeforeCall(aiConnectorAdd, _callback);
+        Type localVarReturnType = new TypeToken<AIConnectorOutput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for aiConnectorList
+     * @param aiConnectorList  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call aiConnectorListCall(@javax.annotation.Nonnull AiConnectorList aiConnectorList, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = aiConnectorList;
+
+        // create path and map variables
+        String localVarPath = "/ai-connector-list";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call aiConnectorListValidateBeforeCall(@javax.annotation.Nonnull AiConnectorList aiConnectorList, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'aiConnectorList' is set
+        if (aiConnectorList == null) {
+            throw new ApiException("Missing the required parameter 'aiConnectorList' when calling aiConnectorList(Async)");
+        }
+
+        return aiConnectorListCall(aiConnectorList, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param aiConnectorList  (required)
+     * @return ListItemsInPathOutput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListItemsInPathOutput aiConnectorList(@javax.annotation.Nonnull AiConnectorList aiConnectorList) throws ApiException {
+        ApiResponse<ListItemsInPathOutput> localVarResp = aiConnectorListWithHttpInfo(aiConnectorList);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param aiConnectorList  (required)
+     * @return ApiResponse&lt;ListItemsInPathOutput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListItemsInPathOutput> aiConnectorListWithHttpInfo(@javax.annotation.Nonnull AiConnectorList aiConnectorList) throws ApiException {
+        okhttp3.Call localVarCall = aiConnectorListValidateBeforeCall(aiConnectorList, null);
+        Type localVarReturnType = new TypeToken<ListItemsInPathOutput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param aiConnectorList  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call aiConnectorListAsync(@javax.annotation.Nonnull AiConnectorList aiConnectorList, final ApiCallback<ListItemsInPathOutput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = aiConnectorListValidateBeforeCall(aiConnectorList, _callback);
+        Type localVarReturnType = new TypeToken<ListItemsInPathOutput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for aiConnectorRemove
+     * @param aiConnectorRemove  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call aiConnectorRemoveCall(@javax.annotation.Nonnull AiConnectorRemove aiConnectorRemove, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = aiConnectorRemove;
+
+        // create path and map variables
+        String localVarPath = "/ai-connector-remove";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call aiConnectorRemoveValidateBeforeCall(@javax.annotation.Nonnull AiConnectorRemove aiConnectorRemove, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'aiConnectorRemove' is set
+        if (aiConnectorRemove == null) {
+            throw new ApiException("Missing the required parameter 'aiConnectorRemove' when calling aiConnectorRemove(Async)");
+        }
+
+        return aiConnectorRemoveCall(aiConnectorRemove, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param aiConnectorRemove  (required)
+     * @return AIConnectorOutput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public AIConnectorOutput aiConnectorRemove(@javax.annotation.Nonnull AiConnectorRemove aiConnectorRemove) throws ApiException {
+        ApiResponse<AIConnectorOutput> localVarResp = aiConnectorRemoveWithHttpInfo(aiConnectorRemove);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param aiConnectorRemove  (required)
+     * @return ApiResponse&lt;AIConnectorOutput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AIConnectorOutput> aiConnectorRemoveWithHttpInfo(@javax.annotation.Nonnull AiConnectorRemove aiConnectorRemove) throws ApiException {
+        okhttp3.Call localVarCall = aiConnectorRemoveValidateBeforeCall(aiConnectorRemove, null);
+        Type localVarReturnType = new TypeToken<AIConnectorOutput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param aiConnectorRemove  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td>  </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call aiConnectorRemoveAsync(@javax.annotation.Nonnull AiConnectorRemove aiConnectorRemove, final ApiCallback<AIConnectorOutput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = aiConnectorRemoveValidateBeforeCall(aiConnectorRemove, _callback);
+        Type localVarReturnType = new TypeToken<AIConnectorOutput>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -68497,6 +68896,137 @@ public class V2Api {
         return localVarCall;
     }
     /**
+     * Build call for targetCreateGenericACME
+     * @param targetCreateGenericACME  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetCreateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call targetCreateGenericACMECall(@javax.annotation.Nonnull TargetCreateGenericACME targetCreateGenericACME, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = targetCreateGenericACME;
+
+        // create path and map variables
+        String localVarPath = "/target-create-acme";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call targetCreateGenericACMEValidateBeforeCall(@javax.annotation.Nonnull TargetCreateGenericACME targetCreateGenericACME, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'targetCreateGenericACME' is set
+        if (targetCreateGenericACME == null) {
+            throw new ApiException("Missing the required parameter 'targetCreateGenericACME' when calling targetCreateGenericACME(Async)");
+        }
+
+        return targetCreateGenericACMECall(targetCreateGenericACME, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param targetCreateGenericACME  (required)
+     * @return TargetCreateOutput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetCreateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public TargetCreateOutput targetCreateGenericACME(@javax.annotation.Nonnull TargetCreateGenericACME targetCreateGenericACME) throws ApiException {
+        ApiResponse<TargetCreateOutput> localVarResp = targetCreateGenericACMEWithHttpInfo(targetCreateGenericACME);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param targetCreateGenericACME  (required)
+     * @return ApiResponse&lt;TargetCreateOutput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetCreateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TargetCreateOutput> targetCreateGenericACMEWithHttpInfo(@javax.annotation.Nonnull TargetCreateGenericACME targetCreateGenericACME) throws ApiException {
+        okhttp3.Call localVarCall = targetCreateGenericACMEValidateBeforeCall(targetCreateGenericACME, null);
+        Type localVarReturnType = new TypeToken<TargetCreateOutput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param targetCreateGenericACME  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetCreateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call targetCreateGenericACMEAsync(@javax.annotation.Nonnull TargetCreateGenericACME targetCreateGenericACME, final ApiCallback<TargetCreateOutput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = targetCreateGenericACMEValidateBeforeCall(targetCreateGenericACME, _callback);
+        Type localVarReturnType = new TypeToken<TargetCreateOutput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for targetCreateGithub
      * @param targetCreateGithub  (required)
      * @param _callback Callback for upload/download progress
@@ -74649,6 +75179,137 @@ public class V2Api {
     public okhttp3.Call targetUpdateGeminiAsync(@javax.annotation.Nonnull TargetUpdateGemini targetUpdateGemini, final ApiCallback<TargetUpdateOutput> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = targetUpdateGeminiValidateBeforeCall(targetUpdateGemini, _callback);
+        Type localVarReturnType = new TypeToken<TargetUpdateOutput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for targetUpdateGenericACME
+     * @param targetUpdateGenericACME  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetUpdateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call targetUpdateGenericACMECall(@javax.annotation.Nonnull TargetUpdateGenericACME targetUpdateGenericACME, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = targetUpdateGenericACME;
+
+        // create path and map variables
+        String localVarPath = "/target-update-acme";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call targetUpdateGenericACMEValidateBeforeCall(@javax.annotation.Nonnull TargetUpdateGenericACME targetUpdateGenericACME, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'targetUpdateGenericACME' is set
+        if (targetUpdateGenericACME == null) {
+            throw new ApiException("Missing the required parameter 'targetUpdateGenericACME' when calling targetUpdateGenericACME(Async)");
+        }
+
+        return targetUpdateGenericACMECall(targetUpdateGenericACME, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param targetUpdateGenericACME  (required)
+     * @return TargetUpdateOutput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetUpdateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public TargetUpdateOutput targetUpdateGenericACME(@javax.annotation.Nonnull TargetUpdateGenericACME targetUpdateGenericACME) throws ApiException {
+        ApiResponse<TargetUpdateOutput> localVarResp = targetUpdateGenericACMEWithHttpInfo(targetUpdateGenericACME);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param targetUpdateGenericACME  (required)
+     * @return ApiResponse&lt;TargetUpdateOutput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetUpdateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TargetUpdateOutput> targetUpdateGenericACMEWithHttpInfo(@javax.annotation.Nonnull TargetUpdateGenericACME targetUpdateGenericACME) throws ApiException {
+        okhttp3.Call localVarCall = targetUpdateGenericACMEValidateBeforeCall(targetUpdateGenericACME, null);
+        Type localVarReturnType = new TypeToken<TargetUpdateOutput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param targetUpdateGenericACME  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> targetUpdateGenericACMEResponse wraps response body. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call targetUpdateGenericACMEAsync(@javax.annotation.Nonnull TargetUpdateGenericACME targetUpdateGenericACME, final ApiCallback<TargetUpdateOutput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = targetUpdateGenericACMEValidateBeforeCall(targetUpdateGenericACME, _callback);
         Type localVarReturnType = new TypeToken<TargetUpdateOutput>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

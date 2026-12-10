@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.akeyless.client.model.ARAAllowedHosts;
 import io.akeyless.client.model.AgenticRule;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -53,6 +54,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class AgenticRules {
+  public static final String SERIALIZED_NAME_ALLOWED_HOSTS = "allowed_hosts";
+  @SerializedName(SERIALIZED_NAME_ALLOWED_HOSTS)
+  @javax.annotation.Nullable
+  private ARAAllowedHosts allowedHosts;
+
   public static final String SERIALIZED_NAME_ENABLED = "enabled";
   @SerializedName(SERIALIZED_NAME_ENABLED)
   @javax.annotation.Nullable
@@ -75,6 +81,25 @@ public class AgenticRules {
 
   public AgenticRules() {
   }
+
+  public AgenticRules allowedHosts(@javax.annotation.Nullable ARAAllowedHosts allowedHosts) {
+    this.allowedHosts = allowedHosts;
+    return this;
+  }
+
+  /**
+   * Get allowedHosts
+   * @return allowedHosts
+   */
+  @javax.annotation.Nullable
+  public ARAAllowedHosts getAllowedHosts() {
+    return allowedHosts;
+  }
+
+  public void setAllowedHosts(@javax.annotation.Nullable ARAAllowedHosts allowedHosts) {
+    this.allowedHosts = allowedHosts;
+  }
+
 
   public AgenticRules enabled(@javax.annotation.Nullable Boolean enabled) {
     this.enabled = enabled;
@@ -178,7 +203,8 @@ public class AgenticRules {
       return false;
     }
     AgenticRules agenticRules = (AgenticRules) o;
-    return Objects.equals(this.enabled, agenticRules.enabled) &&
+    return Objects.equals(this.allowedHosts, agenticRules.allowedHosts) &&
+        Objects.equals(this.enabled, agenticRules.enabled) &&
         Objects.equals(this.inputRules, agenticRules.inputRules) &&
         Objects.equals(this.outputRules, agenticRules.outputRules) &&
         Objects.equals(this.quorumEnabled, agenticRules.quorumEnabled);
@@ -186,13 +212,14 @@ public class AgenticRules {
 
   @Override
   public int hashCode() {
-    return Objects.hash(enabled, inputRules, outputRules, quorumEnabled);
+    return Objects.hash(allowedHosts, enabled, inputRules, outputRules, quorumEnabled);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AgenticRules {\n");
+    sb.append("    allowedHosts: ").append(toIndentedString(allowedHosts)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    inputRules: ").append(toIndentedString(inputRules)).append("\n");
     sb.append("    outputRules: ").append(toIndentedString(outputRules)).append("\n");
@@ -215,7 +242,7 @@ public class AgenticRules {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("enabled", "input_rules", "output_rules", "quorum_enabled"));
+    openapiFields = new HashSet<String>(Arrays.asList("allowed_hosts", "enabled", "input_rules", "output_rules", "quorum_enabled"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -242,6 +269,10 @@ public class AgenticRules {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `allowed_hosts`
+      if (jsonObj.get("allowed_hosts") != null && !jsonObj.get("allowed_hosts").isJsonNull()) {
+        ARAAllowedHosts.validateJsonElement(jsonObj.get("allowed_hosts"));
+      }
       if (jsonObj.get("input_rules") != null && !jsonObj.get("input_rules").isJsonNull()) {
         JsonArray jsonArrayinputRules = jsonObj.getAsJsonArray("input_rules");
         if (jsonArrayinputRules != null) {

@@ -200,10 +200,35 @@ public class TargetCreateDB {
   @javax.annotation.Nonnull
   private String name;
 
+  public static final String SERIALIZED_NAME_ORACLE_FAILOVER_TIMEOUT = "oracle-failover-timeout";
+  @SerializedName(SERIALIZED_NAME_ORACLE_FAILOVER_TIMEOUT)
+  @javax.annotation.Nullable
+  private Long oracleFailoverTimeout;
+
   public static final String SERIALIZED_NAME_ORACLE_SERVICE_NAME = "oracle-service-name";
   @SerializedName(SERIALIZED_NAME_ORACLE_SERVICE_NAME)
   @javax.annotation.Nullable
   private String oracleServiceName;
+
+  public static final String SERIALIZED_NAME_ORACLE_STANDBY_HOST = "oracle-standby-host";
+  @SerializedName(SERIALIZED_NAME_ORACLE_STANDBY_HOST)
+  @javax.annotation.Nullable
+  private String oracleStandbyHost;
+
+  public static final String SERIALIZED_NAME_ORACLE_STANDBY_PORT = "oracle-standby-port";
+  @SerializedName(SERIALIZED_NAME_ORACLE_STANDBY_PORT)
+  @javax.annotation.Nullable
+  private String oracleStandbyPort = "the primary port). Requires --oracle-standby-host.";
+
+  public static final String SERIALIZED_NAME_ORACLE_STANDBY_REMOVE = "oracle-standby-remove";
+  @SerializedName(SERIALIZED_NAME_ORACLE_STANDBY_REMOVE)
+  @javax.annotation.Nullable
+  private Boolean oracleStandbyRemove;
+
+  public static final String SERIALIZED_NAME_ORACLE_STANDBY_SERVICE = "oracle-standby-service";
+  @SerializedName(SERIALIZED_NAME_ORACLE_STANDBY_SERVICE)
+  @javax.annotation.Nullable
+  private String oracleStandbyService = "--oracle-service-name). Requires --oracle-standby-host.";
 
   public static final String SERIALIZED_NAME_ORACLE_WALLET_LOGIN_TYPE = "oracle-wallet-login-type";
   @SerializedName(SERIALIZED_NAME_ORACLE_WALLET_LOGIN_TYPE)
@@ -858,6 +883,25 @@ public class TargetCreateDB {
   }
 
 
+  public TargetCreateDB oracleFailoverTimeout(@javax.annotation.Nullable Long oracleFailoverTimeout) {
+    this.oracleFailoverTimeout = oracleFailoverTimeout;
+    return this;
+  }
+
+  /**
+   * Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+   * @return oracleFailoverTimeout
+   */
+  @javax.annotation.Nullable
+  public Long getOracleFailoverTimeout() {
+    return oracleFailoverTimeout;
+  }
+
+  public void setOracleFailoverTimeout(@javax.annotation.Nullable Long oracleFailoverTimeout) {
+    this.oracleFailoverTimeout = oracleFailoverTimeout;
+  }
+
+
   public TargetCreateDB oracleServiceName(@javax.annotation.Nullable String oracleServiceName) {
     this.oracleServiceName = oracleServiceName;
     return this;
@@ -874,6 +918,82 @@ public class TargetCreateDB {
 
   public void setOracleServiceName(@javax.annotation.Nullable String oracleServiceName) {
     this.oracleServiceName = oracleServiceName;
+  }
+
+
+  public TargetCreateDB oracleStandbyHost(@javax.annotation.Nullable String oracleStandbyHost) {
+    this.oracleStandbyHost = oracleStandbyHost;
+    return this;
+  }
+
+  /**
+   * Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+   * @return oracleStandbyHost
+   */
+  @javax.annotation.Nullable
+  public String getOracleStandbyHost() {
+    return oracleStandbyHost;
+  }
+
+  public void setOracleStandbyHost(@javax.annotation.Nullable String oracleStandbyHost) {
+    this.oracleStandbyHost = oracleStandbyHost;
+  }
+
+
+  public TargetCreateDB oracleStandbyPort(@javax.annotation.Nullable String oracleStandbyPort) {
+    this.oracleStandbyPort = oracleStandbyPort;
+    return this;
+  }
+
+  /**
+   * Get oracleStandbyPort
+   * @return oracleStandbyPort
+   */
+  @javax.annotation.Nullable
+  public String getOracleStandbyPort() {
+    return oracleStandbyPort;
+  }
+
+  public void setOracleStandbyPort(@javax.annotation.Nullable String oracleStandbyPort) {
+    this.oracleStandbyPort = oracleStandbyPort;
+  }
+
+
+  public TargetCreateDB oracleStandbyRemove(@javax.annotation.Nullable Boolean oracleStandbyRemove) {
+    this.oracleStandbyRemove = oracleStandbyRemove;
+    return this;
+  }
+
+  /**
+   * Remove the standby and return the target to Single Host mode (update only).
+   * @return oracleStandbyRemove
+   */
+  @javax.annotation.Nullable
+  public Boolean getOracleStandbyRemove() {
+    return oracleStandbyRemove;
+  }
+
+  public void setOracleStandbyRemove(@javax.annotation.Nullable Boolean oracleStandbyRemove) {
+    this.oracleStandbyRemove = oracleStandbyRemove;
+  }
+
+
+  public TargetCreateDB oracleStandbyService(@javax.annotation.Nullable String oracleStandbyService) {
+    this.oracleStandbyService = oracleStandbyService;
+    return this;
+  }
+
+  /**
+   * Get oracleStandbyService
+   * @return oracleStandbyService
+   */
+  @javax.annotation.Nullable
+  public String getOracleStandbyService() {
+    return oracleStandbyService;
+  }
+
+  public void setOracleStandbyService(@javax.annotation.Nullable String oracleStandbyService) {
+    this.oracleStandbyService = oracleStandbyService;
   }
 
 
@@ -1221,7 +1341,12 @@ public class TargetCreateDB {
         Objects.equals(this.mongodbDefaultAuthDb, targetCreateDB.mongodbDefaultAuthDb) &&
         Objects.equals(this.mongodbUriOptions, targetCreateDB.mongodbUriOptions) &&
         Objects.equals(this.name, targetCreateDB.name) &&
+        Objects.equals(this.oracleFailoverTimeout, targetCreateDB.oracleFailoverTimeout) &&
         Objects.equals(this.oracleServiceName, targetCreateDB.oracleServiceName) &&
+        Objects.equals(this.oracleStandbyHost, targetCreateDB.oracleStandbyHost) &&
+        Objects.equals(this.oracleStandbyPort, targetCreateDB.oracleStandbyPort) &&
+        Objects.equals(this.oracleStandbyRemove, targetCreateDB.oracleStandbyRemove) &&
+        Objects.equals(this.oracleStandbyService, targetCreateDB.oracleStandbyService) &&
         Objects.equals(this.oracleWalletLoginType, targetCreateDB.oracleWalletLoginType) &&
         Objects.equals(this.oracleWalletP12FileData, targetCreateDB.oracleWalletP12FileData) &&
         Objects.equals(this.oracleWalletSsoFileData, targetCreateDB.oracleWalletSsoFileData) &&
@@ -1242,7 +1367,7 @@ public class TargetCreateDB {
 
   @Override
   public int hashCode() {
-    return Objects.hash(azureClientId, azureClientSecret, azureTenantId, clientCertificate, clientKeyPassphrase, clientPrivateKey, cloudServiceProvider, clusterMode, comment, connectionType, dbName, dbServerCertificates, dbServerName, dbType, deleteProtection, description, enableMtls, host, json, key, lockOnRead, lockTtl, maxVersions, mongodbAtlas, mongodbAtlasApiPrivateKey, mongodbAtlasApiPublicKey, mongodbAtlasProjectId, mongodbDefaultAuthDb, mongodbUriOptions, name, oracleServiceName, oracleWalletLoginType, oracleWalletP12FileData, oracleWalletSsoFileData, parentTargetName, port, pwd, rotateOnUnlock, skipServerNameValidation, snowflakeAccount, snowflakeApiPrivateKey, snowflakeApiPrivateKeyPassword, ssl, sslCertificate, token, uidToken, userName);
+    return Objects.hash(azureClientId, azureClientSecret, azureTenantId, clientCertificate, clientKeyPassphrase, clientPrivateKey, cloudServiceProvider, clusterMode, comment, connectionType, dbName, dbServerCertificates, dbServerName, dbType, deleteProtection, description, enableMtls, host, json, key, lockOnRead, lockTtl, maxVersions, mongodbAtlas, mongodbAtlasApiPrivateKey, mongodbAtlasApiPublicKey, mongodbAtlasProjectId, mongodbDefaultAuthDb, mongodbUriOptions, name, oracleFailoverTimeout, oracleServiceName, oracleStandbyHost, oracleStandbyPort, oracleStandbyRemove, oracleStandbyService, oracleWalletLoginType, oracleWalletP12FileData, oracleWalletSsoFileData, parentTargetName, port, pwd, rotateOnUnlock, skipServerNameValidation, snowflakeAccount, snowflakeApiPrivateKey, snowflakeApiPrivateKeyPassword, ssl, sslCertificate, token, uidToken, userName);
   }
 
   @Override
@@ -1279,7 +1404,12 @@ public class TargetCreateDB {
     sb.append("    mongodbDefaultAuthDb: ").append(toIndentedString(mongodbDefaultAuthDb)).append("\n");
     sb.append("    mongodbUriOptions: ").append(toIndentedString(mongodbUriOptions)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    oracleFailoverTimeout: ").append(toIndentedString(oracleFailoverTimeout)).append("\n");
     sb.append("    oracleServiceName: ").append(toIndentedString(oracleServiceName)).append("\n");
+    sb.append("    oracleStandbyHost: ").append(toIndentedString(oracleStandbyHost)).append("\n");
+    sb.append("    oracleStandbyPort: ").append(toIndentedString(oracleStandbyPort)).append("\n");
+    sb.append("    oracleStandbyRemove: ").append(toIndentedString(oracleStandbyRemove)).append("\n");
+    sb.append("    oracleStandbyService: ").append(toIndentedString(oracleStandbyService)).append("\n");
     sb.append("    oracleWalletLoginType: ").append(toIndentedString(oracleWalletLoginType)).append("\n");
     sb.append("    oracleWalletP12FileData: ").append(toIndentedString(oracleWalletP12FileData)).append("\n");
     sb.append("    oracleWalletSsoFileData: ").append(toIndentedString(oracleWalletSsoFileData)).append("\n");
@@ -1314,7 +1444,7 @@ public class TargetCreateDB {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("azure-client-id", "azure-client-secret", "azure-tenant-id", "client-certificate", "client-key-passphrase", "client-private-key", "cloud-service-provider", "cluster-mode", "comment", "connection-type", "db-name", "db-server-certificates", "db-server-name", "db-type", "delete_protection", "description", "enable-mtls", "host", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "mongodb-atlas", "mongodb-atlas-api-private-key", "mongodb-atlas-api-public-key", "mongodb-atlas-project-id", "mongodb-default-auth-db", "mongodb-uri-options", "name", "oracle-service-name", "oracle-wallet-login-type", "oracle-wallet-p12-file-data", "oracle-wallet-sso-file-data", "parent-target-name", "port", "pwd", "rotate-on-unlock", "skip-server-name-validation", "snowflake-account", "snowflake-api-private-key", "snowflake-api-private-key-password", "ssl", "ssl-certificate", "token", "uid-token", "user-name"));
+    openapiFields = new HashSet<String>(Arrays.asList("azure-client-id", "azure-client-secret", "azure-tenant-id", "client-certificate", "client-key-passphrase", "client-private-key", "cloud-service-provider", "cluster-mode", "comment", "connection-type", "db-name", "db-server-certificates", "db-server-name", "db-type", "delete_protection", "description", "enable-mtls", "host", "json", "key", "lock-on-read", "lock-ttl", "max-versions", "mongodb-atlas", "mongodb-atlas-api-private-key", "mongodb-atlas-api-public-key", "mongodb-atlas-project-id", "mongodb-default-auth-db", "mongodb-uri-options", "name", "oracle-failover-timeout", "oracle-service-name", "oracle-standby-host", "oracle-standby-port", "oracle-standby-remove", "oracle-standby-service", "oracle-wallet-login-type", "oracle-wallet-p12-file-data", "oracle-wallet-sso-file-data", "parent-target-name", "port", "pwd", "rotate-on-unlock", "skip-server-name-validation", "snowflake-account", "snowflake-api-private-key", "snowflake-api-private-key-password", "ssl", "ssl-certificate", "token", "uid-token", "user-name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("connection-type", "db-type", "name"));
@@ -1428,6 +1558,15 @@ public class TargetCreateDB {
       }
       if ((jsonObj.get("oracle-service-name") != null && !jsonObj.get("oracle-service-name").isJsonNull()) && !jsonObj.get("oracle-service-name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `oracle-service-name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("oracle-service-name").toString()));
+      }
+      if ((jsonObj.get("oracle-standby-host") != null && !jsonObj.get("oracle-standby-host").isJsonNull()) && !jsonObj.get("oracle-standby-host").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `oracle-standby-host` to be a primitive type in the JSON string but got `%s`", jsonObj.get("oracle-standby-host").toString()));
+      }
+      if ((jsonObj.get("oracle-standby-port") != null && !jsonObj.get("oracle-standby-port").isJsonNull()) && !jsonObj.get("oracle-standby-port").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `oracle-standby-port` to be a primitive type in the JSON string but got `%s`", jsonObj.get("oracle-standby-port").toString()));
+      }
+      if ((jsonObj.get("oracle-standby-service") != null && !jsonObj.get("oracle-standby-service").isJsonNull()) && !jsonObj.get("oracle-standby-service").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `oracle-standby-service` to be a primitive type in the JSON string but got `%s`", jsonObj.get("oracle-standby-service").toString()));
       }
       if ((jsonObj.get("oracle-wallet-login-type") != null && !jsonObj.get("oracle-wallet-login-type").isJsonNull()) && !jsonObj.get("oracle-wallet-login-type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `oracle-wallet-login-type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("oracle-wallet-login-type").toString()));

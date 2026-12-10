@@ -8,6 +8,7 @@ LdapTargetDetails
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**customFields** | **Map&lt;String, String&gt;** |  |  [optional] |
 |**implementationType** | **String** |  |  [optional] |
 |**ldapAudience** | **String** |  |  [optional] |
 |**ldapBindDn** | **String** |  |  [optional] |

@@ -11,6 +11,7 @@ updateAWSTarget is a command that updates a new target. [Deprecated: Use target-
 |**accessKey** | **String** | AWS secret access key |  |
 |**accessKeyId** | **String** | AWS access key ID |  |
 |**comment** | **String** | Deprecated - use description |  [optional] |
+|**customField** | **Map&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 |  [optional] |
 |**description** | **String** | Description of the object |  [optional] |
 |**generateExternalId** | **Boolean** | A unique auto-generated value used in your AWS account when configuring your AWS IAM role to securely delegate access to Akeyless. Relevant only when using GW cloud ID |  [optional] |
 |**json** | **Boolean** | Set output format to JSON |  [optional] |

@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class OktaTargetDetails {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
+
   public static final String SERIALIZED_NAME_OKTA_API_TOKEN = "okta_api_token";
   @SerializedName(SERIALIZED_NAME_OKTA_API_TOKEN)
   @javax.annotation.Nullable
@@ -62,6 +69,33 @@ public class OktaTargetDetails {
 
   public OktaTargetDetails() {
   }
+
+  public OktaTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public OktaTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+  }
+
 
   public OktaTargetDetails oktaApiToken(@javax.annotation.Nullable String oktaApiToken) {
     this.oktaApiToken = oktaApiToken;
@@ -111,19 +145,21 @@ public class OktaTargetDetails {
       return false;
     }
     OktaTargetDetails oktaTargetDetails = (OktaTargetDetails) o;
-    return Objects.equals(this.oktaApiToken, oktaTargetDetails.oktaApiToken) &&
+    return Objects.equals(this.customFields, oktaTargetDetails.customFields) &&
+        Objects.equals(this.oktaApiToken, oktaTargetDetails.oktaApiToken) &&
         Objects.equals(this.oktaUrl, oktaTargetDetails.oktaUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(oktaApiToken, oktaUrl);
+    return Objects.hash(customFields, oktaApiToken, oktaUrl);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OktaTargetDetails {\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    oktaApiToken: ").append(toIndentedString(oktaApiToken)).append("\n");
     sb.append("    oktaUrl: ").append(toIndentedString(oktaUrl)).append("\n");
     sb.append("}");
@@ -144,7 +180,7 @@ public class OktaTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("okta_api_token", "okta_url"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom_fields", "okta_api_token", "okta_url"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

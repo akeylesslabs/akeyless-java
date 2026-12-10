@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class TargetUpdateWeb {
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
+
   public static final String SERIALIZED_NAME_DELETE_PROTECTION = "delete_protection";
   @SerializedName(SERIALIZED_NAME_DELETE_PROTECTION)
   @javax.annotation.Nullable
@@ -122,6 +129,33 @@ public class TargetUpdateWeb {
 
   public TargetUpdateWeb() {
   }
+
+  public TargetUpdateWeb customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public TargetUpdateWeb putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+  }
+
 
   public TargetUpdateWeb deleteProtection(@javax.annotation.Nullable String deleteProtection) {
     this.deleteProtection = deleteProtection;
@@ -399,7 +433,8 @@ public class TargetUpdateWeb {
       return false;
     }
     TargetUpdateWeb targetUpdateWeb = (TargetUpdateWeb) o;
-    return Objects.equals(this.deleteProtection, targetUpdateWeb.deleteProtection) &&
+    return Objects.equals(this.customField, targetUpdateWeb.customField) &&
+        Objects.equals(this.deleteProtection, targetUpdateWeb.deleteProtection) &&
         Objects.equals(this.description, targetUpdateWeb.description) &&
         Objects.equals(this.json, targetUpdateWeb.json) &&
         Objects.equals(this.keepPrevVersion, targetUpdateWeb.keepPrevVersion) &&
@@ -417,13 +452,14 @@ public class TargetUpdateWeb {
 
   @Override
   public int hashCode() {
-    return Objects.hash(deleteProtection, description, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, rotateOnUnlock, token, uidToken, url);
+    return Objects.hash(customField, deleteProtection, description, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, rotateOnUnlock, token, uidToken, url);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class TargetUpdateWeb {\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    deleteProtection: ").append(toIndentedString(deleteProtection)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
@@ -456,7 +492,7 @@ public class TargetUpdateWeb {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("delete_protection", "description", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "rotate-on-unlock", "token", "uid-token", "url"));
+    openapiFields = new HashSet<String>(Arrays.asList("custom-field", "delete_protection", "description", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "rotate-on-unlock", "token", "uid-token", "url"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));

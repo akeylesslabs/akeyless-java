@@ -13,6 +13,7 @@ createAzureTarget is a command that creates a new target. [Deprecated: Use targe
 |**clientSecret** | **String** | Azure client secret |  [optional] |
 |**comment** | **String** | Deprecated - use description |  [optional] |
 |**connectionType** | **String** | Type of connection [credentials/cloud-identity] |  [optional] |
+|**customField** | **Map&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 |  [optional] |
 |**description** | **String** | Description of the object |  [optional] |
 |**json** | **Boolean** | Set output format to JSON |  [optional] |
 |**key** | **String** | The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used) |  [optional] |

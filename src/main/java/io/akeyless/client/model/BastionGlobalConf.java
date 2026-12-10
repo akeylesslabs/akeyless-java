@@ -52,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class BastionGlobalConf {
+  public static final String SERIALIZED_NAME_ALLOWED_ACCESS_IDS = "allowed_access_ids";
+  @SerializedName(SERIALIZED_NAME_ALLOWED_ACCESS_IDS)
+  @javax.annotation.Nullable
+  private List<String> allowedAccessIds = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ALLOWED_BASTION_URLS = "allowed_bastion_urls";
   @SerializedName(SERIALIZED_NAME_ALLOWED_BASTION_URLS)
   @javax.annotation.Nullable
@@ -61,6 +66,11 @@ public class BastionGlobalConf {
   @SerializedName(SERIALIZED_NAME_ALLOWED_SSH_URL)
   @javax.annotation.Nullable
   private String allowedSshUrl;
+
+  public static final String SERIALIZED_NAME_BLOCKED_ACCESS_IDS = "blocked_access_ids";
+  @SerializedName(SERIALIZED_NAME_BLOCKED_ACCESS_IDS)
+  @javax.annotation.Nullable
+  private List<String> blockedAccessIds = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_DEFAULT_SESSION_TTL_MINUTES = "default_session_ttl_minutes";
   @SerializedName(SERIALIZED_NAME_DEFAULT_SESSION_TTL_MINUTES)
@@ -84,6 +94,33 @@ public class BastionGlobalConf {
 
   public BastionGlobalConf() {
   }
+
+  public BastionGlobalConf allowedAccessIds(@javax.annotation.Nullable List<String> allowedAccessIds) {
+    this.allowedAccessIds = allowedAccessIds;
+    return this;
+  }
+
+  public BastionGlobalConf addAllowedAccessIdsItem(String allowedAccessIdsItem) {
+    if (this.allowedAccessIds == null) {
+      this.allowedAccessIds = new ArrayList<>();
+    }
+    this.allowedAccessIds.add(allowedAccessIdsItem);
+    return this;
+  }
+
+  /**
+   * Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC
+   * @return allowedAccessIds
+   */
+  @javax.annotation.Nullable
+  public List<String> getAllowedAccessIds() {
+    return allowedAccessIds;
+  }
+
+  public void setAllowedAccessIds(@javax.annotation.Nullable List<String> allowedAccessIds) {
+    this.allowedAccessIds = allowedAccessIds;
+  }
+
 
   public BastionGlobalConf allowedBastionUrls(@javax.annotation.Nullable List<String> allowedBastionUrls) {
     this.allowedBastionUrls = allowedBastionUrls;
@@ -128,6 +165,33 @@ public class BastionGlobalConf {
 
   public void setAllowedSshUrl(@javax.annotation.Nullable String allowedSshUrl) {
     this.allowedSshUrl = allowedSshUrl;
+  }
+
+
+  public BastionGlobalConf blockedAccessIds(@javax.annotation.Nullable List<String> blockedAccessIds) {
+    this.blockedAccessIds = blockedAccessIds;
+    return this;
+  }
+
+  public BastionGlobalConf addBlockedAccessIdsItem(String blockedAccessIdsItem) {
+    if (this.blockedAccessIds == null) {
+      this.blockedAccessIds = new ArrayList<>();
+    }
+    this.blockedAccessIds.add(blockedAccessIdsItem);
+    return this;
+  }
+
+  /**
+   * Access IDs refused a Remote Access session, even when allowed
+   * @return blockedAccessIds
+   */
+  @javax.annotation.Nullable
+  public List<String> getBlockedAccessIds() {
+    return blockedAccessIds;
+  }
+
+  public void setBlockedAccessIds(@javax.annotation.Nullable List<String> blockedAccessIds) {
+    this.blockedAccessIds = blockedAccessIds;
   }
 
 
@@ -217,8 +281,10 @@ public class BastionGlobalConf {
       return false;
     }
     BastionGlobalConf bastionGlobalConf = (BastionGlobalConf) o;
-    return Objects.equals(this.allowedBastionUrls, bastionGlobalConf.allowedBastionUrls) &&
+    return Objects.equals(this.allowedAccessIds, bastionGlobalConf.allowedAccessIds) &&
+        Objects.equals(this.allowedBastionUrls, bastionGlobalConf.allowedBastionUrls) &&
         Objects.equals(this.allowedSshUrl, bastionGlobalConf.allowedSshUrl) &&
+        Objects.equals(this.blockedAccessIds, bastionGlobalConf.blockedAccessIds) &&
         Objects.equals(this.defaultSessionTtlMinutes, bastionGlobalConf.defaultSessionTtlMinutes) &&
         Objects.equals(this.legacySigningAlg, bastionGlobalConf.legacySigningAlg) &&
         Objects.equals(this.rdpUsernameSubClaim, bastionGlobalConf.rdpUsernameSubClaim) &&
@@ -227,15 +293,17 @@ public class BastionGlobalConf {
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowedBastionUrls, allowedSshUrl, defaultSessionTtlMinutes, legacySigningAlg, rdpUsernameSubClaim, sshUsernameSubClaim);
+    return Objects.hash(allowedAccessIds, allowedBastionUrls, allowedSshUrl, blockedAccessIds, defaultSessionTtlMinutes, legacySigningAlg, rdpUsernameSubClaim, sshUsernameSubClaim);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class BastionGlobalConf {\n");
+    sb.append("    allowedAccessIds: ").append(toIndentedString(allowedAccessIds)).append("\n");
     sb.append("    allowedBastionUrls: ").append(toIndentedString(allowedBastionUrls)).append("\n");
     sb.append("    allowedSshUrl: ").append(toIndentedString(allowedSshUrl)).append("\n");
+    sb.append("    blockedAccessIds: ").append(toIndentedString(blockedAccessIds)).append("\n");
     sb.append("    defaultSessionTtlMinutes: ").append(toIndentedString(defaultSessionTtlMinutes)).append("\n");
     sb.append("    legacySigningAlg: ").append(toIndentedString(legacySigningAlg)).append("\n");
     sb.append("    rdpUsernameSubClaim: ").append(toIndentedString(rdpUsernameSubClaim)).append("\n");
@@ -258,7 +326,7 @@ public class BastionGlobalConf {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("allowed_bastion_urls", "allowed_ssh_url", "default_session_ttl_minutes", "legacy_signing_alg", "rdp_username_sub_claim", "ssh_username_sub_claim"));
+    openapiFields = new HashSet<String>(Arrays.asList("allowed_access_ids", "allowed_bastion_urls", "allowed_ssh_url", "blocked_access_ids", "default_session_ttl_minutes", "legacy_signing_alg", "rdp_username_sub_claim", "ssh_username_sub_claim"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -286,11 +354,19 @@ public class BastionGlobalConf {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // ensure the optional json data is an array if present
+      if (jsonObj.get("allowed_access_ids") != null && !jsonObj.get("allowed_access_ids").isJsonNull() && !jsonObj.get("allowed_access_ids").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed_access_ids` to be an array in the JSON string but got `%s`", jsonObj.get("allowed_access_ids").toString()));
+      }
+      // ensure the optional json data is an array if present
       if (jsonObj.get("allowed_bastion_urls") != null && !jsonObj.get("allowed_bastion_urls").isJsonNull() && !jsonObj.get("allowed_bastion_urls").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed_bastion_urls` to be an array in the JSON string but got `%s`", jsonObj.get("allowed_bastion_urls").toString()));
       }
       if ((jsonObj.get("allowed_ssh_url") != null && !jsonObj.get("allowed_ssh_url").isJsonNull()) && !jsonObj.get("allowed_ssh_url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed_ssh_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("allowed_ssh_url").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("blocked_access_ids") != null && !jsonObj.get("blocked_access_ids").isJsonNull() && !jsonObj.get("blocked_access_ids").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `blocked_access_ids` to be an array in the JSON string but got `%s`", jsonObj.get("blocked_access_ids").toString()));
       }
       if ((jsonObj.get("rdp_username_sub_claim") != null && !jsonObj.get("rdp_username_sub_claim").isJsonNull()) && !jsonObj.get("rdp_username_sub_claim").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rdp_username_sub_claim` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rdp_username_sub_claim").toString()));

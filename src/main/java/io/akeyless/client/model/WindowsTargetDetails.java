@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +61,11 @@ public class WindowsTargetDetails {
   @SerializedName(SERIALIZED_NAME_CONNECTION_TYPE)
   @javax.annotation.Nullable
   private String connectionType;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELDS = "custom_fields";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELDS)
+  @javax.annotation.Nullable
+  private Map<String, String> customFields = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DOMAIN_NAME = "domain_name";
   @SerializedName(SERIALIZED_NAME_DOMAIN_NAME)
@@ -128,6 +135,33 @@ public class WindowsTargetDetails {
 
   public void setConnectionType(@javax.annotation.Nullable String connectionType) {
     this.connectionType = connectionType;
+  }
+
+
+  public WindowsTargetDetails customFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
+    return this;
+  }
+
+  public WindowsTargetDetails putCustomFieldsItem(String key, String customFieldsItem) {
+    if (this.customFields == null) {
+      this.customFields = new HashMap<>();
+    }
+    this.customFields.put(key, customFieldsItem);
+    return this;
+  }
+
+  /**
+   * Get customFields
+   * @return customFields
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomFields() {
+    return customFields;
+  }
+
+  public void setCustomFields(@javax.annotation.Nullable Map<String, String> customFields) {
+    this.customFields = customFields;
   }
 
 
@@ -257,6 +291,7 @@ public class WindowsTargetDetails {
     WindowsTargetDetails windowsTargetDetails = (WindowsTargetDetails) o;
     return Objects.equals(this.certificate, windowsTargetDetails.certificate) &&
         Objects.equals(this.connectionType, windowsTargetDetails.connectionType) &&
+        Objects.equals(this.customFields, windowsTargetDetails.customFields) &&
         Objects.equals(this.domainName, windowsTargetDetails.domainName) &&
         Objects.equals(this.hostname, windowsTargetDetails.hostname) &&
         Objects.equals(this.password, windowsTargetDetails.password) &&
@@ -267,7 +302,7 @@ public class WindowsTargetDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(certificate, connectionType, domainName, hostname, password, port, useTls, username);
+    return Objects.hash(certificate, connectionType, customFields, domainName, hostname, password, port, useTls, username);
   }
 
   @Override
@@ -276,6 +311,7 @@ public class WindowsTargetDetails {
     sb.append("class WindowsTargetDetails {\n");
     sb.append("    certificate: ").append(toIndentedString(certificate)).append("\n");
     sb.append("    connectionType: ").append(toIndentedString(connectionType)).append("\n");
+    sb.append("    customFields: ").append(toIndentedString(customFields)).append("\n");
     sb.append("    domainName: ").append(toIndentedString(domainName)).append("\n");
     sb.append("    hostname: ").append(toIndentedString(hostname)).append("\n");
     sb.append("    password: ").append(toIndentedString(password)).append("\n");
@@ -300,7 +336,7 @@ public class WindowsTargetDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("certificate", "connection_type", "domain_name", "hostname", "password", "port", "use_tls", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("certificate", "connection_type", "custom_fields", "domain_name", "hostname", "password", "port", "use_tls", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

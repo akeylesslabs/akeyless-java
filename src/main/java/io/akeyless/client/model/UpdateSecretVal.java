@@ -170,7 +170,7 @@ public class UpdateSecretVal {
   }
 
   /**
-   * For Password Management use, additional fields
+   * Additional fields, for type &#39;password&#39; or for a json/key-value format secret
    * @return customField
    */
   @javax.annotation.Nullable

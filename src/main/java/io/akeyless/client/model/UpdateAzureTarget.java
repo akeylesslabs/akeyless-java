@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -74,6 +76,11 @@ public class UpdateAzureTarget {
   @SerializedName(SERIALIZED_NAME_CONNECTION_TYPE)
   @javax.annotation.Nullable
   private String connectionType = "credentials";
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
@@ -260,6 +267,33 @@ public class UpdateAzureTarget {
 
   public void setConnectionType(@javax.annotation.Nullable String connectionType) {
     this.connectionType = connectionType;
+  }
+
+
+  public UpdateAzureTarget customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public UpdateAzureTarget putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -620,6 +654,7 @@ public class UpdateAzureTarget {
         Objects.equals(this.clientSecret, updateAzureTarget.clientSecret) &&
         Objects.equals(this.comment, updateAzureTarget.comment) &&
         Objects.equals(this.connectionType, updateAzureTarget.connectionType) &&
+        Objects.equals(this.customField, updateAzureTarget.customField) &&
         Objects.equals(this.description, updateAzureTarget.description) &&
         Objects.equals(this.json, updateAzureTarget.json) &&
         Objects.equals(this.keepPrevVersion, updateAzureTarget.keepPrevVersion) &&
@@ -642,7 +677,7 @@ public class UpdateAzureTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(azureCloud, clientId, clientSecret, comment, connectionType, description, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, resourceGroupName, resourceName, rotateOnUnlock, subscriptionId, tenantId, token, uidToken, updateVersion, useGwCloudIdentity);
+    return Objects.hash(azureCloud, clientId, clientSecret, comment, connectionType, customField, description, json, keepPrevVersion, key, lockOnRead, lockTtl, maxVersions, name, newName, resourceGroupName, resourceName, rotateOnUnlock, subscriptionId, tenantId, token, uidToken, updateVersion, useGwCloudIdentity);
   }
 
   @Override
@@ -654,6 +689,7 @@ public class UpdateAzureTarget {
     sb.append("    clientSecret: ").append(toIndentedString(clientSecret)).append("\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
     sb.append("    connectionType: ").append(toIndentedString(connectionType)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
     sb.append("    keepPrevVersion: ").append(toIndentedString(keepPrevVersion)).append("\n");
@@ -690,7 +726,7 @@ public class UpdateAzureTarget {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("azure-cloud", "client-id", "client-secret", "comment", "connection-type", "description", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "resource-group-name", "resource-name", "rotate-on-unlock", "subscription-id", "tenant-id", "token", "uid-token", "update-version", "use-gw-cloud-identity"));
+    openapiFields = new HashSet<String>(Arrays.asList("azure-cloud", "client-id", "client-secret", "comment", "connection-type", "custom-field", "description", "json", "keep-prev-version", "key", "lock-on-read", "lock-ttl", "max-versions", "name", "new-name", "resource-group-name", "resource-name", "rotate-on-unlock", "subscription-id", "tenant-id", "token", "uid-token", "update-version", "use-gw-cloud-identity"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));

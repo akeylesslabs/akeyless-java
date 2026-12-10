@@ -111,6 +111,9 @@ Class | Method | HTTP request | Description
 *V2Api* | [**accountCustomFieldGet**](docs/V2Api.md#accountCustomFieldGet) | **POST** /account-custom-field-get | Get an account custom field by ID.
 *V2Api* | [**accountCustomFieldList**](docs/V2Api.md#accountCustomFieldList) | **POST** /account-custom-field-list | List all account custom fields.
 *V2Api* | [**accountCustomFieldUpdate**](docs/V2Api.md#accountCustomFieldUpdate) | **POST** /account-custom-field-update | Update a custom field.
+*V2Api* | [**aiConnectorAdd**](docs/V2Api.md#aiConnectorAdd) | **POST** /ai-connector-add | 
+*V2Api* | [**aiConnectorList**](docs/V2Api.md#aiConnectorList) | **POST** /ai-connector-list | 
+*V2Api* | [**aiConnectorRemove**](docs/V2Api.md#aiConnectorRemove) | **POST** /ai-connector-remove | 
 *V2Api* | [**aliasDetails**](docs/V2Api.md#aliasDetails) | **POST** /alias-details | 
 *V2Api* | [**assocRoleAuthMethod**](docs/V2Api.md#assocRoleAuthMethod) | **POST** /assoc-role-am | 
 *V2Api* | [**assocTargetItem**](docs/V2Api.md#assocTargetItem) | **POST** /assoc-target-item | 
@@ -622,6 +625,7 @@ Class | Method | HTTP request | Description
 *V2Api* | [**targetCreateF5BigIp**](docs/V2Api.md#targetCreateF5BigIp) | **POST** /target-create-f5-big-ip | 
 *V2Api* | [**targetCreateGcp**](docs/V2Api.md#targetCreateGcp) | **POST** /target-create-gcp | 
 *V2Api* | [**targetCreateGemini**](docs/V2Api.md#targetCreateGemini) | **POST** /target-create-gemini | 
+*V2Api* | [**targetCreateGenericACME**](docs/V2Api.md#targetCreateGenericACME) | **POST** /target-create-acme | 
 *V2Api* | [**targetCreateGithub**](docs/V2Api.md#targetCreateGithub) | **POST** /target-create-github | 
 *V2Api* | [**targetCreateGitlab**](docs/V2Api.md#targetCreateGitlab) | **POST** /target-create-gitlab | 
 *V2Api* | [**targetCreateGke**](docs/V2Api.md#targetCreateGke) | **POST** /target-create-gke | 
@@ -669,6 +673,7 @@ Class | Method | HTTP request | Description
 *V2Api* | [**targetUpdateF5BigIp**](docs/V2Api.md#targetUpdateF5BigIp) | **POST** /target-update-f5-big-ip | 
 *V2Api* | [**targetUpdateGcp**](docs/V2Api.md#targetUpdateGcp) | **POST** /target-update-gcp | 
 *V2Api* | [**targetUpdateGemini**](docs/V2Api.md#targetUpdateGemini) | **POST** /target-update-gemini | 
+*V2Api* | [**targetUpdateGenericACME**](docs/V2Api.md#targetUpdateGenericACME) | **POST** /target-update-acme | 
 *V2Api* | [**targetUpdateGithub**](docs/V2Api.md#targetUpdateGithub) | **POST** /target-update-github | 
 *V2Api* | [**targetUpdateGitlab**](docs/V2Api.md#targetUpdateGitlab) | **POST** /target-update-gitlab | 
 *V2Api* | [**targetUpdateGke**](docs/V2Api.md#targetUpdateGke) | **POST** /target-update-gke | 
@@ -786,7 +791,9 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [AIConnectorOutput](docs/AIConnectorOutput.md)
  - [APIKeyAccessRules](docs/APIKeyAccessRules.md)
+ - [ARAAllowedHosts](docs/ARAAllowedHosts.md)
  - [AWSGatewayCloudIdentityExternalIdOpt](docs/AWSGatewayCloudIdentityExternalIdOpt.md)
  - [AWSIAMAccessRules](docs/AWSIAMAccessRules.md)
  - [AWSPayload](docs/AWSPayload.md)
@@ -812,6 +819,9 @@ Class | Method | HTTP request | Description
  - [AerospikeTargetDetails](docs/AerospikeTargetDetails.md)
  - [AgenticRule](docs/AgenticRule.md)
  - [AgenticRules](docs/AgenticRules.md)
+ - [AiConnectorAdd](docs/AiConnectorAdd.md)
+ - [AiConnectorList](docs/AiConnectorList.md)
+ - [AiConnectorRemove](docs/AiConnectorRemove.md)
  - [AiInsightsConfigPart](docs/AiInsightsConfigPart.md)
  - [AiInsightsSetting](docs/AiInsightsSetting.md)
  - [AiModelEntry](docs/AiModelEntry.md)
@@ -1445,6 +1455,7 @@ Class | Method | HTTP request | Description
  - [GenerateCsrOutput](docs/GenerateCsrOutput.md)
  - [GenerateIntermediateCA](docs/GenerateIntermediateCA.md)
  - [GenerateIntermediateCAOutput](docs/GenerateIntermediateCAOutput.md)
+ - [GenericACMETargetDetails](docs/GenericACMETargetDetails.md)
  - [GetAccountSettings](docs/GetAccountSettings.md)
  - [GetAccountSettingsCommandOutput](docs/GetAccountSettingsCommandOutput.md)
  - [GetAnalyticsData](docs/GetAnalyticsData.md)
@@ -1646,6 +1657,7 @@ Class | Method | HTTP request | Description
  - [OnePasswordMigration](docs/OnePasswordMigration.md)
  - [OnePasswordPayload](docs/OnePasswordPayload.md)
  - [OpenAITargetDetails](docs/OpenAITargetDetails.md)
+ - [OracleStandbyDetails](docs/OracleStandbyDetails.md)
  - [PKICertificateIssueDetails](docs/PKICertificateIssueDetails.md)
  - [PasswordBreachInfo](docs/PasswordBreachInfo.md)
  - [PasswordExpirationInfo](docs/PasswordExpirationInfo.md)
@@ -1845,6 +1857,7 @@ Class | Method | HTTP request | Description
  - [TargetCreateF5BigIp](docs/TargetCreateF5BigIp.md)
  - [TargetCreateGcp](docs/TargetCreateGcp.md)
  - [TargetCreateGemini](docs/TargetCreateGemini.md)
+ - [TargetCreateGenericACME](docs/TargetCreateGenericACME.md)
  - [TargetCreateGithub](docs/TargetCreateGithub.md)
  - [TargetCreateGitlab](docs/TargetCreateGitlab.md)
  - [TargetCreateGke](docs/TargetCreateGke.md)
@@ -1898,6 +1911,7 @@ Class | Method | HTTP request | Description
  - [TargetUpdateF5BigIp](docs/TargetUpdateF5BigIp.md)
  - [TargetUpdateGcp](docs/TargetUpdateGcp.md)
  - [TargetUpdateGemini](docs/TargetUpdateGemini.md)
+ - [TargetUpdateGenericACME](docs/TargetUpdateGenericACME.md)
  - [TargetUpdateGithub](docs/TargetUpdateGithub.md)
  - [TargetUpdateGitlab](docs/TargetUpdateGitlab.md)
  - [TargetUpdateGke](docs/TargetUpdateGke.md)

@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -64,6 +66,11 @@ public class CreateLdapTarget {
   @SerializedName(SERIALIZED_NAME_COMMENT)
   @javax.annotation.Nullable
   private String comment;
+
+  public static final String SERIALIZED_NAME_CUSTOM_FIELD = "custom-field";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_FIELD)
+  @javax.annotation.Nullable
+  private Map<String, String> customField = new HashMap<>();
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
@@ -197,6 +204,33 @@ public class CreateLdapTarget {
 
   public void setComment(@javax.annotation.Nullable String comment) {
     this.comment = comment;
+  }
+
+
+  public CreateLdapTarget customField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
+    return this;
+  }
+
+  public CreateLdapTarget putCustomFieldItem(String key, String customFieldItem) {
+    if (this.customField == null) {
+      this.customField = new HashMap<>();
+    }
+    this.customField.put(key, customFieldItem);
+    return this;
+  }
+
+  /**
+   * Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2
+   * @return customField
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getCustomField() {
+    return customField;
+  }
+
+  public void setCustomField(@javax.annotation.Nullable Map<String, String> customField) {
+    this.customField = customField;
   }
 
 
@@ -498,6 +532,7 @@ public class CreateLdapTarget {
     return Objects.equals(this.bindDn, createLdapTarget.bindDn) &&
         Objects.equals(this.bindDnPassword, createLdapTarget.bindDnPassword) &&
         Objects.equals(this.comment, createLdapTarget.comment) &&
+        Objects.equals(this.customField, createLdapTarget.customField) &&
         Objects.equals(this.description, createLdapTarget.description) &&
         Objects.equals(this.json, createLdapTarget.json) &&
         Objects.equals(this.key, createLdapTarget.key) &&
@@ -517,7 +552,7 @@ public class CreateLdapTarget {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bindDn, bindDnPassword, comment, description, json, key, ldapCaCert, ldapUrl, lockOnRead, lockTtl, maxVersions, name, rotateOnUnlock, serverType, token, tokenExpiration, uidToken, username);
+    return Objects.hash(bindDn, bindDnPassword, comment, customField, description, json, key, ldapCaCert, ldapUrl, lockOnRead, lockTtl, maxVersions, name, rotateOnUnlock, serverType, token, tokenExpiration, uidToken, username);
   }
 
   @Override
@@ -527,6 +562,7 @@ public class CreateLdapTarget {
     sb.append("    bindDn: ").append(toIndentedString(bindDn)).append("\n");
     sb.append("    bindDnPassword: ").append(toIndentedString(bindDnPassword)).append("\n");
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
+    sb.append("    customField: ").append(toIndentedString(customField)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
     sb.append("    key: ").append(toIndentedString(key)).append("\n");
@@ -560,7 +596,7 @@ public class CreateLdapTarget {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bind-dn", "bind-dn-password", "comment", "description", "json", "key", "ldap-ca-cert", "ldap-url", "lock-on-read", "lock-ttl", "max-versions", "name", "rotate-on-unlock", "server-type", "token", "token-expiration", "uid-token", "username"));
+    openapiFields = new HashSet<String>(Arrays.asList("bind-dn", "bind-dn-password", "comment", "custom-field", "description", "json", "key", "ldap-ca-cert", "ldap-url", "lock-on-read", "lock-ttl", "max-versions", "name", "rotate-on-unlock", "server-type", "token", "token-expiration", "uid-token", "username"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("bind-dn", "bind-dn-password", "ldap-url", "name"));

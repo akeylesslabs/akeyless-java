@@ -12,6 +12,7 @@
 |**accessRequestStatus** | **String** |  |  [optional] |
 |**autoRotate** | **Boolean** |  |  [optional] |
 |**bastionDetails** | [**BastionsList**](BastionsList.md) |  |  [optional] |
+|**certIssuerScepRaKeyName** | **String** |  |  [optional] |
 |**certIssuerSignerKeyName** | **String** |  |  [optional] |
 |**certificateIssueDetails** | [**CertificateIssueInfo**](CertificateIssueInfo.md) |  |  [optional] |
 |**certificates** | **String** |  |  [optional] |
@@ -49,6 +50,7 @@
 |**protectionKeyType** | **String** |  |  [optional] |
 |**publicValue** | **String** |  |  [optional] |
 |**rotationInterval** | **Long** |  |  [optional] |
+|**rotatorTargetWithCustomerFragment** | **Boolean** | For rotated secrets with rotator type target: whether the protection key of the associated target&#39;s current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key |  [optional] |
 |**sharedBy** | [**RuleAssigner**](RuleAssigner.md) |  |  [optional] |
 |**targetVersions** | [**List&lt;TargetItemVersion&gt;**](TargetItemVersion.md) |  |  [optional] |
 |**uscSyncAssociatedItems** | [**List&lt;ItemUSCSyncAssociation&gt;**](ItemUSCSyncAssociation.md) | for USC item, hold rotated-secrets that are associated to him for rotated-secret, holds the associated USCs |  [optional] |
