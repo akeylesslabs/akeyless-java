@@ -51,7 +51,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * CreatePKICertIssuer
+ * CreatePKICertIssuer is a command that creates a new PKI certificate issuer. [Deprecated: Use clm create root-ca-issuer command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class CreatePKICertIssuer {

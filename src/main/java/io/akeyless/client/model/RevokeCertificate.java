@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * RevokeCertificate is a command that revokes a certificate and adds it to the crl
+ * RevokeCertificate is a command that revokes a certificate and adds it to the crl [Deprecated: Use clm revoke certificate command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class RevokeCertificate {

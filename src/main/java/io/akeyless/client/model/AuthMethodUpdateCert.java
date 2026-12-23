@@ -57,6 +57,11 @@ public class AuthMethodUpdateCert {
   @javax.annotation.Nullable
   private Long accessExpires = 0l;
 
+  public static final String SERIALIZED_NAME_ADD_TAG = "add-tag";
+  @SerializedName(SERIALIZED_NAME_ADD_TAG)
+  @javax.annotation.Nullable
+  private List<String> addTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ALLOWED_CLIENT_TYPE = "allowed-client-type";
   @SerializedName(SERIALIZED_NAME_ALLOWED_CLIENT_TYPE)
   @javax.annotation.Nullable
@@ -177,6 +182,11 @@ public class AuthMethodUpdateCert {
   @javax.annotation.Nullable
   private List<String> revokedCertIds = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_RM_TAG = "rm-tag";
+  @SerializedName(SERIALIZED_NAME_RM_TAG)
+  @javax.annotation.Nullable
+  private List<String> rmTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -211,6 +221,33 @@ public class AuthMethodUpdateCert {
 
   public void setAccessExpires(@javax.annotation.Nullable Long accessExpires) {
     this.accessExpires = accessExpires;
+  }
+
+
+  public AuthMethodUpdateCert addTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
+    return this;
+  }
+
+  public AuthMethodUpdateCert addAddTagItem(String addTagItem) {
+    if (this.addTag == null) {
+      this.addTag = new ArrayList<>();
+    }
+    this.addTag.add(addTagItem);
+    return this;
+  }
+
+  /**
+   * List of the new tags that will be attached to this object
+   * @return addTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getAddTag() {
+    return addTag;
+  }
+
+  public void setAddTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
   }
 
 
@@ -774,6 +811,33 @@ public class AuthMethodUpdateCert {
   }
 
 
+  public AuthMethodUpdateCert rmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+    return this;
+  }
+
+  public AuthMethodUpdateCert addRmTagItem(String rmTagItem) {
+    if (this.rmTag == null) {
+      this.rmTag = new ArrayList<>();
+    }
+    this.rmTag.add(rmTagItem);
+    return this;
+  }
+
+  /**
+   * List of the existing tags that will be removed from this object
+   * @return rmTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getRmTag() {
+    return rmTag;
+  }
+
+  public void setRmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+  }
+
+
   public AuthMethodUpdateCert token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -842,6 +906,7 @@ public class AuthMethodUpdateCert {
     }
     AuthMethodUpdateCert authMethodUpdateCert = (AuthMethodUpdateCert) o;
     return Objects.equals(this.accessExpires, authMethodUpdateCert.accessExpires) &&
+        Objects.equals(this.addTag, authMethodUpdateCert.addTag) &&
         Objects.equals(this.allowedClientType, authMethodUpdateCert.allowedClientType) &&
         Objects.equals(this.allowedCors, authMethodUpdateCert.allowedCors) &&
         Objects.equals(this.auditLogsClaims, authMethodUpdateCert.auditLogsClaims) &&
@@ -866,6 +931,7 @@ public class AuthMethodUpdateCert {
         Objects.equals(this.productType, authMethodUpdateCert.productType) &&
         Objects.equals(this.requireCrlDp, authMethodUpdateCert.requireCrlDp) &&
         Objects.equals(this.revokedCertIds, authMethodUpdateCert.revokedCertIds) &&
+        Objects.equals(this.rmTag, authMethodUpdateCert.rmTag) &&
         Objects.equals(this.token, authMethodUpdateCert.token) &&
         Objects.equals(this.uidToken, authMethodUpdateCert.uidToken) &&
         Objects.equals(this.uniqueIdentifier, authMethodUpdateCert.uniqueIdentifier);
@@ -873,7 +939,7 @@ public class AuthMethodUpdateCert {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, allowedCors, auditLogsClaims, boundCommonNames, boundDnsSans, boundEmailSans, boundExtensions, boundIps, boundOrganizationalUnits, boundUriSans, certificateData, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, newName, owner, productType, requireCrlDp, revokedCertIds, token, uidToken, uniqueIdentifier);
+    return Objects.hash(accessExpires, addTag, allowedClientType, allowedCors, auditLogsClaims, boundCommonNames, boundDnsSans, boundEmailSans, boundExtensions, boundIps, boundOrganizationalUnits, boundUriSans, certificateData, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, newName, owner, productType, requireCrlDp, revokedCertIds, rmTag, token, uidToken, uniqueIdentifier);
   }
 
   @Override
@@ -881,6 +947,7 @@ public class AuthMethodUpdateCert {
     StringBuilder sb = new StringBuilder();
     sb.append("class AuthMethodUpdateCert {\n");
     sb.append("    accessExpires: ").append(toIndentedString(accessExpires)).append("\n");
+    sb.append("    addTag: ").append(toIndentedString(addTag)).append("\n");
     sb.append("    allowedClientType: ").append(toIndentedString(allowedClientType)).append("\n");
     sb.append("    allowedCors: ").append(toIndentedString(allowedCors)).append("\n");
     sb.append("    auditLogsClaims: ").append(toIndentedString(auditLogsClaims)).append("\n");
@@ -905,6 +972,7 @@ public class AuthMethodUpdateCert {
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    requireCrlDp: ").append(toIndentedString(requireCrlDp)).append("\n");
     sb.append("    revokedCertIds: ").append(toIndentedString(revokedCertIds)).append("\n");
+    sb.append("    rmTag: ").append(toIndentedString(rmTag)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    uniqueIdentifier: ").append(toIndentedString(uniqueIdentifier)).append("\n");
@@ -926,7 +994,7 @@ public class AuthMethodUpdateCert {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "allowed-cors", "audit-logs-claims", "bound-common-names", "bound-dns-sans", "bound-email-sans", "bound-extensions", "bound-ips", "bound-organizational-units", "bound-uri-sans", "certificate-data", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "new-name", "owner", "product-type", "require-crl-dp", "revoked-cert-ids", "token", "uid-token", "unique-identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "add-tag", "allowed-client-type", "allowed-cors", "audit-logs-claims", "bound-common-names", "bound-dns-sans", "bound-email-sans", "bound-extensions", "bound-ips", "bound-organizational-units", "bound-uri-sans", "certificate-data", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "new-name", "owner", "product-type", "require-crl-dp", "revoked-cert-ids", "rm-tag", "token", "uid-token", "unique-identifier"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "unique-identifier"));
@@ -960,6 +1028,10 @@ public class AuthMethodUpdateCert {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("add-tag") != null && !jsonObj.get("add-tag").isJsonNull() && !jsonObj.get("add-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `add-tag` to be an array in the JSON string but got `%s`", jsonObj.get("add-tag").toString()));
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("allowed-client-type") != null && !jsonObj.get("allowed-client-type").isJsonNull() && !jsonObj.get("allowed-client-type").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed-client-type` to be an array in the JSON string but got `%s`", jsonObj.get("allowed-client-type").toString()));
@@ -1032,6 +1104,10 @@ public class AuthMethodUpdateCert {
       // ensure the optional json data is an array if present
       if (jsonObj.get("revoked-cert-ids") != null && !jsonObj.get("revoked-cert-ids").isJsonNull() && !jsonObj.get("revoked-cert-ids").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `revoked-cert-ids` to be an array in the JSON string but got `%s`", jsonObj.get("revoked-cert-ids").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("rm-tag") != null && !jsonObj.get("rm-tag").isJsonNull() && !jsonObj.get("rm-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rm-tag` to be an array in the JSON string but got `%s`", jsonObj.get("rm-tag").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

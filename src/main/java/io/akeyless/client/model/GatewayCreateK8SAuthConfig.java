@@ -100,6 +100,11 @@ public class GatewayCreateK8SAuthConfig {
   @javax.annotation.Nullable
   private String k8sIssuer = "kubernetes/serviceaccount";
 
+  public static final String SERIALIZED_NAME_K8S_TLS_SERVER_NAME = "k8s-tls-server-name";
+  @SerializedName(SERIALIZED_NAME_K8S_TLS_SERVER_NAME)
+  @javax.annotation.Nullable
+  private String k8sTlsServerName;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nonnull
@@ -338,6 +343,25 @@ public class GatewayCreateK8SAuthConfig {
   }
 
 
+  public GatewayCreateK8SAuthConfig k8sTlsServerName(@javax.annotation.Nullable String k8sTlsServerName) {
+    this.k8sTlsServerName = k8sTlsServerName;
+    return this;
+  }
+
+  /**
+   * The hostname used to verify the Kubernetes API server certificate and sent as TLS SNI, instead of the host in k8s-host
+   * @return k8sTlsServerName
+   */
+  @javax.annotation.Nullable
+  public String getK8sTlsServerName() {
+    return k8sTlsServerName;
+  }
+
+  public void setK8sTlsServerName(@javax.annotation.Nullable String k8sTlsServerName) {
+    this.k8sTlsServerName = k8sTlsServerName;
+  }
+
+
   public GatewayCreateK8SAuthConfig name(@javax.annotation.Nonnull String name) {
     this.name = name;
     return this;
@@ -529,6 +553,7 @@ public class GatewayCreateK8SAuthConfig {
         Objects.equals(this.k8sClientKey, gatewayCreateK8SAuthConfig.k8sClientKey) &&
         Objects.equals(this.k8sHost, gatewayCreateK8SAuthConfig.k8sHost) &&
         Objects.equals(this.k8sIssuer, gatewayCreateK8SAuthConfig.k8sIssuer) &&
+        Objects.equals(this.k8sTlsServerName, gatewayCreateK8SAuthConfig.k8sTlsServerName) &&
         Objects.equals(this.name, gatewayCreateK8SAuthConfig.name) &&
         Objects.equals(this.rancherApiKey, gatewayCreateK8SAuthConfig.rancherApiKey) &&
         Objects.equals(this.rancherClusterId, gatewayCreateK8SAuthConfig.rancherClusterId) &&
@@ -542,7 +567,7 @@ public class GatewayCreateK8SAuthConfig {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessId, clusterApiType, disableIssuerValidation, json, k8sAuthType, k8sCaCert, k8sClientCertificate, k8sClientKey, k8sHost, k8sIssuer, name, rancherApiKey, rancherClusterId, signingKey, token, tokenExp, tokenReviewerJwt, uidToken, useGwServiceAccount);
+    return Objects.hash(accessId, clusterApiType, disableIssuerValidation, json, k8sAuthType, k8sCaCert, k8sClientCertificate, k8sClientKey, k8sHost, k8sIssuer, k8sTlsServerName, name, rancherApiKey, rancherClusterId, signingKey, token, tokenExp, tokenReviewerJwt, uidToken, useGwServiceAccount);
   }
 
   @Override
@@ -559,6 +584,7 @@ public class GatewayCreateK8SAuthConfig {
     sb.append("    k8sClientKey: ").append(toIndentedString(k8sClientKey)).append("\n");
     sb.append("    k8sHost: ").append(toIndentedString(k8sHost)).append("\n");
     sb.append("    k8sIssuer: ").append(toIndentedString(k8sIssuer)).append("\n");
+    sb.append("    k8sTlsServerName: ").append(toIndentedString(k8sTlsServerName)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    rancherApiKey: ").append(toIndentedString(rancherApiKey)).append("\n");
     sb.append("    rancherClusterId: ").append(toIndentedString(rancherClusterId)).append("\n");
@@ -586,7 +612,7 @@ public class GatewayCreateK8SAuthConfig {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-id", "cluster-api-type", "disable-issuer-validation", "json", "k8s-auth-type", "k8s-ca-cert", "k8s-client-certificate", "k8s-client-key", "k8s-host", "k8s-issuer", "name", "rancher-api-key", "rancher-cluster-id", "signing-key", "token", "token-exp", "token-reviewer-jwt", "uid-token", "use-gw-service-account"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-id", "cluster-api-type", "disable-issuer-validation", "json", "k8s-auth-type", "k8s-ca-cert", "k8s-client-certificate", "k8s-client-key", "k8s-host", "k8s-issuer", "k8s-tls-server-name", "name", "rancher-api-key", "rancher-cluster-id", "signing-key", "token", "token-exp", "token-reviewer-jwt", "uid-token", "use-gw-service-account"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("access-id", "k8s-host", "name", "signing-key"));
@@ -646,6 +672,9 @@ public class GatewayCreateK8SAuthConfig {
       }
       if ((jsonObj.get("k8s-issuer") != null && !jsonObj.get("k8s-issuer").isJsonNull()) && !jsonObj.get("k8s-issuer").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `k8s-issuer` to be a primitive type in the JSON string but got `%s`", jsonObj.get("k8s-issuer").toString()));
+      }
+      if ((jsonObj.get("k8s-tls-server-name") != null && !jsonObj.get("k8s-tls-server-name").isJsonNull()) && !jsonObj.get("k8s-tls-server-name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `k8s-tls-server-name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("k8s-tls-server-name").toString()));
       }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));

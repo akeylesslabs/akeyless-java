@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * deactivateAcmeAccount is a command that Deactivates \\ Deletes an acme external account
+ * deactivateAcmeAccount is a command that Deactivates \\ Deletes an acme external account [Deprecated: Use clm acme account deactivate command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class DeactivateAcmeAccount {

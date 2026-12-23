@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * GenerateCsr
+ * GenerateCsr is a command that generates CSR. [Deprecated: Use clm create csr command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GenerateCsr {

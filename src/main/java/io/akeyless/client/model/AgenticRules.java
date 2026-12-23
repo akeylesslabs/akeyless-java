@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.akeyless.client.model.ARAAllowedHosts;
 import io.akeyless.client.model.AgenticRule;
+import io.akeyless.client.model.ToolPermissions;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -78,6 +79,11 @@ public class AgenticRules {
   @SerializedName(SERIALIZED_NAME_QUORUM_ENABLED)
   @javax.annotation.Nullable
   private Boolean quorumEnabled;
+
+  public static final String SERIALIZED_NAME_TOOL_PERMISSIONS = "tool_permissions";
+  @SerializedName(SERIALIZED_NAME_TOOL_PERMISSIONS)
+  @javax.annotation.Nullable
+  private ToolPermissions toolPermissions;
 
   public AgenticRules() {
   }
@@ -193,6 +199,25 @@ public class AgenticRules {
   }
 
 
+  public AgenticRules toolPermissions(@javax.annotation.Nullable ToolPermissions toolPermissions) {
+    this.toolPermissions = toolPermissions;
+    return this;
+  }
+
+  /**
+   * Get toolPermissions
+   * @return toolPermissions
+   */
+  @javax.annotation.Nullable
+  public ToolPermissions getToolPermissions() {
+    return toolPermissions;
+  }
+
+  public void setToolPermissions(@javax.annotation.Nullable ToolPermissions toolPermissions) {
+    this.toolPermissions = toolPermissions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -207,12 +232,13 @@ public class AgenticRules {
         Objects.equals(this.enabled, agenticRules.enabled) &&
         Objects.equals(this.inputRules, agenticRules.inputRules) &&
         Objects.equals(this.outputRules, agenticRules.outputRules) &&
-        Objects.equals(this.quorumEnabled, agenticRules.quorumEnabled);
+        Objects.equals(this.quorumEnabled, agenticRules.quorumEnabled) &&
+        Objects.equals(this.toolPermissions, agenticRules.toolPermissions);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowedHosts, enabled, inputRules, outputRules, quorumEnabled);
+    return Objects.hash(allowedHosts, enabled, inputRules, outputRules, quorumEnabled, toolPermissions);
   }
 
   @Override
@@ -224,6 +250,7 @@ public class AgenticRules {
     sb.append("    inputRules: ").append(toIndentedString(inputRules)).append("\n");
     sb.append("    outputRules: ").append(toIndentedString(outputRules)).append("\n");
     sb.append("    quorumEnabled: ").append(toIndentedString(quorumEnabled)).append("\n");
+    sb.append("    toolPermissions: ").append(toIndentedString(toolPermissions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -242,7 +269,7 @@ public class AgenticRules {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("allowed_hosts", "enabled", "input_rules", "output_rules", "quorum_enabled"));
+    openapiFields = new HashSet<String>(Arrays.asList("allowed_hosts", "enabled", "input_rules", "output_rules", "quorum_enabled", "tool_permissions"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -300,6 +327,10 @@ public class AgenticRules {
             AgenticRule.validateJsonElement(jsonArrayoutputRules.get(i));
           };
         }
+      }
+      // validate the optional field `tool_permissions`
+      if (jsonObj.get("tool_permissions") != null && !jsonObj.get("tool_permissions").isJsonNull()) {
+        ToolPermissions.validateJsonElement(jsonObj.get("tool_permissions"));
       }
   }
 

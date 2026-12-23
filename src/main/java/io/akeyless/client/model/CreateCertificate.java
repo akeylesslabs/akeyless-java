@@ -50,7 +50,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * CreateCertificate
+ * createCertificate is a command that creates a certificate. [Deprecated: Use clm import certificate command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class CreateCertificate {

@@ -117,6 +117,11 @@ public class K8SAuth {
   @javax.annotation.Nullable
   private List<String> k8sPubKeysPem = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_K8S_TLS_SERVER_NAME = "k8s_tls_server_name";
+  @SerializedName(SERIALIZED_NAME_K8S_TLS_SERVER_NAME)
+  @javax.annotation.Nullable
+  private String k8sTlsServerName;
+
   public static final String SERIALIZED_NAME_K8S_TOKEN_REVIEWER_JWT = "k8s_token_reviewer_jwt";
   @SerializedName(SERIALIZED_NAME_K8S_TOKEN_REVIEWER_JWT)
   @javax.annotation.Nullable
@@ -400,6 +405,25 @@ public class K8SAuth {
   }
 
 
+  public K8SAuth k8sTlsServerName(@javax.annotation.Nullable String k8sTlsServerName) {
+    this.k8sTlsServerName = k8sTlsServerName;
+    return this;
+  }
+
+  /**
+   * K8STLSServerName is the hostname used to verify the API server certificate and sent as TLS SNI, instead of the host in K8SHost
+   * @return k8sTlsServerName
+   */
+  @javax.annotation.Nullable
+  public String getK8sTlsServerName() {
+    return k8sTlsServerName;
+  }
+
+  public void setK8sTlsServerName(@javax.annotation.Nullable String k8sTlsServerName) {
+    this.k8sTlsServerName = k8sTlsServerName;
+  }
+
+
   public K8SAuth k8sTokenReviewerJwt(@javax.annotation.Nullable String k8sTokenReviewerJwt) {
     this.k8sTokenReviewerJwt = k8sTokenReviewerJwt;
     return this;
@@ -518,6 +542,7 @@ public class K8SAuth {
         Objects.equals(this.k8sHost, k8SAuth.k8sHost) &&
         Objects.equals(this.k8sIssuer, k8SAuth.k8sIssuer) &&
         Objects.equals(this.k8sPubKeysPem, k8SAuth.k8sPubKeysPem) &&
+        Objects.equals(this.k8sTlsServerName, k8SAuth.k8sTlsServerName) &&
         Objects.equals(this.k8sTokenReviewerJwt, k8SAuth.k8sTokenReviewerJwt) &&
         Objects.equals(this.name, k8SAuth.name) &&
         Objects.equals(this.rancherApiKey, k8SAuth.rancherApiKey) &&
@@ -527,7 +552,7 @@ public class K8SAuth {
 
   @Override
   public int hashCode() {
-    return Objects.hash(amTokenExpiration, authMethodAccessId, authMethodPrvKeyPem, clusterApiType, disableIssValidation, id, k8sAuthType, k8sCaCert, k8sClientCertData, k8sClientKeyData, k8sHost, k8sIssuer, k8sPubKeysPem, k8sTokenReviewerJwt, name, rancherApiKey, rancherClusterId, useLocalCaJwt);
+    return Objects.hash(amTokenExpiration, authMethodAccessId, authMethodPrvKeyPem, clusterApiType, disableIssValidation, id, k8sAuthType, k8sCaCert, k8sClientCertData, k8sClientKeyData, k8sHost, k8sIssuer, k8sPubKeysPem, k8sTlsServerName, k8sTokenReviewerJwt, name, rancherApiKey, rancherClusterId, useLocalCaJwt);
   }
 
   @Override
@@ -547,6 +572,7 @@ public class K8SAuth {
     sb.append("    k8sHost: ").append(toIndentedString(k8sHost)).append("\n");
     sb.append("    k8sIssuer: ").append(toIndentedString(k8sIssuer)).append("\n");
     sb.append("    k8sPubKeysPem: ").append(toIndentedString(k8sPubKeysPem)).append("\n");
+    sb.append("    k8sTlsServerName: ").append(toIndentedString(k8sTlsServerName)).append("\n");
     sb.append("    k8sTokenReviewerJwt: ").append(toIndentedString(k8sTokenReviewerJwt)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    rancherApiKey: ").append(toIndentedString(rancherApiKey)).append("\n");
@@ -570,7 +596,7 @@ public class K8SAuth {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("am_token_expiration", "auth_method_access_id", "auth_method_prv_key_pem", "cluster_api_type", "disable_iss_validation", "id", "k8s_auth_type", "k8s_ca_cert", "k8s_client_cert_data", "k8s_client_key_data", "k8s_host", "k8s_issuer", "k8s_pub_keys_pem", "k8s_token_reviewer_jwt", "name", "rancher_api_key", "rancher_cluster_id", "use_local_ca_jwt"));
+    openapiFields = new HashSet<String>(Arrays.asList("am_token_expiration", "auth_method_access_id", "auth_method_prv_key_pem", "cluster_api_type", "disable_iss_validation", "id", "k8s_auth_type", "k8s_ca_cert", "k8s_client_cert_data", "k8s_client_key_data", "k8s_host", "k8s_issuer", "k8s_pub_keys_pem", "k8s_tls_server_name", "k8s_token_reviewer_jwt", "name", "rancher_api_key", "rancher_cluster_id", "use_local_ca_jwt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -630,6 +656,9 @@ public class K8SAuth {
       // ensure the optional json data is an array if present
       if (jsonObj.get("k8s_pub_keys_pem") != null && !jsonObj.get("k8s_pub_keys_pem").isJsonNull() && !jsonObj.get("k8s_pub_keys_pem").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `k8s_pub_keys_pem` to be an array in the JSON string but got `%s`", jsonObj.get("k8s_pub_keys_pem").toString()));
+      }
+      if ((jsonObj.get("k8s_tls_server_name") != null && !jsonObj.get("k8s_tls_server_name").isJsonNull()) && !jsonObj.get("k8s_tls_server_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `k8s_tls_server_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("k8s_tls_server_name").toString()));
       }
       if ((jsonObj.get("k8s_token_reviewer_jwt") != null && !jsonObj.get("k8s_token_reviewer_jwt").isJsonNull()) && !jsonObj.get("k8s_token_reviewer_jwt").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `k8s_token_reviewer_jwt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("k8s_token_reviewer_jwt").toString()));

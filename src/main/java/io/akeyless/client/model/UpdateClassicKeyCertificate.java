@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * UpdateClassicKeyCertificate is a command that updates the certificate for a classic key
+ * UpdateClassicKeyCertificate is a command that updates the certificate for a classic key [Deprecated: Use clm update certificate --signer-key-name command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class UpdateClassicKeyCertificate {

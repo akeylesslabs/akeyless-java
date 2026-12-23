@@ -7,6 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**addTag** | **List&lt;String&gt;** | List of the new tags that will be attached to this object |  [optional] |
 |**analyticsAccess** | **String** | Allow this role to view analytics. Currently only &#39;none&#39;, &#39;own&#39;, &#39;all&#39; values are supported, allowing associated auth methods to view reports produced by the same auth methods. |  [optional] |
 |**approveAccessRequest** | **String** | Allow this role to approve Access Requests for items. Currently only &#39;none&#39;, &#39;scoped&#39; and &#39;all&#39; values are supported. The tier controls how broadly the approver may list Auth Methods; neither tier lets them grant permissions they do not already hold on the requested item or target. |  [optional] |
 |**araReportsAccess** | **String** | Allow this role to view Agentic Runtime Authority Dashboard. Currently only &#39;none&#39;, &#39;scoped&#39;, &#39;all&#39; values are supported. |  [optional] |
@@ -22,6 +23,7 @@
 |**newComment** | **String** | Deprecated - use description |  [optional] |
 |**newName** | **String** | New Role name |  [optional] |
 |**reverseRbacAccess** | **String** | Allow this role to view Reverse RBAC. Supported values: &#39;scoped&#39;, &#39;all&#39;. |  [optional] |
+|**rmTag** | **List&lt;String&gt;** | List of the existing tags that will be removed from this object |  [optional] |
 |**sraReportsAccess** | **String** | Allow this role to view SRA Clusters. Currently only &#39;none&#39;, &#39;scoped&#39;, &#39;all&#39; values are supported. |  [optional] |
 |**token** | **String** | Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;) |  [optional] |
 |**uidToken** | **String** | The universal identity token, Required only for universal_identity authentication |  [optional] |

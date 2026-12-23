@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * provisionCertificate is a command that provisions a certificate content to a target
+ * provisionCertificate is a command that provisions a certificate content to a target [Deprecated: Use clm provision target --reprovision command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class ProvisionCertificate {

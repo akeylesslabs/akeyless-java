@@ -15,6 +15,7 @@
 |**comment** | **String** |  |  [optional] |
 |**creationDate** | **OffsetDateTime** |  |  [optional] |
 |**deleteProtection** | **Boolean** |  |  [optional] |
+|**inRecycleBin** | **Boolean** | InRecycleBin is read-only: true when the target is in the Recycle Bin. |  [optional] |
 |**isAccessRequestEnabled** | **Boolean** |  |  [optional] |
 |**lastAccessRequestStatus** | **String** |  |  [optional] |
 |**lastVersion** | **Integer** |  |  [optional] |

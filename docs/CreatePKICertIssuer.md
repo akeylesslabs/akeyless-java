@@ -2,6 +2,7 @@
 
 # CreatePKICertIssuer
 
+CreatePKICertIssuer is a command that creates a new PKI certificate issuer. [Deprecated: Use clm create root-ca-issuer command]
 
 ## Properties
 

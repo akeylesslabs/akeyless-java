@@ -182,6 +182,11 @@ public class AuthMethodCreateAzureAD {
   @javax.annotation.Nullable
   private List<String> productType = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -806,6 +811,33 @@ public class AuthMethodCreateAzureAD {
   }
 
 
+  public AuthMethodCreateAzureAD tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateAzureAD addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateAzureAD token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -899,6 +931,7 @@ public class AuthMethodCreateAzureAD {
         Objects.equals(this.name, authMethodCreateAzureAD.name) &&
         Objects.equals(this.owner, authMethodCreateAzureAD.owner) &&
         Objects.equals(this.productType, authMethodCreateAzureAD.productType) &&
+        Objects.equals(this.tags, authMethodCreateAzureAD.tags) &&
         Objects.equals(this.token, authMethodCreateAzureAD.token) &&
         Objects.equals(this.uidToken, authMethodCreateAzureAD.uidToken) &&
         Objects.equals(this.uniqueIdentifier, authMethodCreateAzureAD.uniqueIdentifier);
@@ -906,7 +939,7 @@ public class AuthMethodCreateAzureAD {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundGroupId, boundIps, boundProviders, boundResourceId, boundResourceNames, boundResourceTypes, boundRgId, boundSpid, boundSubId, boundTenantId, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, issuer, json, jwksUri, jwtTtl, name, owner, productType, token, uidToken, uniqueIdentifier);
+    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundGroupId, boundIps, boundProviders, boundResourceId, boundResourceNames, boundResourceTypes, boundRgId, boundSpid, boundSubId, boundTenantId, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, issuer, json, jwksUri, jwtTtl, name, owner, productType, tags, token, uidToken, uniqueIdentifier);
   }
 
   @Override
@@ -939,6 +972,7 @@ public class AuthMethodCreateAzureAD {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    uniqueIdentifier: ").append(toIndentedString(uniqueIdentifier)).append("\n");
@@ -960,7 +994,7 @@ public class AuthMethodCreateAzureAD {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-group-id", "bound-ips", "bound-providers", "bound-resource-id", "bound-resource-names", "bound-resource-types", "bound-rg-id", "bound-spid", "bound-sub-id", "bound-tenant-id", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "issuer", "json", "jwks-uri", "jwt-ttl", "name", "owner", "product-type", "token", "uid-token", "unique-identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-group-id", "bound-ips", "bound-providers", "bound-resource-id", "bound-resource-names", "bound-resource-types", "bound-rg-id", "bound-spid", "bound-sub-id", "bound-tenant-id", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "issuer", "json", "jwks-uri", "jwt-ttl", "name", "owner", "product-type", "tags", "token", "uid-token", "unique-identifier"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("bound-tenant-id", "name"));
@@ -1073,6 +1107,10 @@ public class AuthMethodCreateAzureAD {
       // ensure the optional json data is an array if present
       if (jsonObj.get("product-type") != null && !jsonObj.get("product-type").isJsonNull() && !jsonObj.get("product-type").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `product-type` to be an array in the JSON string but got `%s`", jsonObj.get("product-type").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

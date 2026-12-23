@@ -20,7 +20,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +52,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class UpdateRole {
+  public static final String SERIALIZED_NAME_ADD_TAG = "add-tag";
+  @SerializedName(SERIALIZED_NAME_ADD_TAG)
+  @javax.annotation.Nullable
+  private List<String> addTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ANALYTICS_ACCESS = "analytics-access";
   @SerializedName(SERIALIZED_NAME_ANALYTICS_ACCESS)
   @javax.annotation.Nullable
@@ -125,6 +132,11 @@ public class UpdateRole {
   @javax.annotation.Nullable
   private String reverseRbacAccess;
 
+  public static final String SERIALIZED_NAME_RM_TAG = "rm-tag";
+  @SerializedName(SERIALIZED_NAME_RM_TAG)
+  @javax.annotation.Nullable
+  private List<String> rmTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_SRA_REPORTS_ACCESS = "sra-reports-access";
   @SerializedName(SERIALIZED_NAME_SRA_REPORTS_ACCESS)
   @javax.annotation.Nullable
@@ -152,6 +164,33 @@ public class UpdateRole {
 
   public UpdateRole() {
   }
+
+  public UpdateRole addTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
+    return this;
+  }
+
+  public UpdateRole addAddTagItem(String addTagItem) {
+    if (this.addTag == null) {
+      this.addTag = new ArrayList<>();
+    }
+    this.addTag.add(addTagItem);
+    return this;
+  }
+
+  /**
+   * List of the new tags that will be attached to this object
+   * @return addTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getAddTag() {
+    return addTag;
+  }
+
+  public void setAddTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
+  }
+
 
   public UpdateRole analyticsAccess(@javax.annotation.Nullable String analyticsAccess) {
     this.analyticsAccess = analyticsAccess;
@@ -438,6 +477,33 @@ public class UpdateRole {
   }
 
 
+  public UpdateRole rmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+    return this;
+  }
+
+  public UpdateRole addRmTagItem(String rmTagItem) {
+    if (this.rmTag == null) {
+      this.rmTag = new ArrayList<>();
+    }
+    this.rmTag.add(rmTagItem);
+    return this;
+  }
+
+  /**
+   * List of the existing tags that will be removed from this object
+   * @return rmTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getRmTag() {
+    return rmTag;
+  }
+
+  public void setRmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+  }
+
+
   public UpdateRole sraReportsAccess(@javax.annotation.Nullable String sraReportsAccess) {
     this.sraReportsAccess = sraReportsAccess;
     return this;
@@ -543,7 +609,8 @@ public class UpdateRole {
       return false;
     }
     UpdateRole updateRole = (UpdateRole) o;
-    return Objects.equals(this.analyticsAccess, updateRole.analyticsAccess) &&
+    return Objects.equals(this.addTag, updateRole.addTag) &&
+        Objects.equals(this.analyticsAccess, updateRole.analyticsAccess) &&
         Objects.equals(this.approveAccessRequest, updateRole.approveAccessRequest) &&
         Objects.equals(this.araReportsAccess, updateRole.araReportsAccess) &&
         Objects.equals(this.auditAccess, updateRole.auditAccess) &&
@@ -558,6 +625,7 @@ public class UpdateRole {
         Objects.equals(this.newComment, updateRole.newComment) &&
         Objects.equals(this.newName, updateRole.newName) &&
         Objects.equals(this.reverseRbacAccess, updateRole.reverseRbacAccess) &&
+        Objects.equals(this.rmTag, updateRole.rmTag) &&
         Objects.equals(this.sraReportsAccess, updateRole.sraReportsAccess) &&
         Objects.equals(this.token, updateRole.token) &&
         Objects.equals(this.uidToken, updateRole.uidToken) &&
@@ -567,13 +635,14 @@ public class UpdateRole {
 
   @Override
   public int hashCode() {
-    return Objects.hash(analyticsAccess, approveAccessRequest, araReportsAccess, auditAccess, deleteProtection, description, eventCenterAccess, eventForwarderAccess, gwAnalyticsAccess, isiAccess, json, name, newComment, newName, reverseRbacAccess, sraReportsAccess, token, uidToken, unlockSecrets, usageReportsAccess);
+    return Objects.hash(addTag, analyticsAccess, approveAccessRequest, araReportsAccess, auditAccess, deleteProtection, description, eventCenterAccess, eventForwarderAccess, gwAnalyticsAccess, isiAccess, json, name, newComment, newName, reverseRbacAccess, rmTag, sraReportsAccess, token, uidToken, unlockSecrets, usageReportsAccess);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateRole {\n");
+    sb.append("    addTag: ").append(toIndentedString(addTag)).append("\n");
     sb.append("    analyticsAccess: ").append(toIndentedString(analyticsAccess)).append("\n");
     sb.append("    approveAccessRequest: ").append(toIndentedString(approveAccessRequest)).append("\n");
     sb.append("    araReportsAccess: ").append(toIndentedString(araReportsAccess)).append("\n");
@@ -589,6 +658,7 @@ public class UpdateRole {
     sb.append("    newComment: ").append(toIndentedString(newComment)).append("\n");
     sb.append("    newName: ").append(toIndentedString(newName)).append("\n");
     sb.append("    reverseRbacAccess: ").append(toIndentedString(reverseRbacAccess)).append("\n");
+    sb.append("    rmTag: ").append(toIndentedString(rmTag)).append("\n");
     sb.append("    sraReportsAccess: ").append(toIndentedString(sraReportsAccess)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
@@ -612,7 +682,7 @@ public class UpdateRole {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("analytics-access", "approve-access-request", "ara-reports-access", "audit-access", "delete_protection", "description", "event-center-access", "event-forwarder-access", "gw-analytics-access", "isi-access", "json", "name", "new-comment", "new-name", "reverse-rbac-access", "sra-reports-access", "token", "uid-token", "unlock-secrets", "usage-reports-access"));
+    openapiFields = new HashSet<String>(Arrays.asList("add-tag", "analytics-access", "approve-access-request", "ara-reports-access", "audit-access", "delete_protection", "description", "event-center-access", "event-forwarder-access", "gw-analytics-access", "isi-access", "json", "name", "new-comment", "new-name", "reverse-rbac-access", "rm-tag", "sra-reports-access", "token", "uid-token", "unlock-secrets", "usage-reports-access"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -646,6 +716,10 @@ public class UpdateRole {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("add-tag") != null && !jsonObj.get("add-tag").isJsonNull() && !jsonObj.get("add-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `add-tag` to be an array in the JSON string but got `%s`", jsonObj.get("add-tag").toString()));
+      }
       if ((jsonObj.get("analytics-access") != null && !jsonObj.get("analytics-access").isJsonNull()) && !jsonObj.get("analytics-access").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `analytics-access` to be a primitive type in the JSON string but got `%s`", jsonObj.get("analytics-access").toString()));
       }
@@ -687,6 +761,10 @@ public class UpdateRole {
       }
       if ((jsonObj.get("reverse-rbac-access") != null && !jsonObj.get("reverse-rbac-access").isJsonNull()) && !jsonObj.get("reverse-rbac-access").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reverse-rbac-access` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reverse-rbac-access").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("rm-tag") != null && !jsonObj.get("rm-tag").isJsonNull() && !jsonObj.get("rm-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rm-tag` to be an array in the JSON string but got `%s`", jsonObj.get("rm-tag").toString()));
       }
       if ((jsonObj.get("sra-reports-access") != null && !jsonObj.get("sra-reports-access").isJsonNull()) && !jsonObj.get("sra-reports-access").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sra-reports-access` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sra-reports-access").toString()));

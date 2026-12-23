@@ -48,7 +48,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * UpdateCertificateValue
+ * updateCertificateValue is a command that updates a certificate. [Deprecated: Use clm update certificate command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class UpdateCertificateValue {

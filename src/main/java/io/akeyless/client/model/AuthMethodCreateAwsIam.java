@@ -162,6 +162,11 @@ public class AuthMethodCreateAwsIam {
   @javax.annotation.Nullable
   private String stsUrl = "https://sts.amazonaws.com";
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -702,6 +707,33 @@ public class AuthMethodCreateAwsIam {
   }
 
 
+  public AuthMethodCreateAwsIam tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateAwsIam addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateAwsIam token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -791,6 +823,7 @@ public class AuthMethodCreateAwsIam {
         Objects.equals(this.owner, authMethodCreateAwsIam.owner) &&
         Objects.equals(this.productType, authMethodCreateAwsIam.productType) &&
         Objects.equals(this.stsUrl, authMethodCreateAwsIam.stsUrl) &&
+        Objects.equals(this.tags, authMethodCreateAwsIam.tags) &&
         Objects.equals(this.token, authMethodCreateAwsIam.token) &&
         Objects.equals(this.uidToken, authMethodCreateAwsIam.uidToken) &&
         Objects.equals(this.uniqueIdentifier, authMethodCreateAwsIam.uniqueIdentifier);
@@ -798,7 +831,7 @@ public class AuthMethodCreateAwsIam {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, boundArn, boundAwsAccountId, boundIps, boundResourceId, boundRoleId, boundRoleName, boundUserId, boundUserName, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, stsUrl, token, uidToken, uniqueIdentifier);
+    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, boundArn, boundAwsAccountId, boundIps, boundResourceId, boundRoleId, boundRoleName, boundUserId, boundUserName, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, stsUrl, tags, token, uidToken, uniqueIdentifier);
   }
 
   @Override
@@ -827,6 +860,7 @@ public class AuthMethodCreateAwsIam {
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    stsUrl: ").append(toIndentedString(stsUrl)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    uniqueIdentifier: ").append(toIndentedString(uniqueIdentifier)).append("\n");
@@ -848,7 +882,7 @@ public class AuthMethodCreateAwsIam {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bound-arn", "bound-aws-account-id", "bound-ips", "bound-resource-id", "bound-role-id", "bound-role-name", "bound-user-id", "bound-user-name", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "sts-url", "token", "uid-token", "unique-identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bound-arn", "bound-aws-account-id", "bound-ips", "bound-resource-id", "bound-role-id", "bound-role-name", "bound-user-id", "bound-user-name", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "sts-url", "tags", "token", "uid-token", "unique-identifier"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("bound-aws-account-id", "name"));
@@ -950,6 +984,10 @@ public class AuthMethodCreateAwsIam {
       }
       if ((jsonObj.get("sts-url") != null && !jsonObj.get("sts-url").isJsonNull()) && !jsonObj.get("sts-url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sts-url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sts-url").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

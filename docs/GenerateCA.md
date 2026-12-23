@@ -2,7 +2,7 @@
 
 # GenerateCA
 
-GenerateCA is a command that creates a new PKI CA and Intermediate issuers
+GenerateCA is a command that creates a new PKI CA and Intermediate issuers [Deprecated: Use clm create chain-of-trust command]
 
 ## Properties
 

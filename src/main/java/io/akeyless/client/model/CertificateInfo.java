@@ -65,6 +65,11 @@ public class CertificateInfo {
   @javax.annotation.Nullable
   private Long keyUsage;
 
+  public static final String SERIALIZED_NAME_CERTIFICATE_PEM = "certificate_pem";
+  @SerializedName(SERIALIZED_NAME_CERTIFICATE_PEM)
+  @javax.annotation.Nullable
+  private String certificatePem;
+
   public static final String SERIALIZED_NAME_CRL_DISTRIBUTION_POINTS = "crl_distribution_points";
   @SerializedName(SERIALIZED_NAME_CRL_DISTRIBUTION_POINTS)
   @javax.annotation.Nullable
@@ -221,6 +226,25 @@ public class CertificateInfo {
 
   public void setKeyUsage(@javax.annotation.Nullable Long keyUsage) {
     this.keyUsage = keyUsage;
+  }
+
+
+  public CertificateInfo certificatePem(@javax.annotation.Nullable String certificatePem) {
+    this.certificatePem = certificatePem;
+    return this;
+  }
+
+  /**
+   * CertificatePem is the certificate itself as PEM. It is kept only for certificates imported from a pfx/p12 file, whose stored value is the password-protected file: the PEM is what lets such an item be re-encoded to pfx/jks or provisioned later, without the file&#39;s password. Empty otherwise.
+   * @return certificatePem
+   */
+  @javax.annotation.Nullable
+  public String getCertificatePem() {
+    return certificatePem;
+  }
+
+  public void setCertificatePem(@javax.annotation.Nullable String certificatePem) {
+    this.certificatePem = certificatePem;
   }
 
 
@@ -718,6 +742,7 @@ public class CertificateInfo {
     CertificateInfo certificateInfo = (CertificateInfo) o;
     return Objects.equals(this.extKeyUsage, certificateInfo.extKeyUsage) &&
         Objects.equals(this.keyUsage, certificateInfo.keyUsage) &&
+        Objects.equals(this.certificatePem, certificateInfo.certificatePem) &&
         Objects.equals(this.crlDistributionPoints, certificateInfo.crlDistributionPoints) &&
         Objects.equals(this.dnsNames, certificateInfo.dnsNames) &&
         Objects.equals(this.emailAddresses, certificateInfo.emailAddresses) &&
@@ -744,7 +769,7 @@ public class CertificateInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(extKeyUsage, keyUsage, crlDistributionPoints, dnsNames, emailAddresses, extensions, ipAddresses, isCa, issuer, issuingCertificateUrl, keySize, notAfter, notBefore, ocspServer, publicKeyAlgorithmName, serialNumber, sha1Fingerprint, sha256Fingerprint, signature, signatureAlgorithmName, subject, subjectPublicKey, uris, version);
+    return Objects.hash(extKeyUsage, keyUsage, certificatePem, crlDistributionPoints, dnsNames, emailAddresses, extensions, ipAddresses, isCa, issuer, issuingCertificateUrl, keySize, notAfter, notBefore, ocspServer, publicKeyAlgorithmName, serialNumber, sha1Fingerprint, sha256Fingerprint, signature, signatureAlgorithmName, subject, subjectPublicKey, uris, version);
   }
 
   @Override
@@ -753,6 +778,7 @@ public class CertificateInfo {
     sb.append("class CertificateInfo {\n");
     sb.append("    extKeyUsage: ").append(toIndentedString(extKeyUsage)).append("\n");
     sb.append("    keyUsage: ").append(toIndentedString(keyUsage)).append("\n");
+    sb.append("    certificatePem: ").append(toIndentedString(certificatePem)).append("\n");
     sb.append("    crlDistributionPoints: ").append(toIndentedString(crlDistributionPoints)).append("\n");
     sb.append("    dnsNames: ").append(toIndentedString(dnsNames)).append("\n");
     sb.append("    emailAddresses: ").append(toIndentedString(emailAddresses)).append("\n");
@@ -793,7 +819,7 @@ public class CertificateInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("ExtKeyUsage", "KeyUsage", "crl_distribution_points", "dns_names", "email_addresses", "extensions", "ip_addresses", "is_ca", "issuer", "issuing_certificate_url", "key_size", "not_after", "not_before", "ocsp_server", "public_key_algorithm_name", "serial_number", "sha_1_fingerprint", "sha_256_fingerprint", "signature", "signature_algorithm_name", "subject", "subject_public_key", "uris", "version"));
+    openapiFields = new HashSet<String>(Arrays.asList("ExtKeyUsage", "KeyUsage", "certificate_pem", "crl_distribution_points", "dns_names", "email_addresses", "extensions", "ip_addresses", "is_ca", "issuer", "issuing_certificate_url", "key_size", "not_after", "not_before", "ocsp_server", "public_key_algorithm_name", "serial_number", "sha_1_fingerprint", "sha_256_fingerprint", "signature", "signature_algorithm_name", "subject", "subject_public_key", "uris", "version"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -823,6 +849,9 @@ public class CertificateInfo {
       // ensure the optional json data is an array if present
       if (jsonObj.get("ExtKeyUsage") != null && !jsonObj.get("ExtKeyUsage").isJsonNull() && !jsonObj.get("ExtKeyUsage").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ExtKeyUsage` to be an array in the JSON string but got `%s`", jsonObj.get("ExtKeyUsage").toString()));
+      }
+      if ((jsonObj.get("certificate_pem") != null && !jsonObj.get("certificate_pem").isJsonNull()) && !jsonObj.get("certificate_pem").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `certificate_pem` to be a primitive type in the JSON string but got `%s`", jsonObj.get("certificate_pem").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("crl_distribution_points") != null && !jsonObj.get("crl_distribution_points").isJsonNull() && !jsonObj.get("crl_distribution_points").isJsonArray()) {

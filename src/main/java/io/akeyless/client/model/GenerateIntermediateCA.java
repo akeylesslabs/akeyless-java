@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * GenerateIntermediateCA
+ * GenerateIntermediateCA provisions an intermediate CA under an eligible parent. [Deprecated: Use clm create intermediate-ca-issuer command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GenerateIntermediateCA {

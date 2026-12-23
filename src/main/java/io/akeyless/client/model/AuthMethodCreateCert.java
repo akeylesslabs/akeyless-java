@@ -172,6 +172,11 @@ public class AuthMethodCreateCert {
   @javax.annotation.Nullable
   private List<String> revokedCertIds = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -750,6 +755,33 @@ public class AuthMethodCreateCert {
   }
 
 
+  public AuthMethodCreateCert tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateCert addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateCert token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -841,6 +873,7 @@ public class AuthMethodCreateCert {
         Objects.equals(this.productType, authMethodCreateCert.productType) &&
         Objects.equals(this.requireCrlDp, authMethodCreateCert.requireCrlDp) &&
         Objects.equals(this.revokedCertIds, authMethodCreateCert.revokedCertIds) &&
+        Objects.equals(this.tags, authMethodCreateCert.tags) &&
         Objects.equals(this.token, authMethodCreateCert.token) &&
         Objects.equals(this.uidToken, authMethodCreateCert.uidToken) &&
         Objects.equals(this.uniqueIdentifier, authMethodCreateCert.uniqueIdentifier);
@@ -848,7 +881,7 @@ public class AuthMethodCreateCert {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, allowedCors, auditLogsClaims, boundCommonNames, boundDnsSans, boundEmailSans, boundExtensions, boundIps, boundOrganizationalUnits, boundUriSans, certificateData, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, requireCrlDp, revokedCertIds, token, uidToken, uniqueIdentifier);
+    return Objects.hash(accessExpires, allowedClientType, allowedCors, auditLogsClaims, boundCommonNames, boundDnsSans, boundEmailSans, boundExtensions, boundIps, boundOrganizationalUnits, boundUriSans, certificateData, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, requireCrlDp, revokedCertIds, tags, token, uidToken, uniqueIdentifier);
   }
 
   @Override
@@ -879,6 +912,7 @@ public class AuthMethodCreateCert {
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    requireCrlDp: ").append(toIndentedString(requireCrlDp)).append("\n");
     sb.append("    revokedCertIds: ").append(toIndentedString(revokedCertIds)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    uniqueIdentifier: ").append(toIndentedString(uniqueIdentifier)).append("\n");
@@ -900,7 +934,7 @@ public class AuthMethodCreateCert {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "allowed-cors", "audit-logs-claims", "bound-common-names", "bound-dns-sans", "bound-email-sans", "bound-extensions", "bound-ips", "bound-organizational-units", "bound-uri-sans", "certificate-data", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "require-crl-dp", "revoked-cert-ids", "token", "uid-token", "unique-identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "allowed-cors", "audit-logs-claims", "bound-common-names", "bound-dns-sans", "bound-email-sans", "bound-extensions", "bound-ips", "bound-organizational-units", "bound-uri-sans", "certificate-data", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "require-crl-dp", "revoked-cert-ids", "tags", "token", "uid-token", "unique-identifier"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "unique-identifier"));
@@ -1003,6 +1037,10 @@ public class AuthMethodCreateCert {
       // ensure the optional json data is an array if present
       if (jsonObj.get("revoked-cert-ids") != null && !jsonObj.get("revoked-cert-ids").isJsonNull() && !jsonObj.get("revoked-cert-ids").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `revoked-cert-ids` to be an array in the JSON string but got `%s`", jsonObj.get("revoked-cert-ids").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

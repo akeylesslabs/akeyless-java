@@ -57,6 +57,11 @@ public class AuthMethodUpdateOIDC {
   @javax.annotation.Nullable
   private Long accessExpires = 0l;
 
+  public static final String SERIALIZED_NAME_ADD_TAG = "add-tag";
+  @SerializedName(SERIALIZED_NAME_ADD_TAG)
+  @javax.annotation.Nullable
+  private List<String> addTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ALLOWED_CLIENT_TYPE = "allowed-client-type";
   @SerializedName(SERIALIZED_NAME_ALLOWED_CLIENT_TYPE)
   @javax.annotation.Nullable
@@ -167,6 +172,11 @@ public class AuthMethodUpdateOIDC {
   @javax.annotation.Nullable
   private String requiredScopesPrefix;
 
+  public static final String SERIALIZED_NAME_RM_TAG = "rm-tag";
+  @SerializedName(SERIALIZED_NAME_RM_TAG)
+  @javax.annotation.Nullable
+  private List<String> rmTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_SCIM_BEARER_ACCESS_ID = "scim-bearer-access-id";
   @SerializedName(SERIALIZED_NAME_SCIM_BEARER_ACCESS_ID)
   @javax.annotation.Nullable
@@ -226,6 +236,33 @@ public class AuthMethodUpdateOIDC {
 
   public void setAccessExpires(@javax.annotation.Nullable Long accessExpires) {
     this.accessExpires = accessExpires;
+  }
+
+
+  public AuthMethodUpdateOIDC addTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
+    return this;
+  }
+
+  public AuthMethodUpdateOIDC addAddTagItem(String addTagItem) {
+    if (this.addTag == null) {
+      this.addTag = new ArrayList<>();
+    }
+    this.addTag.add(addTagItem);
+    return this;
+  }
+
+  /**
+   * List of the new tags that will be attached to this object
+   * @return addTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getAddTag() {
+    return addTag;
+  }
+
+  public void setAddTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
   }
 
 
@@ -711,6 +748,33 @@ public class AuthMethodUpdateOIDC {
   }
 
 
+  public AuthMethodUpdateOIDC rmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+    return this;
+  }
+
+  public AuthMethodUpdateOIDC addRmTagItem(String rmTagItem) {
+    if (this.rmTag == null) {
+      this.rmTag = new ArrayList<>();
+    }
+    this.rmTag.add(rmTagItem);
+    return this;
+  }
+
+  /**
+   * List of the existing tags that will be removed from this object
+   * @return rmTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getRmTag() {
+    return rmTag;
+  }
+
+  public void setRmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+  }
+
+
   public AuthMethodUpdateOIDC scimBearerAccessId(@javax.annotation.Nullable String scimBearerAccessId) {
     this.scimBearerAccessId = scimBearerAccessId;
     return this;
@@ -882,6 +946,7 @@ public class AuthMethodUpdateOIDC {
     }
     AuthMethodUpdateOIDC authMethodUpdateOIDC = (AuthMethodUpdateOIDC) o;
     return Objects.equals(this.accessExpires, authMethodUpdateOIDC.accessExpires) &&
+        Objects.equals(this.addTag, authMethodUpdateOIDC.addTag) &&
         Objects.equals(this.allowedClientType, authMethodUpdateOIDC.allowedClientType) &&
         Objects.equals(this.allowedRedirectUri, authMethodUpdateOIDC.allowedRedirectUri) &&
         Objects.equals(this.audience, authMethodUpdateOIDC.audience) &&
@@ -904,6 +969,7 @@ public class AuthMethodUpdateOIDC {
         Objects.equals(this.productType, authMethodUpdateOIDC.productType) &&
         Objects.equals(this.requiredScopes, authMethodUpdateOIDC.requiredScopes) &&
         Objects.equals(this.requiredScopesPrefix, authMethodUpdateOIDC.requiredScopesPrefix) &&
+        Objects.equals(this.rmTag, authMethodUpdateOIDC.rmTag) &&
         Objects.equals(this.scimBearerAccessId, authMethodUpdateOIDC.scimBearerAccessId) &&
         Objects.equals(this.scimEnabled, authMethodUpdateOIDC.scimEnabled) &&
         Objects.equals(this.scimEndpoint, authMethodUpdateOIDC.scimEndpoint) &&
@@ -916,7 +982,7 @@ public class AuthMethodUpdateOIDC {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, allowedRedirectUri, audience, auditLogsClaims, boundIps, clientId, clientSecret, deleteProtection, description, expirationEventIn, forceSubClaims, gatewayUrl, gwBoundIps, issuer, json, jwtTtl, name, newName, owner, productType, requiredScopes, requiredScopesPrefix, scimBearerAccessId, scimEnabled, scimEndpoint, scimGatewayUrl, subclaimsDelimiters, token, uidToken, uniqueIdentifier);
+    return Objects.hash(accessExpires, addTag, allowedClientType, allowedRedirectUri, audience, auditLogsClaims, boundIps, clientId, clientSecret, deleteProtection, description, expirationEventIn, forceSubClaims, gatewayUrl, gwBoundIps, issuer, json, jwtTtl, name, newName, owner, productType, requiredScopes, requiredScopesPrefix, rmTag, scimBearerAccessId, scimEnabled, scimEndpoint, scimGatewayUrl, subclaimsDelimiters, token, uidToken, uniqueIdentifier);
   }
 
   @Override
@@ -924,6 +990,7 @@ public class AuthMethodUpdateOIDC {
     StringBuilder sb = new StringBuilder();
     sb.append("class AuthMethodUpdateOIDC {\n");
     sb.append("    accessExpires: ").append(toIndentedString(accessExpires)).append("\n");
+    sb.append("    addTag: ").append(toIndentedString(addTag)).append("\n");
     sb.append("    allowedClientType: ").append(toIndentedString(allowedClientType)).append("\n");
     sb.append("    allowedRedirectUri: ").append(toIndentedString(allowedRedirectUri)).append("\n");
     sb.append("    audience: ").append(toIndentedString(audience)).append("\n");
@@ -946,6 +1013,7 @@ public class AuthMethodUpdateOIDC {
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    requiredScopes: ").append(toIndentedString(requiredScopes)).append("\n");
     sb.append("    requiredScopesPrefix: ").append(toIndentedString(requiredScopesPrefix)).append("\n");
+    sb.append("    rmTag: ").append(toIndentedString(rmTag)).append("\n");
     sb.append("    scimBearerAccessId: ").append(toIndentedString(scimBearerAccessId)).append("\n");
     sb.append("    scimEnabled: ").append(toIndentedString(scimEnabled)).append("\n");
     sb.append("    scimEndpoint: ").append(toIndentedString(scimEndpoint)).append("\n");
@@ -972,7 +1040,7 @@ public class AuthMethodUpdateOIDC {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "allowed-redirect-uri", "audience", "audit-logs-claims", "bound-ips", "client-id", "client-secret", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gateway-url", "gw-bound-ips", "issuer", "json", "jwt-ttl", "name", "new-name", "owner", "product-type", "required-scopes", "required-scopes-prefix", "scim-bearer-access-id", "scim-enabled", "scim-endpoint", "scim-gateway-url", "subclaims-delimiters", "token", "uid-token", "unique-identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "add-tag", "allowed-client-type", "allowed-redirect-uri", "audience", "audit-logs-claims", "bound-ips", "client-id", "client-secret", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gateway-url", "gw-bound-ips", "issuer", "json", "jwt-ttl", "name", "new-name", "owner", "product-type", "required-scopes", "required-scopes-prefix", "rm-tag", "scim-bearer-access-id", "scim-enabled", "scim-endpoint", "scim-gateway-url", "subclaims-delimiters", "token", "uid-token", "unique-identifier"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "unique-identifier"));
@@ -1006,6 +1074,10 @@ public class AuthMethodUpdateOIDC {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("add-tag") != null && !jsonObj.get("add-tag").isJsonNull() && !jsonObj.get("add-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `add-tag` to be an array in the JSON string but got `%s`", jsonObj.get("add-tag").toString()));
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("allowed-client-type") != null && !jsonObj.get("allowed-client-type").isJsonNull() && !jsonObj.get("allowed-client-type").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed-client-type` to be an array in the JSON string but got `%s`", jsonObj.get("allowed-client-type").toString()));
@@ -1070,6 +1142,10 @@ public class AuthMethodUpdateOIDC {
       }
       if ((jsonObj.get("required-scopes-prefix") != null && !jsonObj.get("required-scopes-prefix").isJsonNull()) && !jsonObj.get("required-scopes-prefix").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `required-scopes-prefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("required-scopes-prefix").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("rm-tag") != null && !jsonObj.get("rm-tag").isJsonNull() && !jsonObj.get("rm-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rm-tag` to be an array in the JSON string but got `%s`", jsonObj.get("rm-tag").toString()));
       }
       if ((jsonObj.get("scim-bearer-access-id") != null && !jsonObj.get("scim-bearer-access-id").isJsonNull()) && !jsonObj.get("scim-bearer-access-id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scim-bearer-access-id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scim-bearer-access-id").toString()));

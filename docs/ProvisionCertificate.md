@@ -2,7 +2,7 @@
 
 # ProvisionCertificate
 
-provisionCertificate is a command that provisions a certificate content to a target
+provisionCertificate is a command that provisions a certificate content to a target [Deprecated: Use clm provision target --reprovision command]
 
 ## Properties
 

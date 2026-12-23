@@ -25,6 +25,7 @@ authMethodCreateUniversalIdentity is a command that creates a new auth method th
 |**name** | **String** | Auth Method name |  |
 |**owner** | **String** | Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it |  [optional] |
 |**productType** | **List&lt;String&gt;** | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] |  [optional] |
+|**tags** | **List&lt;String&gt;** | Add tags attached to this object |  [optional] |
 |**token** | **String** | Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;) |  [optional] |
 |**treeLength** | **Integer** | Maximum UID tree depth allowed (child of child of ...) |  [optional] |
 |**ttl** | **Integer** | Token ttl |  [optional] |

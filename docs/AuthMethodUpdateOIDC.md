@@ -9,6 +9,7 @@ authMethodUpdateOIDC is a command that updates a new auth method that will be av
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**accessExpires** | **Long** | Access expiration date in Unix timestamp (select 0 for access without expiry date) |  [optional] |
+|**addTag** | **List&lt;String&gt;** | List of the new tags that will be attached to this object |  [optional] |
 |**allowedClientType** | **List&lt;String&gt;** | limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension] |  [optional] |
 |**allowedRedirectUri** | **List&lt;String&gt;** | Allowed redirect URIs after the authentication |  [optional] |
 |**audience** | **String** | Audience claim to be used as part of the authentication flow. In case set, it must match the one configured on the Identity Provider&#39;s Application |  [optional] |
@@ -31,6 +32,7 @@ authMethodUpdateOIDC is a command that updates a new auth method that will be av
 |**productType** | **List&lt;String&gt;** | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] |  [optional] |
 |**requiredScopes** | **List&lt;String&gt;** | RequiredScopes is a list of required scopes that the oidc method will request from the oidc provider and the user must approve |  [optional] |
 |**requiredScopesPrefix** | **String** | RequiredScopesPrefix is a a prefix to add to all required-scopes when requesting them from the oidc server (for example, azures&#39; Application ID URI) |  [optional] |
+|**rmTag** | **List&lt;String&gt;** | List of the existing tags that will be removed from this object |  [optional] |
 |**scimBearerAccessId** | **String** | Access ID of the API Key auth method the IdP uses as the SCIM bearer |  [optional] |
 |**scimEnabled** | **String** | Enable SCIM provisioning for this auth method [true/false] |  [optional] |
 |**scimEndpoint** | **String** | Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway |  [optional] |

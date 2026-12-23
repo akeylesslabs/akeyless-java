@@ -157,6 +157,11 @@ public class AuthMethodCreateGcp {
   @javax.annotation.Nullable
   private String serviceAccountCredsData;
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -667,6 +672,33 @@ public class AuthMethodCreateGcp {
   }
 
 
+  public AuthMethodCreateGcp tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateGcp addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateGcp token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -774,6 +806,7 @@ public class AuthMethodCreateGcp {
         Objects.equals(this.owner, authMethodCreateGcp.owner) &&
         Objects.equals(this.productType, authMethodCreateGcp.productType) &&
         Objects.equals(this.serviceAccountCredsData, authMethodCreateGcp.serviceAccountCredsData) &&
+        Objects.equals(this.tags, authMethodCreateGcp.tags) &&
         Objects.equals(this.token, authMethodCreateGcp.token) &&
         Objects.equals(this.type, authMethodCreateGcp.type) &&
         Objects.equals(this.uidToken, authMethodCreateGcp.uidToken) &&
@@ -782,7 +815,7 @@ public class AuthMethodCreateGcp {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundIps, boundLabels, boundProjects, boundRegions, boundServiceAccounts, boundZones, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, serviceAccountCredsData, token, type, uidToken, uniqueIdentifier);
+    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundIps, boundLabels, boundProjects, boundRegions, boundServiceAccounts, boundZones, deleteProtection, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, serviceAccountCredsData, tags, token, type, uidToken, uniqueIdentifier);
   }
 
   @Override
@@ -810,6 +843,7 @@ public class AuthMethodCreateGcp {
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    serviceAccountCredsData: ").append(toIndentedString(serviceAccountCredsData)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
@@ -832,7 +866,7 @@ public class AuthMethodCreateGcp {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-ips", "bound-labels", "bound-projects", "bound-regions", "bound-service-accounts", "bound-zones", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "service-account-creds-data", "token", "type", "uid-token", "unique-identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-ips", "bound-labels", "bound-projects", "bound-regions", "bound-service-accounts", "bound-zones", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "service-account-creds-data", "tags", "token", "type", "uid-token", "unique-identifier"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("audience", "name", "type"));
@@ -927,6 +961,10 @@ public class AuthMethodCreateGcp {
       }
       if ((jsonObj.get("service-account-creds-data") != null && !jsonObj.get("service-account-creds-data").isJsonNull()) && !jsonObj.get("service-account-creds-data").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service-account-creds-data` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service-account-creds-data").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

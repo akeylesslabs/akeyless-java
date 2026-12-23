@@ -167,6 +167,11 @@ public class AuthMethodCreateSAML {
   @javax.annotation.Nullable
   private List<String> subclaimsDelimiters = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -691,6 +696,33 @@ public class AuthMethodCreateSAML {
   }
 
 
+  public AuthMethodCreateSAML tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateSAML addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateSAML token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -800,6 +832,7 @@ public class AuthMethodCreateSAML {
         Objects.equals(this.scimEndpoint, authMethodCreateSAML.scimEndpoint) &&
         Objects.equals(this.scimGatewayUrl, authMethodCreateSAML.scimGatewayUrl) &&
         Objects.equals(this.subclaimsDelimiters, authMethodCreateSAML.subclaimsDelimiters) &&
+        Objects.equals(this.tags, authMethodCreateSAML.tags) &&
         Objects.equals(this.token, authMethodCreateSAML.token) &&
         Objects.equals(this.uidToken, authMethodCreateSAML.uidToken) &&
         Objects.equals(this.uniqueIdentifier, authMethodCreateSAML.uniqueIdentifier) &&
@@ -808,7 +841,7 @@ public class AuthMethodCreateSAML {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, allowedRedirectUri, auditLogsClaims, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, gatewayUrl, gwBoundIps, idpMetadataUrl, idpMetadataXmlData, json, jwtTtl, name, owner, productType, scimBearerAccessId, scimEnabled, scimEndpoint, scimGatewayUrl, subclaimsDelimiters, token, uidToken, uniqueIdentifier, useDedicatedSamlUrls);
+    return Objects.hash(accessExpires, allowedClientType, allowedRedirectUri, auditLogsClaims, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, gatewayUrl, gwBoundIps, idpMetadataUrl, idpMetadataXmlData, json, jwtTtl, name, owner, productType, scimBearerAccessId, scimEnabled, scimEndpoint, scimGatewayUrl, subclaimsDelimiters, tags, token, uidToken, uniqueIdentifier, useDedicatedSamlUrls);
   }
 
   @Override
@@ -838,6 +871,7 @@ public class AuthMethodCreateSAML {
     sb.append("    scimEndpoint: ").append(toIndentedString(scimEndpoint)).append("\n");
     sb.append("    scimGatewayUrl: ").append(toIndentedString(scimGatewayUrl)).append("\n");
     sb.append("    subclaimsDelimiters: ").append(toIndentedString(subclaimsDelimiters)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    uniqueIdentifier: ").append(toIndentedString(uniqueIdentifier)).append("\n");
@@ -860,7 +894,7 @@ public class AuthMethodCreateSAML {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "allowed-redirect-uri", "audit-logs-claims", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gateway-url", "gw-bound-ips", "idp-metadata-url", "idp-metadata-xml-data", "json", "jwt-ttl", "name", "owner", "product-type", "scim-bearer-access-id", "scim-enabled", "scim-endpoint", "scim-gateway-url", "subclaims-delimiters", "token", "uid-token", "unique-identifier", "use-dedicated-saml-urls"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "allowed-redirect-uri", "audit-logs-claims", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gateway-url", "gw-bound-ips", "idp-metadata-url", "idp-metadata-xml-data", "json", "jwt-ttl", "name", "owner", "product-type", "scim-bearer-access-id", "scim-enabled", "scim-endpoint", "scim-gateway-url", "subclaims-delimiters", "tags", "token", "uid-token", "unique-identifier", "use-dedicated-saml-urls"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "unique-identifier"));
@@ -958,6 +992,10 @@ public class AuthMethodCreateSAML {
       // ensure the optional json data is an array if present
       if (jsonObj.get("subclaims-delimiters") != null && !jsonObj.get("subclaims-delimiters").isJsonNull() && !jsonObj.get("subclaims-delimiters").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subclaims-delimiters` to be an array in the JSON string but got `%s`", jsonObj.get("subclaims-delimiters").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

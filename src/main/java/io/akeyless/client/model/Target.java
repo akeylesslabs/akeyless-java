@@ -98,6 +98,11 @@ public class Target {
   @javax.annotation.Nullable
   private Boolean deleteProtection;
 
+  public static final String SERIALIZED_NAME_IN_RECYCLE_BIN = "in_recycle_bin";
+  @SerializedName(SERIALIZED_NAME_IN_RECYCLE_BIN)
+  @javax.annotation.Nullable
+  private Boolean inRecycleBin;
+
   public static final String SERIALIZED_NAME_IS_ACCESS_REQUEST_ENABLED = "is_access_request_enabled";
   @SerializedName(SERIALIZED_NAME_IS_ACCESS_REQUEST_ENABLED)
   @javax.annotation.Nullable
@@ -341,6 +346,25 @@ public class Target {
 
   public void setDeleteProtection(@javax.annotation.Nullable Boolean deleteProtection) {
     this.deleteProtection = deleteProtection;
+  }
+
+
+  public Target inRecycleBin(@javax.annotation.Nullable Boolean inRecycleBin) {
+    this.inRecycleBin = inRecycleBin;
+    return this;
+  }
+
+  /**
+   * InRecycleBin is read-only: true when the target is in the Recycle Bin.
+   * @return inRecycleBin
+   */
+  @javax.annotation.Nullable
+  public Boolean getInRecycleBin() {
+    return inRecycleBin;
+  }
+
+  public void setInRecycleBin(@javax.annotation.Nullable Boolean inRecycleBin) {
+    this.inRecycleBin = inRecycleBin;
   }
 
 
@@ -663,6 +687,7 @@ public class Target {
         Objects.equals(this.comment, target.comment) &&
         Objects.equals(this.creationDate, target.creationDate) &&
         Objects.equals(this.deleteProtection, target.deleteProtection) &&
+        Objects.equals(this.inRecycleBin, target.inRecycleBin) &&
         Objects.equals(this.isAccessRequestEnabled, target.isAccessRequestEnabled) &&
         Objects.equals(this.lastAccessRequestStatus, target.lastAccessRequestStatus) &&
         Objects.equals(this.lastVersion, target.lastVersion) &&
@@ -682,7 +707,7 @@ public class Target {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessDate, accessDateDisplay, accessRequestStatus, attributes, clientPermissions, comment, creationDate, deleteProtection, isAccessRequestEnabled, lastAccessRequestStatus, lastVersion, lockingInfo, modificationDate, parentTargetName, protectionKeyName, targetDetails, targetId, targetItemsAssoc, targetName, targetSubType, targetType, targetVersions, withCustomerFragment);
+    return Objects.hash(accessDate, accessDateDisplay, accessRequestStatus, attributes, clientPermissions, comment, creationDate, deleteProtection, inRecycleBin, isAccessRequestEnabled, lastAccessRequestStatus, lastVersion, lockingInfo, modificationDate, parentTargetName, protectionKeyName, targetDetails, targetId, targetItemsAssoc, targetName, targetSubType, targetType, targetVersions, withCustomerFragment);
   }
 
   @Override
@@ -697,6 +722,7 @@ public class Target {
     sb.append("    comment: ").append(toIndentedString(comment)).append("\n");
     sb.append("    creationDate: ").append(toIndentedString(creationDate)).append("\n");
     sb.append("    deleteProtection: ").append(toIndentedString(deleteProtection)).append("\n");
+    sb.append("    inRecycleBin: ").append(toIndentedString(inRecycleBin)).append("\n");
     sb.append("    isAccessRequestEnabled: ").append(toIndentedString(isAccessRequestEnabled)).append("\n");
     sb.append("    lastAccessRequestStatus: ").append(toIndentedString(lastAccessRequestStatus)).append("\n");
     sb.append("    lastVersion: ").append(toIndentedString(lastVersion)).append("\n");
@@ -730,7 +756,7 @@ public class Target {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access_date", "access_date_display", "access_request_status", "attributes", "client_permissions", "comment", "creation_date", "delete_protection", "is_access_request_enabled", "last_access_request_status", "last_version", "locking_info", "modification_date", "parent_target_name", "protection_key_name", "target_details", "target_id", "target_items_assoc", "target_name", "target_sub_type", "target_type", "target_versions", "with_customer_fragment"));
+    openapiFields = new HashSet<String>(Arrays.asList("access_date", "access_date_display", "access_request_status", "attributes", "client_permissions", "comment", "creation_date", "delete_protection", "in_recycle_bin", "is_access_request_enabled", "last_access_request_status", "last_version", "locking_info", "modification_date", "parent_target_name", "protection_key_name", "target_details", "target_id", "target_items_assoc", "target_name", "target_sub_type", "target_type", "target_versions", "with_customer_fragment"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

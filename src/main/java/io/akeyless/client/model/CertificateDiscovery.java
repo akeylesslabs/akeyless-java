@@ -48,7 +48,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * CertificateDiscovery is a command that discovery certificates
+ * CertificateDiscovery is a command that discovery certificates [Deprecated: Use clm discover run command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class CertificateDiscovery {

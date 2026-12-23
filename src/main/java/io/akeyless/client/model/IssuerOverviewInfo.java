@@ -51,6 +51,11 @@ import io.akeyless.client.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class IssuerOverviewInfo {
+  public static final String SERIALIZED_NAME_CA_LEVEL = "ca_level";
+  @SerializedName(SERIALIZED_NAME_CA_LEVEL)
+  @javax.annotation.Nullable
+  private String caLevel;
+
   public static final String SERIALIZED_NAME_CERTIFICATE_AUTHORITY_MODE = "certificate_authority_mode";
   @SerializedName(SERIALIZED_NAME_CERTIFICATE_AUTHORITY_MODE)
   @javax.annotation.Nullable
@@ -66,8 +71,32 @@ public class IssuerOverviewInfo {
   @javax.annotation.Nullable
   private String keyType;
 
+  public static final String SERIALIZED_NAME_PARENT_ISSUER_ITEM_ID = "parent_issuer_item_id";
+  @SerializedName(SERIALIZED_NAME_PARENT_ISSUER_ITEM_ID)
+  @javax.annotation.Nullable
+  private Long parentIssuerItemId;
+
   public IssuerOverviewInfo() {
   }
+
+  public IssuerOverviewInfo caLevel(@javax.annotation.Nullable String caLevel) {
+    this.caLevel = caLevel;
+    return this;
+  }
+
+  /**
+   * Get caLevel
+   * @return caLevel
+   */
+  @javax.annotation.Nullable
+  public String getCaLevel() {
+    return caLevel;
+  }
+
+  public void setCaLevel(@javax.annotation.Nullable String caLevel) {
+    this.caLevel = caLevel;
+  }
+
 
   public IssuerOverviewInfo certificateAuthorityMode(@javax.annotation.Nullable String certificateAuthorityMode) {
     this.certificateAuthorityMode = certificateAuthorityMode;
@@ -126,6 +155,25 @@ public class IssuerOverviewInfo {
   }
 
 
+  public IssuerOverviewInfo parentIssuerItemId(@javax.annotation.Nullable Long parentIssuerItemId) {
+    this.parentIssuerItemId = parentIssuerItemId;
+    return this;
+  }
+
+  /**
+   * ParentIssuerItemID is the item id of the parent issuer (set by the link operation)
+   * @return parentIssuerItemId
+   */
+  @javax.annotation.Nullable
+  public Long getParentIssuerItemId() {
+    return parentIssuerItemId;
+  }
+
+  public void setParentIssuerItemId(@javax.annotation.Nullable Long parentIssuerItemId) {
+    this.parentIssuerItemId = parentIssuerItemId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -136,23 +184,27 @@ public class IssuerOverviewInfo {
       return false;
     }
     IssuerOverviewInfo issuerOverviewInfo = (IssuerOverviewInfo) o;
-    return Objects.equals(this.certificateAuthorityMode, issuerOverviewInfo.certificateAuthorityMode) &&
+    return Objects.equals(this.caLevel, issuerOverviewInfo.caLevel) &&
+        Objects.equals(this.certificateAuthorityMode, issuerOverviewInfo.certificateAuthorityMode) &&
         Objects.equals(this.expirationDate, issuerOverviewInfo.expirationDate) &&
-        Objects.equals(this.keyType, issuerOverviewInfo.keyType);
+        Objects.equals(this.keyType, issuerOverviewInfo.keyType) &&
+        Objects.equals(this.parentIssuerItemId, issuerOverviewInfo.parentIssuerItemId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(certificateAuthorityMode, expirationDate, keyType);
+    return Objects.hash(caLevel, certificateAuthorityMode, expirationDate, keyType, parentIssuerItemId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class IssuerOverviewInfo {\n");
+    sb.append("    caLevel: ").append(toIndentedString(caLevel)).append("\n");
     sb.append("    certificateAuthorityMode: ").append(toIndentedString(certificateAuthorityMode)).append("\n");
     sb.append("    expirationDate: ").append(toIndentedString(expirationDate)).append("\n");
     sb.append("    keyType: ").append(toIndentedString(keyType)).append("\n");
+    sb.append("    parentIssuerItemId: ").append(toIndentedString(parentIssuerItemId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -171,7 +223,7 @@ public class IssuerOverviewInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("certificate_authority_mode", "expiration_date", "key_type"));
+    openapiFields = new HashSet<String>(Arrays.asList("ca_level", "certificate_authority_mode", "expiration_date", "key_type", "parent_issuer_item_id"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -198,6 +250,9 @@ public class IssuerOverviewInfo {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("ca_level") != null && !jsonObj.get("ca_level").isJsonNull()) && !jsonObj.get("ca_level").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ca_level` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ca_level").toString()));
+      }
       if ((jsonObj.get("certificate_authority_mode") != null && !jsonObj.get("certificate_authority_mode").isJsonNull()) && !jsonObj.get("certificate_authority_mode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `certificate_authority_mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("certificate_authority_mode").toString()));
       }

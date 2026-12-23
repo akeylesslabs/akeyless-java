@@ -167,6 +167,11 @@ public class AuthMethodCreateOauth2 {
   @javax.annotation.Nullable
   private List<String> subclaimsDelimiters = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -686,6 +691,33 @@ public class AuthMethodCreateOauth2 {
   }
 
 
+  public AuthMethodCreateOauth2 tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateOauth2 addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateOauth2 token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -776,6 +808,7 @@ public class AuthMethodCreateOauth2 {
         Objects.equals(this.owner, authMethodCreateOauth2.owner) &&
         Objects.equals(this.productType, authMethodCreateOauth2.productType) &&
         Objects.equals(this.subclaimsDelimiters, authMethodCreateOauth2.subclaimsDelimiters) &&
+        Objects.equals(this.tags, authMethodCreateOauth2.tags) &&
         Objects.equals(this.token, authMethodCreateOauth2.token) &&
         Objects.equals(this.uidToken, authMethodCreateOauth2.uidToken) &&
         Objects.equals(this.uniqueIdentifier, authMethodCreateOauth2.uniqueIdentifier);
@@ -783,7 +816,7 @@ public class AuthMethodCreateOauth2 {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundClientIds, boundIps, cert, certFileData, deleteProtection, description, expirationEventIn, forceSubClaims, gatewayUrl, gwBoundIps, issuer, json, jwksJsonData, jwksUri, jwtTtl, name, owner, productType, subclaimsDelimiters, token, uidToken, uniqueIdentifier);
+    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundClientIds, boundIps, cert, certFileData, deleteProtection, description, expirationEventIn, forceSubClaims, gatewayUrl, gwBoundIps, issuer, json, jwksJsonData, jwksUri, jwtTtl, name, owner, productType, subclaimsDelimiters, tags, token, uidToken, uniqueIdentifier);
   }
 
   @Override
@@ -813,6 +846,7 @@ public class AuthMethodCreateOauth2 {
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    subclaimsDelimiters: ").append(toIndentedString(subclaimsDelimiters)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    uniqueIdentifier: ").append(toIndentedString(uniqueIdentifier)).append("\n");
@@ -834,7 +868,7 @@ public class AuthMethodCreateOauth2 {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-client-ids", "bound-ips", "cert", "cert-file-data", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gateway-url", "gw-bound-ips", "issuer", "json", "jwks-json-data", "jwks-uri", "jwt-ttl", "name", "owner", "product-type", "subclaims-delimiters", "token", "uid-token", "unique-identifier"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-client-ids", "bound-ips", "cert", "cert-file-data", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gateway-url", "gw-bound-ips", "issuer", "json", "jwks-json-data", "jwks-uri", "jwt-ttl", "name", "owner", "product-type", "subclaims-delimiters", "tags", "token", "uid-token", "unique-identifier"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "unique-identifier"));
@@ -932,6 +966,10 @@ public class AuthMethodCreateOauth2 {
       // ensure the optional json data is an array if present
       if (jsonObj.get("subclaims-delimiters") != null && !jsonObj.get("subclaims-delimiters").isJsonNull() && !jsonObj.get("subclaims-delimiters").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subclaims-delimiters` to be an array in the JSON string but got `%s`", jsonObj.get("subclaims-delimiters").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

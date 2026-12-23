@@ -19,8 +19,8 @@ GoogleTrustTargetDetails defines configuration for Google Trust Services ACME ta
 |**dnsTargetType** | **String** |  |  [optional] |
 |**dnsTimeout** | **Long** | A Duration represents the elapsed time between two instants as an int64 nanosecond count. The representation limits the largest representable duration to approximately 290 years. |  [optional] |
 |**dnsZone** | **String** | Cloudflare zone identifier Required when DNSTargetType is Cloudflare |  [optional] |
-|**eabHmacKey** | **String** | External Account Binding HMAC key (required for ACME account bootstrap on target creation) Not persisted after bootstrap |  [optional] |
-|**eabKeyId** | **String** | External Account Binding key identifier (required for ACME account bootstrap on target creation) Not persisted after bootstrap |  [optional] |
+|**eabHmacKey** | **String** | External Account Binding HMAC key Used once to register the ACME account when no account is stored. Cleared in the same write that stores the account (CLI create bootstrap, or the first issuance on a target created without it, e.g. from the Gateway Console). |  [optional] |
+|**eabKeyId** | **String** | External Account Binding key identifier Used once to register the ACME account when no account is stored. Cleared in the same write that stores the account (CLI create bootstrap, or the first issuance on a target created without it, e.g. from the Gateway Console). |  [optional] |
 |**email** | **String** | Email address for ACME account registration Required |  [optional] |
 |**gcpProject** | **String** | GCP Cloud DNS: Project ID Optional - can be derived from service account |  [optional] |
 |**hostedZone** | **String** | AWS Route53: Hosted zone ID Required when DNSTargetType is AWS |  [optional] |

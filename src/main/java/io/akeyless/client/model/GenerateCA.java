@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * GenerateCA is a command that creates a new PKI CA and Intermediate issuers
+ * GenerateCA is a command that creates a new PKI CA and Intermediate issuers [Deprecated: Use clm create chain-of-trust command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GenerateCA {

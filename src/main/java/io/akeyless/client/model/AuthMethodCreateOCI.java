@@ -127,6 +127,11 @@ public class AuthMethodCreateOCI {
   @javax.annotation.Nullable
   private List<String> productType = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TENANT_OCID = "tenant-ocid";
   @SerializedName(SERIALIZED_NAME_TENANT_OCID)
   @javax.annotation.Nonnull
@@ -486,6 +491,33 @@ public class AuthMethodCreateOCI {
   }
 
 
+  public AuthMethodCreateOCI tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateOCI addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateOCI tenantOcid(@javax.annotation.Nonnull String tenantOcid) {
     this.tenantOcid = tenantOcid;
     return this;
@@ -568,6 +600,7 @@ public class AuthMethodCreateOCI {
         Objects.equals(this.name, authMethodCreateOCI.name) &&
         Objects.equals(this.owner, authMethodCreateOCI.owner) &&
         Objects.equals(this.productType, authMethodCreateOCI.productType) &&
+        Objects.equals(this.tags, authMethodCreateOCI.tags) &&
         Objects.equals(this.tenantOcid, authMethodCreateOCI.tenantOcid) &&
         Objects.equals(this.token, authMethodCreateOCI.token) &&
         Objects.equals(this.uidToken, authMethodCreateOCI.uidToken);
@@ -575,7 +608,7 @@ public class AuthMethodCreateOCI {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, groupOcid, gwBoundIps, json, jwtTtl, name, owner, productType, tenantOcid, token, uidToken);
+    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, groupOcid, gwBoundIps, json, jwtTtl, name, owner, productType, tags, tenantOcid, token, uidToken);
   }
 
   @Override
@@ -597,6 +630,7 @@ public class AuthMethodCreateOCI {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    tenantOcid: ").append(toIndentedString(tenantOcid)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
@@ -618,7 +652,7 @@ public class AuthMethodCreateOCI {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "group-ocid", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "tenant-ocid", "token", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "group-ocid", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "tags", "tenant-ocid", "token", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("group-ocid", "name", "tenant-ocid"));
@@ -693,6 +727,10 @@ public class AuthMethodCreateOCI {
       // ensure the optional json data is an array if present
       if (jsonObj.get("product-type") != null && !jsonObj.get("product-type").isJsonNull() && !jsonObj.get("product-type").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `product-type` to be an array in the JSON string but got `%s`", jsonObj.get("product-type").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if (!jsonObj.get("tenant-ocid").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tenant-ocid` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tenant-ocid").toString()));

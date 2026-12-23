@@ -72,6 +72,11 @@ public class AuthMethodList {
   @javax.annotation.Nullable
   private String paginationToken;
 
+  public static final String SERIALIZED_NAME_TAG = "tag";
+  @SerializedName(SERIALIZED_NAME_TAG)
+  @javax.annotation.Nullable
+  private String tag;
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -166,6 +171,25 @@ public class AuthMethodList {
   }
 
 
+  public AuthMethodList tag(@javax.annotation.Nullable String tag) {
+    this.tag = tag;
+    return this;
+  }
+
+  /**
+   * Filter by tag
+   * @return tag
+   */
+  @javax.annotation.Nullable
+  public String getTag() {
+    return tag;
+  }
+
+  public void setTag(@javax.annotation.Nullable String tag) {
+    this.tag = tag;
+  }
+
+
   public AuthMethodList token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -245,6 +269,7 @@ public class AuthMethodList {
         Objects.equals(this.json, authMethodList.json) &&
         Objects.equals(this.owner, authMethodList.owner) &&
         Objects.equals(this.paginationToken, authMethodList.paginationToken) &&
+        Objects.equals(this.tag, authMethodList.tag) &&
         Objects.equals(this.token, authMethodList.token) &&
         Objects.equals(this.type, authMethodList.type) &&
         Objects.equals(this.uidToken, authMethodList.uidToken);
@@ -252,7 +277,7 @@ public class AuthMethodList {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filter, json, owner, paginationToken, token, type, uidToken);
+    return Objects.hash(filter, json, owner, paginationToken, tag, token, type, uidToken);
   }
 
   @Override
@@ -263,6 +288,7 @@ public class AuthMethodList {
     sb.append("    json: ").append(toIndentedString(json)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    paginationToken: ").append(toIndentedString(paginationToken)).append("\n");
+    sb.append("    tag: ").append(toIndentedString(tag)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
@@ -284,7 +310,7 @@ public class AuthMethodList {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("filter", "json", "owner", "pagination-token", "token", "type", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("filter", "json", "owner", "pagination-token", "tag", "token", "type", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -319,6 +345,9 @@ public class AuthMethodList {
       }
       if ((jsonObj.get("pagination-token") != null && !jsonObj.get("pagination-token").isJsonNull()) && !jsonObj.get("pagination-token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pagination-token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pagination-token").toString()));
+      }
+      if ((jsonObj.get("tag") != null && !jsonObj.get("tag").isJsonNull()) && !jsonObj.get("tag").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tag` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tag").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

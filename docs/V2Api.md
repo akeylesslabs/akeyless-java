@@ -10,8 +10,34 @@ All URIs are relative to *https://api.akeyless.io*
 | [**accountCustomFieldList**](V2Api.md#accountCustomFieldList) | **POST** /account-custom-field-list | List all account custom fields. |
 | [**accountCustomFieldUpdate**](V2Api.md#accountCustomFieldUpdate) | **POST** /account-custom-field-update | Update a custom field. |
 | [**aiConnectorAdd**](V2Api.md#aiConnectorAdd) | **POST** /ai-connector-add |  |
+| [**aiConnectorAddAws**](V2Api.md#aiConnectorAddAws) | **POST** /ai-connector-add-aws |  |
+| [**aiConnectorAddAzure**](V2Api.md#aiConnectorAddAzure) | **POST** /ai-connector-add-azure |  |
+| [**aiConnectorAddCassandra**](V2Api.md#aiConnectorAddCassandra) | **POST** /ai-connector-add-cassandra |  |
+| [**aiConnectorAddCustom**](V2Api.md#aiConnectorAddCustom) | **POST** /ai-connector-add-custom |  |
+| [**aiConnectorAddCustomBearerToken**](V2Api.md#aiConnectorAddCustomBearerToken) | **POST** /ai-connector-add-custom-bearer-token |  |
+| [**aiConnectorAddCustomOAuthAuthCode**](V2Api.md#aiConnectorAddCustomOAuthAuthCode) | **POST** /ai-connector-add-custom-oauth-authorization-code |  |
+| [**aiConnectorAddCustomOAuthClientCreds**](V2Api.md#aiConnectorAddCustomOAuthClientCreds) | **POST** /ai-connector-add-custom-oauth-client-credentials |  |
+| [**aiConnectorAddEks**](V2Api.md#aiConnectorAddEks) | **POST** /ai-connector-add-eks |  |
+| [**aiConnectorAddGcp**](V2Api.md#aiConnectorAddGcp) | **POST** /ai-connector-add-gcp |  |
+| [**aiConnectorAddGithub**](V2Api.md#aiConnectorAddGithub) | **POST** /ai-connector-add-github |  |
+| [**aiConnectorAddGke**](V2Api.md#aiConnectorAddGke) | **POST** /ai-connector-add-gke |  |
+| [**aiConnectorAddHanaDb**](V2Api.md#aiConnectorAddHanaDb) | **POST** /ai-connector-add-hanadb |  |
+| [**aiConnectorAddK8s**](V2Api.md#aiConnectorAddK8s) | **POST** /ai-connector-add-k8s |  |
+| [**aiConnectorAddLdap**](V2Api.md#aiConnectorAddLdap) | **POST** /ai-connector-add-ldap |  |
+| [**aiConnectorAddLinked**](V2Api.md#aiConnectorAddLinked) | **POST** /ai-connector-add-linked |  |
+| [**aiConnectorAddMongoDb**](V2Api.md#aiConnectorAddMongoDb) | **POST** /ai-connector-add-mongodb |  |
+| [**aiConnectorAddMsSql**](V2Api.md#aiConnectorAddMsSql) | **POST** /ai-connector-add-mssql |  |
+| [**aiConnectorAddMySql**](V2Api.md#aiConnectorAddMySql) | **POST** /ai-connector-add-mysql |  |
+| [**aiConnectorAddOracle**](V2Api.md#aiConnectorAddOracle) | **POST** /ai-connector-add-oracle |  |
+| [**aiConnectorAddPostgreSql**](V2Api.md#aiConnectorAddPostgreSql) | **POST** /ai-connector-add-postgresql |  |
+| [**aiConnectorAddRedis**](V2Api.md#aiConnectorAddRedis) | **POST** /ai-connector-add-redis |  |
+| [**aiConnectorAddRedshift**](V2Api.md#aiConnectorAddRedshift) | **POST** /ai-connector-add-redshift |  |
+| [**aiConnectorAddSnowflake**](V2Api.md#aiConnectorAddSnowflake) | **POST** /ai-connector-add-snowflake |  |
+| [**aiConnectorAddSsh**](V2Api.md#aiConnectorAddSsh) | **POST** /ai-connector-add-ssh |  |
+| [**aiConnectorAddWindows**](V2Api.md#aiConnectorAddWindows) | **POST** /ai-connector-add-windows |  |
 | [**aiConnectorList**](V2Api.md#aiConnectorList) | **POST** /ai-connector-list |  |
 | [**aiConnectorRemove**](V2Api.md#aiConnectorRemove) | **POST** /ai-connector-remove |  |
+| [**aiConnectorUpdateTools**](V2Api.md#aiConnectorUpdateTools) | **POST** /ai-connector-update-tools |  |
 | [**aliasDetails**](V2Api.md#aliasDetails) | **POST** /alias-details |  |
 | [**assocRoleAuthMethod**](V2Api.md#assocRoleAuthMethod) | **POST** /assoc-role-am |  |
 | [**assocTargetItem**](V2Api.md#assocTargetItem) | **POST** /assoc-target-item |  |
@@ -53,6 +79,33 @@ All URIs are relative to *https://api.akeyless.io*
 | [**certificateDiscovery**](V2Api.md#certificateDiscovery) | **POST** /certificate-discovery |  |
 | [**changeAdminAccountPassword**](V2Api.md#changeAdminAccountPassword) | **POST** /change-admin-account-password |  |
 | [**clientEvent**](V2Api.md#clientEvent) | **POST** /client-event |  |
+| [**clmAcmeAccountDeactivate**](V2Api.md#clmAcmeAccountDeactivate) | **POST** /clm-acme-account-deactivate |  |
+| [**clmAcmeAccountList**](V2Api.md#clmAcmeAccountList) | **POST** /clm-acme-account-list |  |
+| [**clmAcmeEabGenerate**](V2Api.md#clmAcmeEabGenerate) | **POST** /clm-acme-eab-generate |  |
+| [**clmCreateCertificate**](V2Api.md#clmCreateCertificate) | **POST** /clm-create-certificate |  |
+| [**clmCreateChainOfTrust**](V2Api.md#clmCreateChainOfTrust) | **POST** /clm-create-chain-of-trust |  |
+| [**clmCreateCsr**](V2Api.md#clmCreateCsr) | **POST** /clm-create-csr |  |
+| [**clmCreateExternalCAIssuer**](V2Api.md#clmCreateExternalCAIssuer) | **POST** /clm-create-external-ca-issuer |  |
+| [**clmCreateIntermediateCAIssuer**](V2Api.md#clmCreateIntermediateCAIssuer) | **POST** /clm-create-intermediate-ca-issuer |  |
+| [**clmCreateRootCAIssuer**](V2Api.md#clmCreateRootCAIssuer) | **POST** /clm-create-root-ca-issuer |  |
+| [**clmCreateSignerKey**](V2Api.md#clmCreateSignerKey) | **POST** /clm-create-signer-key |  |
+| [**clmDeleteCertificate**](V2Api.md#clmDeleteCertificate) | **POST** /clm-delete-certificate |  |
+| [**clmDeleteIssuer**](V2Api.md#clmDeleteIssuer) | **POST** /clm-delete-issuer |  |
+| [**clmDiscoverRun**](V2Api.md#clmDiscoverRun) | **POST** /clm-discover-run |  |
+| [**clmDiscoverSchedule**](V2Api.md#clmDiscoverSchedule) | **POST** /clm-discover-schedule |  |
+| [**clmGetCertificate**](V2Api.md#clmGetCertificate) | **POST** /clm-get-certificate |  |
+| [**clmGetIssuer**](V2Api.md#clmGetIssuer) | **POST** /clm-get-issuer |  |
+| [**clmImportCertificate**](V2Api.md#clmImportCertificate) | **POST** /clm-import-certificate |  |
+| [**clmLinkIssuer**](V2Api.md#clmLinkIssuer) | **POST** /clm-link-issuer |  |
+| [**clmListCertificate**](V2Api.md#clmListCertificate) | **POST** /clm-list-certificate |  |
+| [**clmListIssuer**](V2Api.md#clmListIssuer) | **POST** /clm-list-issuer |  |
+| [**clmProvisionTarget**](V2Api.md#clmProvisionTarget) | **POST** /clm-provision-target |  |
+| [**clmRenewCertificate**](V2Api.md#clmRenewCertificate) | **POST** /clm-renew-certificate |  |
+| [**clmRevokeCertificate**](V2Api.md#clmRevokeCertificate) | **POST** /clm-revoke-certificate |  |
+| [**clmUpdateCertificate**](V2Api.md#clmUpdateCertificate) | **POST** /clm-update-certificate |  |
+| [**clmUpdateExternalCAIssuer**](V2Api.md#clmUpdateExternalCAIssuer) | **POST** /clm-update-external-ca-issuer |  |
+| [**clmUpdateIntermediateCAIssuer**](V2Api.md#clmUpdateIntermediateCAIssuer) | **POST** /clm-update-intermediate-ca-issuer |  |
+| [**clmUpdateRootCAIssuer**](V2Api.md#clmUpdateRootCAIssuer) | **POST** /clm-update-root-ca-issuer |  |
 | [**configure**](V2Api.md#configure) | **POST** /configure |  |
 | [**connect**](V2Api.md#connect) | **POST** /connect |  |
 | [**createAWSTarget**](V2Api.md#createAWSTarget) | **POST** /create-aws-target |  |
@@ -1000,6 +1053,8 @@ No authorization required
 
 
 
+[Deprecated: Use ai-connector-add-&lt;type&gt; command]
+
 ### Example
 ```java
 // Import classes:
@@ -1035,6 +1090,1531 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **aiConnectorAdd** | [**AiConnectorAdd**](AiConnectorAdd.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddAws"></a>
+# **aiConnectorAddAws**
+> AIConnectorOutput aiConnectorAddAws(aiConnectorAddAws)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddAws aiConnectorAddAws = new AiConnectorAddAws(); // AiConnectorAddAws | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddAws(aiConnectorAddAws);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddAws");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddAws** | [**AiConnectorAddAws**](AiConnectorAddAws.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddAzure"></a>
+# **aiConnectorAddAzure**
+> AIConnectorOutput aiConnectorAddAzure(aiConnectorAddAzure)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddAzure aiConnectorAddAzure = new AiConnectorAddAzure(); // AiConnectorAddAzure | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddAzure(aiConnectorAddAzure);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddAzure");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddAzure** | [**AiConnectorAddAzure**](AiConnectorAddAzure.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddCassandra"></a>
+# **aiConnectorAddCassandra**
+> AIConnectorOutput aiConnectorAddCassandra(aiConnectorAddCassandra)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddCassandra aiConnectorAddCassandra = new AiConnectorAddCassandra(); // AiConnectorAddCassandra | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddCassandra(aiConnectorAddCassandra);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddCassandra");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddCassandra** | [**AiConnectorAddCassandra**](AiConnectorAddCassandra.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddCustom"></a>
+# **aiConnectorAddCustom**
+> AIConnectorOutput aiConnectorAddCustom(aiConnectorAddCustom)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddCustom aiConnectorAddCustom = new AiConnectorAddCustom(); // AiConnectorAddCustom | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddCustom(aiConnectorAddCustom);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddCustom");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddCustom** | [**AiConnectorAddCustom**](AiConnectorAddCustom.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddCustomBearerToken"></a>
+# **aiConnectorAddCustomBearerToken**
+> CreateSecretOutput aiConnectorAddCustomBearerToken(aiConnectorAddCustomBearerToken)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddCustomBearerToken aiConnectorAddCustomBearerToken = new AiConnectorAddCustomBearerToken(); // AiConnectorAddCustomBearerToken | 
+    try {
+      CreateSecretOutput result = apiInstance.aiConnectorAddCustomBearerToken(aiConnectorAddCustomBearerToken);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddCustomBearerToken");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddCustomBearerToken** | [**AiConnectorAddCustomBearerToken**](AiConnectorAddCustomBearerToken.md)|  | |
+
+### Return type
+
+[**CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddCustomOAuthAuthCode"></a>
+# **aiConnectorAddCustomOAuthAuthCode**
+> CreateSecretOutput aiConnectorAddCustomOAuthAuthCode(aiConnectorAddCustomOAuthAuthCode)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddCustomOAuthAuthCode aiConnectorAddCustomOAuthAuthCode = new AiConnectorAddCustomOAuthAuthCode(); // AiConnectorAddCustomOAuthAuthCode | 
+    try {
+      CreateSecretOutput result = apiInstance.aiConnectorAddCustomOAuthAuthCode(aiConnectorAddCustomOAuthAuthCode);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddCustomOAuthAuthCode");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddCustomOAuthAuthCode** | [**AiConnectorAddCustomOAuthAuthCode**](AiConnectorAddCustomOAuthAuthCode.md)|  | |
+
+### Return type
+
+[**CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddCustomOAuthClientCreds"></a>
+# **aiConnectorAddCustomOAuthClientCreds**
+> CreateSecretOutput aiConnectorAddCustomOAuthClientCreds(aiConnectorAddCustomOAuthClientCreds)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddCustomOAuthClientCreds aiConnectorAddCustomOAuthClientCreds = new AiConnectorAddCustomOAuthClientCreds(); // AiConnectorAddCustomOAuthClientCreds | 
+    try {
+      CreateSecretOutput result = apiInstance.aiConnectorAddCustomOAuthClientCreds(aiConnectorAddCustomOAuthClientCreds);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddCustomOAuthClientCreds");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddCustomOAuthClientCreds** | [**AiConnectorAddCustomOAuthClientCreds**](AiConnectorAddCustomOAuthClientCreds.md)|  | |
+
+### Return type
+
+[**CreateSecretOutput**](CreateSecretOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddEks"></a>
+# **aiConnectorAddEks**
+> AIConnectorOutput aiConnectorAddEks(aiConnectorAddEks)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddEks aiConnectorAddEks = new AiConnectorAddEks(); // AiConnectorAddEks | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddEks(aiConnectorAddEks);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddEks");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddEks** | [**AiConnectorAddEks**](AiConnectorAddEks.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddGcp"></a>
+# **aiConnectorAddGcp**
+> AIConnectorOutput aiConnectorAddGcp(aiConnectorAddGcp)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddGcp aiConnectorAddGcp = new AiConnectorAddGcp(); // AiConnectorAddGcp | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddGcp(aiConnectorAddGcp);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddGcp");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddGcp** | [**AiConnectorAddGcp**](AiConnectorAddGcp.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddGithub"></a>
+# **aiConnectorAddGithub**
+> AIConnectorOutput aiConnectorAddGithub(aiConnectorAddGithub)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddGithub aiConnectorAddGithub = new AiConnectorAddGithub(); // AiConnectorAddGithub | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddGithub(aiConnectorAddGithub);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddGithub");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddGithub** | [**AiConnectorAddGithub**](AiConnectorAddGithub.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddGke"></a>
+# **aiConnectorAddGke**
+> AIConnectorOutput aiConnectorAddGke(aiConnectorAddGke)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddGke aiConnectorAddGke = new AiConnectorAddGke(); // AiConnectorAddGke | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddGke(aiConnectorAddGke);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddGke");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddGke** | [**AiConnectorAddGke**](AiConnectorAddGke.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddHanaDb"></a>
+# **aiConnectorAddHanaDb**
+> AIConnectorOutput aiConnectorAddHanaDb(aiConnectorAddHanaDb)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddHanaDb aiConnectorAddHanaDb = new AiConnectorAddHanaDb(); // AiConnectorAddHanaDb | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddHanaDb(aiConnectorAddHanaDb);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddHanaDb");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddHanaDb** | [**AiConnectorAddHanaDb**](AiConnectorAddHanaDb.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddK8s"></a>
+# **aiConnectorAddK8s**
+> AIConnectorOutput aiConnectorAddK8s(aiConnectorAddK8s)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddK8s aiConnectorAddK8s = new AiConnectorAddK8s(); // AiConnectorAddK8s | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddK8s(aiConnectorAddK8s);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddK8s");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddK8s** | [**AiConnectorAddK8s**](AiConnectorAddK8s.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddLdap"></a>
+# **aiConnectorAddLdap**
+> AIConnectorOutput aiConnectorAddLdap(aiConnectorAddLdap)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddLdap aiConnectorAddLdap = new AiConnectorAddLdap(); // AiConnectorAddLdap | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddLdap(aiConnectorAddLdap);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddLdap");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddLdap** | [**AiConnectorAddLdap**](AiConnectorAddLdap.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddLinked"></a>
+# **aiConnectorAddLinked**
+> AIConnectorOutput aiConnectorAddLinked(aiConnectorAddLinked)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddLinked aiConnectorAddLinked = new AiConnectorAddLinked(); // AiConnectorAddLinked | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddLinked(aiConnectorAddLinked);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddLinked");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddLinked** | [**AiConnectorAddLinked**](AiConnectorAddLinked.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddMongoDb"></a>
+# **aiConnectorAddMongoDb**
+> AIConnectorOutput aiConnectorAddMongoDb(aiConnectorAddMongoDb)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddMongoDb aiConnectorAddMongoDb = new AiConnectorAddMongoDb(); // AiConnectorAddMongoDb | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddMongoDb(aiConnectorAddMongoDb);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddMongoDb");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddMongoDb** | [**AiConnectorAddMongoDb**](AiConnectorAddMongoDb.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddMsSql"></a>
+# **aiConnectorAddMsSql**
+> AIConnectorOutput aiConnectorAddMsSql(aiConnectorAddMsSql)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddMsSql aiConnectorAddMsSql = new AiConnectorAddMsSql(); // AiConnectorAddMsSql | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddMsSql(aiConnectorAddMsSql);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddMsSql");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddMsSql** | [**AiConnectorAddMsSql**](AiConnectorAddMsSql.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddMySql"></a>
+# **aiConnectorAddMySql**
+> AIConnectorOutput aiConnectorAddMySql(aiConnectorAddMySql)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddMySql aiConnectorAddMySql = new AiConnectorAddMySql(); // AiConnectorAddMySql | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddMySql(aiConnectorAddMySql);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddMySql");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddMySql** | [**AiConnectorAddMySql**](AiConnectorAddMySql.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddOracle"></a>
+# **aiConnectorAddOracle**
+> AIConnectorOutput aiConnectorAddOracle(aiConnectorAddOracle)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddOracle aiConnectorAddOracle = new AiConnectorAddOracle(); // AiConnectorAddOracle | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddOracle(aiConnectorAddOracle);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddOracle");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddOracle** | [**AiConnectorAddOracle**](AiConnectorAddOracle.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddPostgreSql"></a>
+# **aiConnectorAddPostgreSql**
+> AIConnectorOutput aiConnectorAddPostgreSql(aiConnectorAddPostgreSql)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddPostgreSql aiConnectorAddPostgreSql = new AiConnectorAddPostgreSql(); // AiConnectorAddPostgreSql | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddPostgreSql(aiConnectorAddPostgreSql);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddPostgreSql");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddPostgreSql** | [**AiConnectorAddPostgreSql**](AiConnectorAddPostgreSql.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddRedis"></a>
+# **aiConnectorAddRedis**
+> AIConnectorOutput aiConnectorAddRedis(aiConnectorAddRedis)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddRedis aiConnectorAddRedis = new AiConnectorAddRedis(); // AiConnectorAddRedis | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddRedis(aiConnectorAddRedis);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddRedis");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddRedis** | [**AiConnectorAddRedis**](AiConnectorAddRedis.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddRedshift"></a>
+# **aiConnectorAddRedshift**
+> AIConnectorOutput aiConnectorAddRedshift(aiConnectorAddRedshift)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddRedshift aiConnectorAddRedshift = new AiConnectorAddRedshift(); // AiConnectorAddRedshift | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddRedshift(aiConnectorAddRedshift);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddRedshift");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddRedshift** | [**AiConnectorAddRedshift**](AiConnectorAddRedshift.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddSnowflake"></a>
+# **aiConnectorAddSnowflake**
+> AIConnectorOutput aiConnectorAddSnowflake(aiConnectorAddSnowflake)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddSnowflake aiConnectorAddSnowflake = new AiConnectorAddSnowflake(); // AiConnectorAddSnowflake | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddSnowflake(aiConnectorAddSnowflake);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddSnowflake");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddSnowflake** | [**AiConnectorAddSnowflake**](AiConnectorAddSnowflake.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddSsh"></a>
+# **aiConnectorAddSsh**
+> AIConnectorOutput aiConnectorAddSsh(aiConnectorAddSsh)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddSsh aiConnectorAddSsh = new AiConnectorAddSsh(); // AiConnectorAddSsh | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddSsh(aiConnectorAddSsh);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddSsh");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddSsh** | [**AiConnectorAddSsh**](AiConnectorAddSsh.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorAddWindows"></a>
+# **aiConnectorAddWindows**
+> AIConnectorOutput aiConnectorAddWindows(aiConnectorAddWindows)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorAddWindows aiConnectorAddWindows = new AiConnectorAddWindows(); // AiConnectorAddWindows | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorAddWindows(aiConnectorAddWindows);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorAddWindows");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorAddWindows** | [**AiConnectorAddWindows**](AiConnectorAddWindows.md)|  | |
 
 ### Return type
 
@@ -1157,6 +2737,67 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **aiConnectorRemove** | [**AiConnectorRemove**](AiConnectorRemove.md)|  | |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** |  |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="aiConnectorUpdateTools"></a>
+# **aiConnectorUpdateTools**
+> AIConnectorOutput aiConnectorUpdateTools(aiConnectorUpdateTools)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    AiConnectorUpdateTools aiConnectorUpdateTools = new AiConnectorUpdateTools(); // AiConnectorUpdateTools | 
+    try {
+      AIConnectorOutput result = apiInstance.aiConnectorUpdateTools(aiConnectorUpdateTools);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#aiConnectorUpdateTools");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **aiConnectorUpdateTools** | [**AiConnectorUpdateTools**](AiConnectorUpdateTools.md)|  | |
 
 ### Return type
 
@@ -3679,6 +5320,1653 @@ No authorization required
 | **200** | clientEventResponse wraps response body. |  -  |
 | **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
 
+<a id="clmAcmeAccountDeactivate"></a>
+# **clmAcmeAccountDeactivate**
+> Object clmAcmeAccountDeactivate(clmAcmeAccountDeactivate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmAcmeAccountDeactivate clmAcmeAccountDeactivate = new ClmAcmeAccountDeactivate(); // ClmAcmeAccountDeactivate | 
+    try {
+      Object result = apiInstance.clmAcmeAccountDeactivate(clmAcmeAccountDeactivate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmAcmeAccountDeactivate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmAcmeAccountDeactivate** | [**ClmAcmeAccountDeactivate**](ClmAcmeAccountDeactivate.md)|  | |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmAcmeAccountDeactivateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmAcmeAccountList"></a>
+# **clmAcmeAccountList**
+> ClmAcmeAccountListOutput clmAcmeAccountList(clmAcmeAccountList)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmAcmeAccountList clmAcmeAccountList = new ClmAcmeAccountList(); // ClmAcmeAccountList | 
+    try {
+      ClmAcmeAccountListOutput result = apiInstance.clmAcmeAccountList(clmAcmeAccountList);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmAcmeAccountList");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmAcmeAccountList** | [**ClmAcmeAccountList**](ClmAcmeAccountList.md)|  | |
+
+### Return type
+
+[**ClmAcmeAccountListOutput**](ClmAcmeAccountListOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmAcmeAccountListResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmAcmeEabGenerate"></a>
+# **clmAcmeEabGenerate**
+> ClmAcmeEabGenerateOutput clmAcmeEabGenerate(clmAcmeEabGenerate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmAcmeEabGenerate clmAcmeEabGenerate = new ClmAcmeEabGenerate(); // ClmAcmeEabGenerate | 
+    try {
+      ClmAcmeEabGenerateOutput result = apiInstance.clmAcmeEabGenerate(clmAcmeEabGenerate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmAcmeEabGenerate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmAcmeEabGenerate** | [**ClmAcmeEabGenerate**](ClmAcmeEabGenerate.md)|  | |
+
+### Return type
+
+[**ClmAcmeEabGenerateOutput**](ClmAcmeEabGenerateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmAcmeEabGenerateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmCreateCertificate"></a>
+# **clmCreateCertificate**
+> ClmCreateCertificateOutput clmCreateCertificate(clmCreateCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmCreateCertificate clmCreateCertificate = new ClmCreateCertificate(); // ClmCreateCertificate | 
+    try {
+      ClmCreateCertificateOutput result = apiInstance.clmCreateCertificate(clmCreateCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmCreateCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmCreateCertificate** | [**ClmCreateCertificate**](ClmCreateCertificate.md)|  | |
+
+### Return type
+
+[**ClmCreateCertificateOutput**](ClmCreateCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmCreateCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmCreateChainOfTrust"></a>
+# **clmCreateChainOfTrust**
+> ClmCreateChainOfTrustOutput clmCreateChainOfTrust(clmCreateChainOfTrust)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmCreateChainOfTrust clmCreateChainOfTrust = new ClmCreateChainOfTrust(); // ClmCreateChainOfTrust | 
+    try {
+      ClmCreateChainOfTrustOutput result = apiInstance.clmCreateChainOfTrust(clmCreateChainOfTrust);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmCreateChainOfTrust");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmCreateChainOfTrust** | [**ClmCreateChainOfTrust**](ClmCreateChainOfTrust.md)|  | |
+
+### Return type
+
+[**ClmCreateChainOfTrustOutput**](ClmCreateChainOfTrustOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmCreateChainOfTrustResponse wraps the response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmCreateCsr"></a>
+# **clmCreateCsr**
+> ClmCreateCsrOutput clmCreateCsr(clmCreateCsr)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmCreateCsr clmCreateCsr = new ClmCreateCsr(); // ClmCreateCsr | 
+    try {
+      ClmCreateCsrOutput result = apiInstance.clmCreateCsr(clmCreateCsr);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmCreateCsr");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmCreateCsr** | [**ClmCreateCsr**](ClmCreateCsr.md)|  | |
+
+### Return type
+
+[**ClmCreateCsrOutput**](ClmCreateCsrOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmCreateCsrResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmCreateExternalCAIssuer"></a>
+# **clmCreateExternalCAIssuer**
+> ClmCreateIssuerOutput clmCreateExternalCAIssuer(clmCreateExternalCAIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmCreateExternalCAIssuer clmCreateExternalCAIssuer = new ClmCreateExternalCAIssuer(); // ClmCreateExternalCAIssuer | 
+    try {
+      ClmCreateIssuerOutput result = apiInstance.clmCreateExternalCAIssuer(clmCreateExternalCAIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmCreateExternalCAIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmCreateExternalCAIssuer** | [**ClmCreateExternalCAIssuer**](ClmCreateExternalCAIssuer.md)|  | |
+
+### Return type
+
+[**ClmCreateIssuerOutput**](ClmCreateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmCreateIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmCreateIntermediateCAIssuer"></a>
+# **clmCreateIntermediateCAIssuer**
+> ClmCreateIntermediateOutput clmCreateIntermediateCAIssuer(clmCreateIntermediateCAIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmCreateIntermediateCAIssuer clmCreateIntermediateCAIssuer = new ClmCreateIntermediateCAIssuer(); // ClmCreateIntermediateCAIssuer | 
+    try {
+      ClmCreateIntermediateOutput result = apiInstance.clmCreateIntermediateCAIssuer(clmCreateIntermediateCAIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmCreateIntermediateCAIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmCreateIntermediateCAIssuer** | [**ClmCreateIntermediateCAIssuer**](ClmCreateIntermediateCAIssuer.md)|  | |
+
+### Return type
+
+[**ClmCreateIntermediateOutput**](ClmCreateIntermediateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmCreateIntermediateCAIssuerResponse wraps the response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmCreateRootCAIssuer"></a>
+# **clmCreateRootCAIssuer**
+> ClmCreateIssuerOutput clmCreateRootCAIssuer(clmCreateRootCAIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmCreateRootCAIssuer clmCreateRootCAIssuer = new ClmCreateRootCAIssuer(); // ClmCreateRootCAIssuer | 
+    try {
+      ClmCreateIssuerOutput result = apiInstance.clmCreateRootCAIssuer(clmCreateRootCAIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmCreateRootCAIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmCreateRootCAIssuer** | [**ClmCreateRootCAIssuer**](ClmCreateRootCAIssuer.md)|  | |
+
+### Return type
+
+[**ClmCreateIssuerOutput**](ClmCreateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmCreateIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmCreateSignerKey"></a>
+# **clmCreateSignerKey**
+> ClmCreateSignerKeyOutput clmCreateSignerKey(clmCreateSignerKey)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmCreateSignerKey clmCreateSignerKey = new ClmCreateSignerKey(); // ClmCreateSignerKey | 
+    try {
+      ClmCreateSignerKeyOutput result = apiInstance.clmCreateSignerKey(clmCreateSignerKey);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmCreateSignerKey");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmCreateSignerKey** | [**ClmCreateSignerKey**](ClmCreateSignerKey.md)|  | |
+
+### Return type
+
+[**ClmCreateSignerKeyOutput**](ClmCreateSignerKeyOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmCreateSignerKeyResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmDeleteCertificate"></a>
+# **clmDeleteCertificate**
+> DeleteItemOutput clmDeleteCertificate(clmDeleteCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmDeleteCertificate clmDeleteCertificate = new ClmDeleteCertificate(); // ClmDeleteCertificate | 
+    try {
+      DeleteItemOutput result = apiInstance.clmDeleteCertificate(clmDeleteCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmDeleteCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmDeleteCertificate** | [**ClmDeleteCertificate**](ClmDeleteCertificate.md)|  | |
+
+### Return type
+
+[**DeleteItemOutput**](DeleteItemOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmDeleteCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmDeleteIssuer"></a>
+# **clmDeleteIssuer**
+> DeleteItemOutput clmDeleteIssuer(clmDeleteIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmDeleteIssuer clmDeleteIssuer = new ClmDeleteIssuer(); // ClmDeleteIssuer | 
+    try {
+      DeleteItemOutput result = apiInstance.clmDeleteIssuer(clmDeleteIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmDeleteIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmDeleteIssuer** | [**ClmDeleteIssuer**](ClmDeleteIssuer.md)|  | |
+
+### Return type
+
+[**DeleteItemOutput**](DeleteItemOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmDeleteIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmDiscoverRun"></a>
+# **clmDiscoverRun**
+> ClmDiscoverRunOutput clmDiscoverRun(clmDiscoverRun)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmDiscoverRun clmDiscoverRun = new ClmDiscoverRun(); // ClmDiscoverRun | 
+    try {
+      ClmDiscoverRunOutput result = apiInstance.clmDiscoverRun(clmDiscoverRun);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmDiscoverRun");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmDiscoverRun** | [**ClmDiscoverRun**](ClmDiscoverRun.md)|  | |
+
+### Return type
+
+[**ClmDiscoverRunOutput**](ClmDiscoverRunOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmDiscoverRunResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmDiscoverSchedule"></a>
+# **clmDiscoverSchedule**
+> ClmDiscoverScheduleOutput clmDiscoverSchedule(clmDiscoverSchedule)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmDiscoverSchedule clmDiscoverSchedule = new ClmDiscoverSchedule(); // ClmDiscoverSchedule | 
+    try {
+      ClmDiscoverScheduleOutput result = apiInstance.clmDiscoverSchedule(clmDiscoverSchedule);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmDiscoverSchedule");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmDiscoverSchedule** | [**ClmDiscoverSchedule**](ClmDiscoverSchedule.md)|  | |
+
+### Return type
+
+[**ClmDiscoverScheduleOutput**](ClmDiscoverScheduleOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmDiscoverScheduleResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmGetCertificate"></a>
+# **clmGetCertificate**
+> ClmGetCertificateOutput clmGetCertificate(clmGetCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmGetCertificate clmGetCertificate = new ClmGetCertificate(); // ClmGetCertificate | 
+    try {
+      ClmGetCertificateOutput result = apiInstance.clmGetCertificate(clmGetCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmGetCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmGetCertificate** | [**ClmGetCertificate**](ClmGetCertificate.md)|  | |
+
+### Return type
+
+[**ClmGetCertificateOutput**](ClmGetCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmGetCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmGetIssuer"></a>
+# **clmGetIssuer**
+> Item clmGetIssuer(clmGetIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmGetIssuer clmGetIssuer = new ClmGetIssuer(); // ClmGetIssuer | 
+    try {
+      Item result = apiInstance.clmGetIssuer(clmGetIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmGetIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmGetIssuer** | [**ClmGetIssuer**](ClmGetIssuer.md)|  | |
+
+### Return type
+
+[**Item**](Item.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmGetIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmImportCertificate"></a>
+# **clmImportCertificate**
+> ClmImportCertificateOutput clmImportCertificate(clmImportCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmImportCertificate clmImportCertificate = new ClmImportCertificate(); // ClmImportCertificate | 
+    try {
+      ClmImportCertificateOutput result = apiInstance.clmImportCertificate(clmImportCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmImportCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmImportCertificate** | [**ClmImportCertificate**](ClmImportCertificate.md)|  | |
+
+### Return type
+
+[**ClmImportCertificateOutput**](ClmImportCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmImportCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmLinkIssuer"></a>
+# **clmLinkIssuer**
+> ClmLinkIssuerOutput clmLinkIssuer(clmLinkIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmLinkIssuer clmLinkIssuer = new ClmLinkIssuer(); // ClmLinkIssuer | 
+    try {
+      ClmLinkIssuerOutput result = apiInstance.clmLinkIssuer(clmLinkIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmLinkIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmLinkIssuer** | [**ClmLinkIssuer**](ClmLinkIssuer.md)|  | |
+
+### Return type
+
+[**ClmLinkIssuerOutput**](ClmLinkIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmLinkIssuerResponse wraps the response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmListCertificate"></a>
+# **clmListCertificate**
+> ListItemsInPathOutput clmListCertificate(clmListCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmListCertificate clmListCertificate = new ClmListCertificate(); // ClmListCertificate | 
+    try {
+      ListItemsInPathOutput result = apiInstance.clmListCertificate(clmListCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmListCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmListCertificate** | [**ClmListCertificate**](ClmListCertificate.md)|  | |
+
+### Return type
+
+[**ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmListCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmListIssuer"></a>
+# **clmListIssuer**
+> ListItemsInPathOutput clmListIssuer(clmListIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmListIssuer clmListIssuer = new ClmListIssuer(); // ClmListIssuer | 
+    try {
+      ListItemsInPathOutput result = apiInstance.clmListIssuer(clmListIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmListIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmListIssuer** | [**ClmListIssuer**](ClmListIssuer.md)|  | |
+
+### Return type
+
+[**ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmListIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmProvisionTarget"></a>
+# **clmProvisionTarget**
+> CreateTargetItemAssocOutput clmProvisionTarget(clmProvisionTarget)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmProvisionTarget clmProvisionTarget = new ClmProvisionTarget(); // ClmProvisionTarget | 
+    try {
+      CreateTargetItemAssocOutput result = apiInstance.clmProvisionTarget(clmProvisionTarget);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmProvisionTarget");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmProvisionTarget** | [**ClmProvisionTarget**](ClmProvisionTarget.md)|  | |
+
+### Return type
+
+[**CreateTargetItemAssocOutput**](CreateTargetItemAssocOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmProvisionTargetResponse wraps response body. Linking returns the association ID, reprovision returns the provisioning result and --unlink returns an empty object. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmRenewCertificate"></a>
+# **clmRenewCertificate**
+> ClmRenewCertificateOutput clmRenewCertificate(clmRenewCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmRenewCertificate clmRenewCertificate = new ClmRenewCertificate(); // ClmRenewCertificate | 
+    try {
+      ClmRenewCertificateOutput result = apiInstance.clmRenewCertificate(clmRenewCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmRenewCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmRenewCertificate** | [**ClmRenewCertificate**](ClmRenewCertificate.md)|  | |
+
+### Return type
+
+[**ClmRenewCertificateOutput**](ClmRenewCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmRenewCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmRevokeCertificate"></a>
+# **clmRevokeCertificate**
+> Object clmRevokeCertificate(clmRevokeCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmRevokeCertificate clmRevokeCertificate = new ClmRevokeCertificate(); // ClmRevokeCertificate | 
+    try {
+      Object result = apiInstance.clmRevokeCertificate(clmRevokeCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmRevokeCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmRevokeCertificate** | [**ClmRevokeCertificate**](ClmRevokeCertificate.md)|  | |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmRevokeCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmUpdateCertificate"></a>
+# **clmUpdateCertificate**
+> ClmUpdateCertificateOutput clmUpdateCertificate(clmUpdateCertificate)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmUpdateCertificate clmUpdateCertificate = new ClmUpdateCertificate(); // ClmUpdateCertificate | 
+    try {
+      ClmUpdateCertificateOutput result = apiInstance.clmUpdateCertificate(clmUpdateCertificate);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmUpdateCertificate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmUpdateCertificate** | [**ClmUpdateCertificate**](ClmUpdateCertificate.md)|  | |
+
+### Return type
+
+[**ClmUpdateCertificateOutput**](ClmUpdateCertificateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmUpdateCertificateResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmUpdateExternalCAIssuer"></a>
+# **clmUpdateExternalCAIssuer**
+> ClmUpdateIssuerOutput clmUpdateExternalCAIssuer(clmUpdateExternalCAIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmUpdateExternalCAIssuer clmUpdateExternalCAIssuer = new ClmUpdateExternalCAIssuer(); // ClmUpdateExternalCAIssuer | 
+    try {
+      ClmUpdateIssuerOutput result = apiInstance.clmUpdateExternalCAIssuer(clmUpdateExternalCAIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmUpdateExternalCAIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmUpdateExternalCAIssuer** | [**ClmUpdateExternalCAIssuer**](ClmUpdateExternalCAIssuer.md)|  | |
+
+### Return type
+
+[**ClmUpdateIssuerOutput**](ClmUpdateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmUpdateIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmUpdateIntermediateCAIssuer"></a>
+# **clmUpdateIntermediateCAIssuer**
+> ClmUpdateIssuerOutput clmUpdateIntermediateCAIssuer(clmUpdateIntermediateCAIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmUpdateIntermediateCAIssuer clmUpdateIntermediateCAIssuer = new ClmUpdateIntermediateCAIssuer(); // ClmUpdateIntermediateCAIssuer | 
+    try {
+      ClmUpdateIssuerOutput result = apiInstance.clmUpdateIntermediateCAIssuer(clmUpdateIntermediateCAIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmUpdateIntermediateCAIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmUpdateIntermediateCAIssuer** | [**ClmUpdateIntermediateCAIssuer**](ClmUpdateIntermediateCAIssuer.md)|  | |
+
+### Return type
+
+[**ClmUpdateIssuerOutput**](ClmUpdateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmUpdateIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
+<a id="clmUpdateRootCAIssuer"></a>
+# **clmUpdateRootCAIssuer**
+> ClmUpdateIssuerOutput clmUpdateRootCAIssuer(clmUpdateRootCAIssuer)
+
+
+
+### Example
+```java
+// Import classes:
+import io.akeyless.client.ApiClient;
+import io.akeyless.client.ApiException;
+import io.akeyless.client.Configuration;
+import io.akeyless.client.models.*;
+import io.akeyless.client.api.V2Api;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.akeyless.io");
+
+    V2Api apiInstance = new V2Api(defaultClient);
+    ClmUpdateRootCAIssuer clmUpdateRootCAIssuer = new ClmUpdateRootCAIssuer(); // ClmUpdateRootCAIssuer | 
+    try {
+      ClmUpdateIssuerOutput result = apiInstance.clmUpdateRootCAIssuer(clmUpdateRootCAIssuer);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling V2Api#clmUpdateRootCAIssuer");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **clmUpdateRootCAIssuer** | [**ClmUpdateRootCAIssuer**](ClmUpdateRootCAIssuer.md)|  | |
+
+### Return type
+
+[**ClmUpdateIssuerOutput**](ClmUpdateIssuerOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | clmUpdateIssuerResponse wraps response body. |  -  |
+| **0** | errorResponse wraps any error to return it as a JSON object with one \&quot;error\&quot; field. |  -  |
+
 <a id="configure"></a>
 # **configure**
 > ConfigureOutput configure(configure)
@@ -6125,6 +9413,8 @@ No authorization required
 
 
 
+[Deprecated: Use ai-connector-add-custom-bearer-token command]
+
 ### Example
 ```java
 // Import classes:
@@ -6186,6 +9476,8 @@ No authorization required
 
 
 
+[Deprecated: Use ai-connector-add-custom-oauth-authorization-code command]
+
 ### Example
 ```java
 // Import classes:
@@ -6246,6 +9538,8 @@ No authorization required
 > CreateSecretOutput createMcpSecretOAuthClientCreds(createMcpSecretOAuthClientCreds)
 
 
+
+[Deprecated: Use ai-connector-add-custom-oauth-client-credentials command]
 
 ### Example
 ```java

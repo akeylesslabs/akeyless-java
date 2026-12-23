@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * getKubeExecCreds is a command that gets credentials for authentication with Kubernetes cluster based on a PKI cert issuer.
+ * getKubeExecCreds is a command that gets credentials for authentication with Kubernetes cluster based on a PKI cert issuer. [Deprecated: Use clm create certificate --output-mode kube-exec-creds command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GetKubeExecCreds {

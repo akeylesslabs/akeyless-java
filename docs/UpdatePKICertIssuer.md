@@ -2,6 +2,7 @@
 
 # UpdatePKICertIssuer
 
+UpdatePKICertIssuer is a command that updates a new PKI certificate issuer. [Deprecated: Use clm update root-ca-issuer command]
 
 ## Properties
 

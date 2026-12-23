@@ -187,6 +187,11 @@ public class AuthMethodCreateKerberos {
   @javax.annotation.Nullable
   private List<String> subclaimsDelimiters = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -784,6 +789,33 @@ public class AuthMethodCreateKerberos {
   }
 
 
+  public AuthMethodCreateKerberos tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateKerberos addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateKerberos token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -916,6 +948,7 @@ public class AuthMethodCreateKerberos {
         Objects.equals(this.owner, authMethodCreateKerberos.owner) &&
         Objects.equals(this.productType, authMethodCreateKerberos.productType) &&
         Objects.equals(this.subclaimsDelimiters, authMethodCreateKerberos.subclaimsDelimiters) &&
+        Objects.equals(this.tags, authMethodCreateKerberos.tags) &&
         Objects.equals(this.token, authMethodCreateKerberos.token) &&
         Objects.equals(this.uidToken, authMethodCreateKerberos.uidToken) &&
         Objects.equals(this.uniqueIdentifier, authMethodCreateKerberos.uniqueIdentifier) &&
@@ -925,7 +958,7 @@ public class AuthMethodCreateKerberos {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, bindDn, bindDnPassword, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, groupAttr, groupDn, groupFilter, gwBoundIps, json, jwtTtl, keytabFileData, keytabFilePath, krb5ConfData, krb5ConfPath, ldapAnonymousSearch, ldapCaCert, ldapUrl, name, owner, productType, subclaimsDelimiters, token, uidToken, uniqueIdentifier, userAttribute, userDn);
+    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, bindDn, bindDnPassword, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, groupAttr, groupDn, groupFilter, gwBoundIps, json, jwtTtl, keytabFileData, keytabFilePath, krb5ConfData, krb5ConfPath, ldapAnonymousSearch, ldapCaCert, ldapUrl, name, owner, productType, subclaimsDelimiters, tags, token, uidToken, uniqueIdentifier, userAttribute, userDn);
   }
 
   @Override
@@ -959,6 +992,7 @@ public class AuthMethodCreateKerberos {
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    subclaimsDelimiters: ").append(toIndentedString(subclaimsDelimiters)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    uniqueIdentifier: ").append(toIndentedString(uniqueIdentifier)).append("\n");
@@ -982,7 +1016,7 @@ public class AuthMethodCreateKerberos {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bind-dn", "bind-dn-password", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "group-attr", "group-dn", "group-filter", "gw-bound-ips", "json", "jwt-ttl", "keytab-file-data", "keytab-file-path", "krb5-conf-data", "krb5-conf-path", "ldap-anonymous-search", "ldap-ca-cert", "ldap-url", "name", "owner", "product-type", "subclaims-delimiters", "token", "uid-token", "unique-identifier", "user-attribute", "user-dn"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bind-dn", "bind-dn-password", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "group-attr", "group-dn", "group-filter", "gw-bound-ips", "json", "jwt-ttl", "keytab-file-data", "keytab-file-path", "krb5-conf-data", "krb5-conf-path", "ldap-anonymous-search", "ldap-ca-cert", "ldap-url", "name", "owner", "product-type", "subclaims-delimiters", "tags", "token", "uid-token", "unique-identifier", "user-attribute", "user-dn"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -1088,6 +1122,10 @@ public class AuthMethodCreateKerberos {
       // ensure the optional json data is an array if present
       if (jsonObj.get("subclaims-delimiters") != null && !jsonObj.get("subclaims-delimiters").isJsonNull() && !jsonObj.get("subclaims-delimiters").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subclaims-delimiters` to be an array in the JSON string but got `%s`", jsonObj.get("subclaims-delimiters").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

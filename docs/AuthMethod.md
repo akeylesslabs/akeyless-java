@@ -26,6 +26,7 @@
 |**isApproved** | **Boolean** |  |  [optional] |
 |**modificationDate** | **OffsetDateTime** |  |  [optional] |
 |**owner** | **String** |  |  [optional] |
+|**tags** | **List&lt;String&gt;** |  |  [optional] |
 |**uidExpirationEvents** | [**List&lt;UidExpirationEvent&gt;**](UidExpirationEvent.md) |  |  [optional] |
 
 

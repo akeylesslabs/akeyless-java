@@ -2,7 +2,7 @@
 
 # RevokeCertificate
 
-RevokeCertificate is a command that revokes a certificate and adds it to the crl
+RevokeCertificate is a command that revokes a certificate and adds it to the crl [Deprecated: Use clm revoke certificate command]
 
 ## Properties
 

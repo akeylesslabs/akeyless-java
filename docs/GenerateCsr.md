@@ -2,6 +2,7 @@
 
 # GenerateCsr
 
+GenerateCsr is a command that generates CSR. [Deprecated: Use clm create csr command]
 
 ## Properties
 

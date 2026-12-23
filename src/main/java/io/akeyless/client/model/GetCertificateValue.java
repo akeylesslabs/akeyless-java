@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * GetCertificateValue
+ * getCertificateValue is a command that gets a certificate value. [Deprecated: Use clm get certificate command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GetCertificateValue {
@@ -59,6 +59,11 @@ public class GetCertificateValue {
   @SerializedName(SERIALIZED_NAME_DISPLAY_ID)
   @javax.annotation.Nullable
   private String displayId;
+
+  public static final String SERIALIZED_NAME_EXTRACT_PEM = "extract-pem";
+  @SerializedName(SERIALIZED_NAME_EXTRACT_PEM)
+  @javax.annotation.Nullable
+  private Boolean extractPem;
 
   public static final String SERIALIZED_NAME_FORMAT = "format";
   @SerializedName(SERIALIZED_NAME_FORMAT)
@@ -156,13 +161,32 @@ public class GetCertificateValue {
   }
 
 
+  public GetCertificateValue extractPem(@javax.annotation.Nullable Boolean extractPem) {
+    this.extractPem = extractPem;
+    return this;
+  }
+
+  /**
+   * If set, a certificate stored as pfx/p12 is returned as a PEM chain and a PEM private key instead of the stored file
+   * @return extractPem
+   */
+  @javax.annotation.Nullable
+  public Boolean getExtractPem() {
+    return extractPem;
+  }
+
+  public void setExtractPem(@javax.annotation.Nullable Boolean extractPem) {
+    this.extractPem = extractPem;
+  }
+
+
   public GetCertificateValue format(@javax.annotation.Nullable String format) {
     this.format = format;
     return this;
   }
 
   /**
-   * Format to download the certificate in [pem/pfx/jks], pfx/jks require a password
+   * Format to download the certificate in [pem/pfx/jks], jks requires a password, and so does pfx unless the certificate was imported as pfx and --include-private-key is set (then it is downloaded as it is, with its private key)
    * @return format
    */
   @javax.annotation.Nullable
@@ -200,7 +224,7 @@ public class GetCertificateValue {
   }
 
   /**
-   * If set, includes the private key in the pfx/jks file, only relevant when format is pfx or jks
+   * If set, includes the private key in the pfx/jks file, only relevant when format is pfx or jks. For a certificate imported as pfx, it also lets format pfx without a password return the stored file as it is
    * @return includePrivateKey
    */
   @javax.annotation.Nullable
@@ -295,7 +319,7 @@ public class GetCertificateValue {
   }
 
   /**
-   * Password to protect the pfx/jks file, required when format is pfx or jks
+   * Password to protect the pfx/jks file, required when format is jks, and when format is pfx unless the certificate was imported as pfx and --include-private-key is set (then it is downloaded as it is, with its private key)
    * @return password
    */
   @javax.annotation.Nullable
@@ -377,6 +401,7 @@ public class GetCertificateValue {
     GetCertificateValue getCertificateValue = (GetCertificateValue) o;
     return Objects.equals(this.certIssuerName, getCertificateValue.certIssuerName) &&
         Objects.equals(this.displayId, getCertificateValue.displayId) &&
+        Objects.equals(this.extractPem, getCertificateValue.extractPem) &&
         Objects.equals(this.format, getCertificateValue.format) &&
         Objects.equals(this.ignoreCache, getCertificateValue.ignoreCache) &&
         Objects.equals(this.includePrivateKey, getCertificateValue.includePrivateKey) &&
@@ -392,7 +417,7 @@ public class GetCertificateValue {
 
   @Override
   public int hashCode() {
-    return Objects.hash(certIssuerName, displayId, format, ignoreCache, includePrivateKey, issuanceToken, json, leafOnly, name, password, token, uidToken, version);
+    return Objects.hash(certIssuerName, displayId, extractPem, format, ignoreCache, includePrivateKey, issuanceToken, json, leafOnly, name, password, token, uidToken, version);
   }
 
   @Override
@@ -401,6 +426,7 @@ public class GetCertificateValue {
     sb.append("class GetCertificateValue {\n");
     sb.append("    certIssuerName: ").append(toIndentedString(certIssuerName)).append("\n");
     sb.append("    displayId: ").append(toIndentedString(displayId)).append("\n");
+    sb.append("    extractPem: ").append(toIndentedString(extractPem)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    ignoreCache: ").append(toIndentedString(ignoreCache)).append("\n");
     sb.append("    includePrivateKey: ").append(toIndentedString(includePrivateKey)).append("\n");
@@ -430,7 +456,7 @@ public class GetCertificateValue {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cert-issuer-name", "display-id", "format", "ignore-cache", "include-private-key", "issuance-token", "json", "leaf-only", "name", "password", "token", "uid-token", "version"));
+    openapiFields = new HashSet<String>(Arrays.asList("cert-issuer-name", "display-id", "extract-pem", "format", "ignore-cache", "include-private-key", "issuance-token", "json", "leaf-only", "name", "password", "token", "uid-token", "version"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

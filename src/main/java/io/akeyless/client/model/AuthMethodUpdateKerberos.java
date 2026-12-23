@@ -57,6 +57,11 @@ public class AuthMethodUpdateKerberos {
   @javax.annotation.Nullable
   private Long accessExpires = 0l;
 
+  public static final String SERIALIZED_NAME_ADD_TAG = "add-tag";
+  @SerializedName(SERIALIZED_NAME_ADD_TAG)
+  @javax.annotation.Nullable
+  private List<String> addTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ALLOWED_CLIENT_TYPE = "allowed-client-type";
   @SerializedName(SERIALIZED_NAME_ALLOWED_CLIENT_TYPE)
   @javax.annotation.Nullable
@@ -187,6 +192,11 @@ public class AuthMethodUpdateKerberos {
   @javax.annotation.Nullable
   private List<String> productType = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_RM_TAG = "rm-tag";
+  @SerializedName(SERIALIZED_NAME_RM_TAG)
+  @javax.annotation.Nullable
+  private List<String> rmTag = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_SUBCLAIMS_DELIMITERS = "subclaims-delimiters";
   @SerializedName(SERIALIZED_NAME_SUBCLAIMS_DELIMITERS)
   @javax.annotation.Nullable
@@ -236,6 +246,33 @@ public class AuthMethodUpdateKerberos {
 
   public void setAccessExpires(@javax.annotation.Nullable Long accessExpires) {
     this.accessExpires = accessExpires;
+  }
+
+
+  public AuthMethodUpdateKerberos addTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
+    return this;
+  }
+
+  public AuthMethodUpdateKerberos addAddTagItem(String addTagItem) {
+    if (this.addTag == null) {
+      this.addTag = new ArrayList<>();
+    }
+    this.addTag.add(addTagItem);
+    return this;
+  }
+
+  /**
+   * List of the new tags that will be attached to this object
+   * @return addTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getAddTag() {
+    return addTag;
+  }
+
+  public void setAddTag(@javax.annotation.Nullable List<String> addTag) {
+    this.addTag = addTag;
   }
 
 
@@ -781,6 +818,33 @@ public class AuthMethodUpdateKerberos {
   }
 
 
+  public AuthMethodUpdateKerberos rmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+    return this;
+  }
+
+  public AuthMethodUpdateKerberos addRmTagItem(String rmTagItem) {
+    if (this.rmTag == null) {
+      this.rmTag = new ArrayList<>();
+    }
+    this.rmTag.add(rmTagItem);
+    return this;
+  }
+
+  /**
+   * List of the existing tags that will be removed from this object
+   * @return rmTag
+   */
+  @javax.annotation.Nullable
+  public List<String> getRmTag() {
+    return rmTag;
+  }
+
+  public void setRmTag(@javax.annotation.Nullable List<String> rmTag) {
+    this.rmTag = rmTag;
+  }
+
+
   public AuthMethodUpdateKerberos subclaimsDelimiters(@javax.annotation.Nullable List<String> subclaimsDelimiters) {
     this.subclaimsDelimiters = subclaimsDelimiters;
     return this;
@@ -914,6 +978,7 @@ public class AuthMethodUpdateKerberos {
     }
     AuthMethodUpdateKerberos authMethodUpdateKerberos = (AuthMethodUpdateKerberos) o;
     return Objects.equals(this.accessExpires, authMethodUpdateKerberos.accessExpires) &&
+        Objects.equals(this.addTag, authMethodUpdateKerberos.addTag) &&
         Objects.equals(this.allowedClientType, authMethodUpdateKerberos.allowedClientType) &&
         Objects.equals(this.auditLogsClaims, authMethodUpdateKerberos.auditLogsClaims) &&
         Objects.equals(this.bindDn, authMethodUpdateKerberos.bindDn) &&
@@ -940,6 +1005,7 @@ public class AuthMethodUpdateKerberos {
         Objects.equals(this.newName, authMethodUpdateKerberos.newName) &&
         Objects.equals(this.owner, authMethodUpdateKerberos.owner) &&
         Objects.equals(this.productType, authMethodUpdateKerberos.productType) &&
+        Objects.equals(this.rmTag, authMethodUpdateKerberos.rmTag) &&
         Objects.equals(this.subclaimsDelimiters, authMethodUpdateKerberos.subclaimsDelimiters) &&
         Objects.equals(this.token, authMethodUpdateKerberos.token) &&
         Objects.equals(this.uidToken, authMethodUpdateKerberos.uidToken) &&
@@ -950,7 +1016,7 @@ public class AuthMethodUpdateKerberos {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, bindDn, bindDnPassword, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, groupAttr, groupDn, groupFilter, gwBoundIps, json, jwtTtl, keytabFileData, keytabFilePath, krb5ConfData, krb5ConfPath, ldapAnonymousSearch, ldapCaCert, ldapUrl, name, newName, owner, productType, subclaimsDelimiters, token, uidToken, uniqueIdentifier, userAttribute, userDn);
+    return Objects.hash(accessExpires, addTag, allowedClientType, auditLogsClaims, bindDn, bindDnPassword, boundIps, deleteProtection, description, expirationEventIn, forceSubClaims, groupAttr, groupDn, groupFilter, gwBoundIps, json, jwtTtl, keytabFileData, keytabFilePath, krb5ConfData, krb5ConfPath, ldapAnonymousSearch, ldapCaCert, ldapUrl, name, newName, owner, productType, rmTag, subclaimsDelimiters, token, uidToken, uniqueIdentifier, userAttribute, userDn);
   }
 
   @Override
@@ -958,6 +1024,7 @@ public class AuthMethodUpdateKerberos {
     StringBuilder sb = new StringBuilder();
     sb.append("class AuthMethodUpdateKerberos {\n");
     sb.append("    accessExpires: ").append(toIndentedString(accessExpires)).append("\n");
+    sb.append("    addTag: ").append(toIndentedString(addTag)).append("\n");
     sb.append("    allowedClientType: ").append(toIndentedString(allowedClientType)).append("\n");
     sb.append("    auditLogsClaims: ").append(toIndentedString(auditLogsClaims)).append("\n");
     sb.append("    bindDn: ").append(toIndentedString(bindDn)).append("\n");
@@ -984,6 +1051,7 @@ public class AuthMethodUpdateKerberos {
     sb.append("    newName: ").append(toIndentedString(newName)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
+    sb.append("    rmTag: ").append(toIndentedString(rmTag)).append("\n");
     sb.append("    subclaimsDelimiters: ").append(toIndentedString(subclaimsDelimiters)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
@@ -1008,7 +1076,7 @@ public class AuthMethodUpdateKerberos {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bind-dn", "bind-dn-password", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "group-attr", "group-dn", "group-filter", "gw-bound-ips", "json", "jwt-ttl", "keytab-file-data", "keytab-file-path", "krb5-conf-data", "krb5-conf-path", "ldap-anonymous-search", "ldap-ca-cert", "ldap-url", "name", "new-name", "owner", "product-type", "subclaims-delimiters", "token", "uid-token", "unique-identifier", "user-attribute", "user-dn"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "add-tag", "allowed-client-type", "audit-logs-claims", "bind-dn", "bind-dn-password", "bound-ips", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "group-attr", "group-dn", "group-filter", "gw-bound-ips", "json", "jwt-ttl", "keytab-file-data", "keytab-file-path", "krb5-conf-data", "krb5-conf-path", "ldap-anonymous-search", "ldap-ca-cert", "ldap-url", "name", "new-name", "owner", "product-type", "rm-tag", "subclaims-delimiters", "token", "uid-token", "unique-identifier", "user-attribute", "user-dn"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -1042,6 +1110,10 @@ public class AuthMethodUpdateKerberos {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("add-tag") != null && !jsonObj.get("add-tag").isJsonNull() && !jsonObj.get("add-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `add-tag` to be an array in the JSON string but got `%s`", jsonObj.get("add-tag").toString()));
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("allowed-client-type") != null && !jsonObj.get("allowed-client-type").isJsonNull() && !jsonObj.get("allowed-client-type").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed-client-type` to be an array in the JSON string but got `%s`", jsonObj.get("allowed-client-type").toString()));
@@ -1113,6 +1185,10 @@ public class AuthMethodUpdateKerberos {
       // ensure the optional json data is an array if present
       if (jsonObj.get("product-type") != null && !jsonObj.get("product-type").isJsonNull() && !jsonObj.get("product-type").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `product-type` to be an array in the JSON string but got `%s`", jsonObj.get("product-type").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("rm-tag") != null && !jsonObj.get("rm-tag").isJsonNull() && !jsonObj.get("rm-tag").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rm-tag` to be an array in the JSON string but got `%s`", jsonObj.get("rm-tag").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("subclaims-delimiters") != null && !jsonObj.get("subclaims-delimiters").isJsonNull() && !jsonObj.get("subclaims-delimiters").isJsonArray()) {

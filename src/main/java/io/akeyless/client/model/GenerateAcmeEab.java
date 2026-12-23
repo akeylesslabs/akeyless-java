@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * GenerateAcmeEab
+ * generateAcmeEab is a command that generates a an external account binding for a cert issuer. [Deprecated: Use clm acme eab generate command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GenerateAcmeEab {

@@ -368,7 +368,7 @@ public class GoogleTrustTargetDetails {
   }
 
   /**
-   * External Account Binding HMAC key (required for ACME account bootstrap on target creation) Not persisted after bootstrap
+   * External Account Binding HMAC key Used once to register the ACME account when no account is stored. Cleared in the same write that stores the account (CLI create bootstrap, or the first issuance on a target created without it, e.g. from the Gateway Console).
    * @return eabHmacKey
    */
   @javax.annotation.Nullable
@@ -387,7 +387,7 @@ public class GoogleTrustTargetDetails {
   }
 
   /**
-   * External Account Binding key identifier (required for ACME account bootstrap on target creation) Not persisted after bootstrap
+   * External Account Binding key identifier Used once to register the ACME account when no account is stored. Cleared in the same write that stores the account (CLI create bootstrap, or the first issuance on a target created without it, e.g. from the Gateway Console).
    * @return eabKeyId
    */
   @javax.annotation.Nullable

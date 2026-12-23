@@ -27,6 +27,7 @@ import io.akeyless.client.model.CertificateTemplateInfo;
 import io.akeyless.client.model.ClassicKeyDetailsInfo;
 import io.akeyless.client.model.DynamicSecretProducerInfo;
 import io.akeyless.client.model.ImporterInfo;
+import io.akeyless.client.model.IssuerEndpoints;
 import io.akeyless.client.model.IssuerOverviewInfo;
 import io.akeyless.client.model.NextAutoRotationEvent;
 import io.akeyless.client.model.OidcClientInfo;
@@ -128,6 +129,11 @@ public class ItemGeneralInfo {
   @javax.annotation.Nullable
   private ImporterInfo importerInfo;
 
+  public static final String SERIALIZED_NAME_ISSUER_ENDPOINTS = "issuer_endpoints";
+  @SerializedName(SERIALIZED_NAME_ISSUER_ENDPOINTS)
+  @javax.annotation.Nullable
+  private IssuerEndpoints issuerEndpoints;
+
   public static final String SERIALIZED_NAME_ISSUER_OVERVIEW_INFO = "issuer_overview_info";
   @SerializedName(SERIALIZED_NAME_ISSUER_OVERVIEW_INFO)
   @javax.annotation.Nullable
@@ -187,6 +193,26 @@ public class ItemGeneralInfo {
   @SerializedName(SERIALIZED_NAME_TOKENIZER_INFO)
   @javax.annotation.Nullable
   private TokenizerInfo tokenizerInfo;
+
+  public static final String SERIALIZED_NAME_TOOL_PERMISSIONS_ENFORCED = "tool_permissions_enforced";
+  @SerializedName(SERIALIZED_NAME_TOOL_PERMISSIONS_ENFORCED)
+  @javax.annotation.Nullable
+  private Boolean toolPermissionsEnforced;
+
+  public static final String SERIALIZED_NAME_TOOL_PERMISSIONS_HASH = "tool_permissions_hash";
+  @SerializedName(SERIALIZED_NAME_TOOL_PERMISSIONS_HASH)
+  @javax.annotation.Nullable
+  private String toolPermissionsHash;
+
+  public static final String SERIALIZED_NAME_TOOLS_ALLOWED = "tools_allowed";
+  @SerializedName(SERIALIZED_NAME_TOOLS_ALLOWED)
+  @javax.annotation.Nullable
+  private Long toolsAllowed;
+
+  public static final String SERIALIZED_NAME_TOOLS_TOTAL = "tools_total";
+  @SerializedName(SERIALIZED_NAME_TOOLS_TOTAL)
+  @javax.annotation.Nullable
+  private Long toolsTotal;
 
   public ItemGeneralInfo() {
   }
@@ -427,6 +453,25 @@ public class ItemGeneralInfo {
   }
 
 
+  public ItemGeneralInfo issuerEndpoints(@javax.annotation.Nullable IssuerEndpoints issuerEndpoints) {
+    this.issuerEndpoints = issuerEndpoints;
+    return this;
+  }
+
+  /**
+   * Get issuerEndpoints
+   * @return issuerEndpoints
+   */
+  @javax.annotation.Nullable
+  public IssuerEndpoints getIssuerEndpoints() {
+    return issuerEndpoints;
+  }
+
+  public void setIssuerEndpoints(@javax.annotation.Nullable IssuerEndpoints issuerEndpoints) {
+    this.issuerEndpoints = issuerEndpoints;
+  }
+
+
   public ItemGeneralInfo issuerOverviewInfo(@javax.annotation.Nullable IssuerOverviewInfo issuerOverviewInfo) {
     this.issuerOverviewInfo = issuerOverviewInfo;
     return this;
@@ -663,6 +708,82 @@ public class ItemGeneralInfo {
   }
 
 
+  public ItemGeneralInfo toolPermissionsEnforced(@javax.annotation.Nullable Boolean toolPermissionsEnforced) {
+    this.toolPermissionsEnforced = toolPermissionsEnforced;
+    return this;
+  }
+
+  /**
+   * ToolPermissionsEnforced is reply only and never stored: true when a gateway that enforces tool permissions describes an AI connector. Absent means the process that answered does not enforce them.
+   * @return toolPermissionsEnforced
+   */
+  @javax.annotation.Nullable
+  public Boolean getToolPermissionsEnforced() {
+    return toolPermissionsEnforced;
+  }
+
+  public void setToolPermissionsEnforced(@javax.annotation.Nullable Boolean toolPermissionsEnforced) {
+    this.toolPermissionsEnforced = toolPermissionsEnforced;
+  }
+
+
+  public ItemGeneralInfo toolPermissionsHash(@javax.annotation.Nullable String toolPermissionsHash) {
+    this.toolPermissionsHash = toolPermissionsHash;
+    return this;
+  }
+
+  /**
+   * ToolPermissionsHash is reply only: the hash of the stored tool permissions, also when none are stored. Send it back as expected_tool_permissions_hash to refuse a save over a newer tree.
+   * @return toolPermissionsHash
+   */
+  @javax.annotation.Nullable
+  public String getToolPermissionsHash() {
+    return toolPermissionsHash;
+  }
+
+  public void setToolPermissionsHash(@javax.annotation.Nullable String toolPermissionsHash) {
+    this.toolPermissionsHash = toolPermissionsHash;
+  }
+
+
+  public ItemGeneralInfo toolsAllowed(@javax.annotation.Nullable Long toolsAllowed) {
+    this.toolsAllowed = toolsAllowed;
+    return this;
+  }
+
+  /**
+   * ToolsAllowed and ToolsTotal are reply only: the top-level tool counts of AgenticRules.ToolPermissions, set when a tree is stored.
+   * @return toolsAllowed
+   */
+  @javax.annotation.Nullable
+  public Long getToolsAllowed() {
+    return toolsAllowed;
+  }
+
+  public void setToolsAllowed(@javax.annotation.Nullable Long toolsAllowed) {
+    this.toolsAllowed = toolsAllowed;
+  }
+
+
+  public ItemGeneralInfo toolsTotal(@javax.annotation.Nullable Long toolsTotal) {
+    this.toolsTotal = toolsTotal;
+    return this;
+  }
+
+  /**
+   * Get toolsTotal
+   * @return toolsTotal
+   */
+  @javax.annotation.Nullable
+  public Long getToolsTotal() {
+    return toolsTotal;
+  }
+
+  public void setToolsTotal(@javax.annotation.Nullable Long toolsTotal) {
+    this.toolsTotal = toolsTotal;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -685,6 +806,7 @@ public class ItemGeneralInfo {
         Objects.equals(this.dynamicSecretProducerDetails, itemGeneralInfo.dynamicSecretProducerDetails) &&
         Objects.equals(this.expirationEvents, itemGeneralInfo.expirationEvents) &&
         Objects.equals(this.importerInfo, itemGeneralInfo.importerInfo) &&
+        Objects.equals(this.issuerEndpoints, itemGeneralInfo.issuerEndpoints) &&
         Objects.equals(this.issuerOverviewInfo, itemGeneralInfo.issuerOverviewInfo) &&
         Objects.equals(this.lockOnRead, itemGeneralInfo.lockOnRead) &&
         Objects.equals(this.lockTtl, itemGeneralInfo.lockTtl) &&
@@ -696,12 +818,16 @@ public class ItemGeneralInfo {
         Objects.equals(this.rotatedSecretDetails, itemGeneralInfo.rotatedSecretDetails) &&
         Objects.equals(this.secureRemoteAccessDetails, itemGeneralInfo.secureRemoteAccessDetails) &&
         Objects.equals(this.staticSecretInfo, itemGeneralInfo.staticSecretInfo) &&
-        Objects.equals(this.tokenizerInfo, itemGeneralInfo.tokenizerInfo);
+        Objects.equals(this.tokenizerInfo, itemGeneralInfo.tokenizerInfo) &&
+        Objects.equals(this.toolPermissionsEnforced, itemGeneralInfo.toolPermissionsEnforced) &&
+        Objects.equals(this.toolPermissionsHash, itemGeneralInfo.toolPermissionsHash) &&
+        Objects.equals(this.toolsAllowed, itemGeneralInfo.toolsAllowed) &&
+        Objects.equals(this.toolsTotal, itemGeneralInfo.toolsTotal);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(agenticRules, aiConnector, certIssueDetails, certificateChainInfo, certificateFormat, certificatesTemplateInfo, classicKeyDetails, clusterGwUrl, displayMetadata, dynamicSecretProducerDetails, expirationEvents, importerInfo, issuerOverviewInfo, lockOnRead, lockTtl, nextRotationEvents, oidcClientInfo, passwordPolicy, pendingRotateOnUnlock, rotateOnUnlock, rotatedSecretDetails, secureRemoteAccessDetails, staticSecretInfo, tokenizerInfo);
+    return Objects.hash(agenticRules, aiConnector, certIssueDetails, certificateChainInfo, certificateFormat, certificatesTemplateInfo, classicKeyDetails, clusterGwUrl, displayMetadata, dynamicSecretProducerDetails, expirationEvents, importerInfo, issuerEndpoints, issuerOverviewInfo, lockOnRead, lockTtl, nextRotationEvents, oidcClientInfo, passwordPolicy, pendingRotateOnUnlock, rotateOnUnlock, rotatedSecretDetails, secureRemoteAccessDetails, staticSecretInfo, tokenizerInfo, toolPermissionsEnforced, toolPermissionsHash, toolsAllowed, toolsTotal);
   }
 
   @Override
@@ -720,6 +846,7 @@ public class ItemGeneralInfo {
     sb.append("    dynamicSecretProducerDetails: ").append(toIndentedString(dynamicSecretProducerDetails)).append("\n");
     sb.append("    expirationEvents: ").append(toIndentedString(expirationEvents)).append("\n");
     sb.append("    importerInfo: ").append(toIndentedString(importerInfo)).append("\n");
+    sb.append("    issuerEndpoints: ").append(toIndentedString(issuerEndpoints)).append("\n");
     sb.append("    issuerOverviewInfo: ").append(toIndentedString(issuerOverviewInfo)).append("\n");
     sb.append("    lockOnRead: ").append(toIndentedString(lockOnRead)).append("\n");
     sb.append("    lockTtl: ").append(toIndentedString(lockTtl)).append("\n");
@@ -732,6 +859,10 @@ public class ItemGeneralInfo {
     sb.append("    secureRemoteAccessDetails: ").append(toIndentedString(secureRemoteAccessDetails)).append("\n");
     sb.append("    staticSecretInfo: ").append(toIndentedString(staticSecretInfo)).append("\n");
     sb.append("    tokenizerInfo: ").append(toIndentedString(tokenizerInfo)).append("\n");
+    sb.append("    toolPermissionsEnforced: ").append(toIndentedString(toolPermissionsEnforced)).append("\n");
+    sb.append("    toolPermissionsHash: ").append(toIndentedString(toolPermissionsHash)).append("\n");
+    sb.append("    toolsAllowed: ").append(toIndentedString(toolsAllowed)).append("\n");
+    sb.append("    toolsTotal: ").append(toIndentedString(toolsTotal)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -750,7 +881,7 @@ public class ItemGeneralInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("agentic_rules", "ai_connector", "cert_issue_details", "certificate_chain_info", "certificate_format", "certificates_template_info", "classic_key_details", "cluster_gw_url", "display_metadata", "dynamic_secret_producer_details", "expiration_events", "importer_info", "issuer_overview_info", "lock_on_read", "lock_ttl", "next_rotation_events", "oidc_client_info", "password_policy", "pending_rotate_on_unlock", "rotate_on_unlock", "rotated_secret_details", "secure_remote_access_details", "static_secret_info", "tokenizer_info"));
+    openapiFields = new HashSet<String>(Arrays.asList("agentic_rules", "ai_connector", "cert_issue_details", "certificate_chain_info", "certificate_format", "certificates_template_info", "classic_key_details", "cluster_gw_url", "display_metadata", "dynamic_secret_producer_details", "expiration_events", "importer_info", "issuer_endpoints", "issuer_overview_info", "lock_on_read", "lock_ttl", "next_rotation_events", "oidc_client_info", "password_policy", "pending_rotate_on_unlock", "rotate_on_unlock", "rotated_secret_details", "secure_remote_access_details", "static_secret_info", "tokenizer_info", "tool_permissions_enforced", "tool_permissions_hash", "tools_allowed", "tools_total"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -828,6 +959,10 @@ public class ItemGeneralInfo {
       if (jsonObj.get("importer_info") != null && !jsonObj.get("importer_info").isJsonNull()) {
         ImporterInfo.validateJsonElement(jsonObj.get("importer_info"));
       }
+      // validate the optional field `issuer_endpoints`
+      if (jsonObj.get("issuer_endpoints") != null && !jsonObj.get("issuer_endpoints").isJsonNull()) {
+        IssuerEndpoints.validateJsonElement(jsonObj.get("issuer_endpoints"));
+      }
       // validate the optional field `issuer_overview_info`
       if (jsonObj.get("issuer_overview_info") != null && !jsonObj.get("issuer_overview_info").isJsonNull()) {
         IssuerOverviewInfo.validateJsonElement(jsonObj.get("issuer_overview_info"));
@@ -869,6 +1004,9 @@ public class ItemGeneralInfo {
       // validate the optional field `tokenizer_info`
       if (jsonObj.get("tokenizer_info") != null && !jsonObj.get("tokenizer_info").isJsonNull()) {
         TokenizerInfo.validateJsonElement(jsonObj.get("tokenizer_info"));
+      }
+      if ((jsonObj.get("tool_permissions_hash") != null && !jsonObj.get("tool_permissions_hash").isJsonNull()) && !jsonObj.get("tool_permissions_hash").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tool_permissions_hash` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tool_permissions_hash").toString()));
       }
   }
 

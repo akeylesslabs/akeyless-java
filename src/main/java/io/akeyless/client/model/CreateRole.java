@@ -132,6 +132,11 @@ public class CreateRole {
   @javax.annotation.Nullable
   private String sraReportsAccess;
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -467,6 +472,33 @@ public class CreateRole {
   }
 
 
+  public CreateRole tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public CreateRole addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public CreateRole token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -569,6 +601,7 @@ public class CreateRole {
         Objects.equals(this.name, createRole.name) &&
         Objects.equals(this.reverseRbacAccess, createRole.reverseRbacAccess) &&
         Objects.equals(this.sraReportsAccess, createRole.sraReportsAccess) &&
+        Objects.equals(this.tags, createRole.tags) &&
         Objects.equals(this.token, createRole.token) &&
         Objects.equals(this.uidToken, createRole.uidToken) &&
         Objects.equals(this.unlockSecrets, createRole.unlockSecrets) &&
@@ -577,7 +610,7 @@ public class CreateRole {
 
   @Override
   public int hashCode() {
-    return Objects.hash(analyticsAccess, approveAccessRequest, araReportsAccess, auditAccess, comment, deleteProtection, description, eventCenterAccess, eventForwardersAccess, eventForwardersName, gwAnalyticsAccess, isiAccess, json, name, reverseRbacAccess, sraReportsAccess, token, uidToken, unlockSecrets, usageReportsAccess);
+    return Objects.hash(analyticsAccess, approveAccessRequest, araReportsAccess, auditAccess, comment, deleteProtection, description, eventCenterAccess, eventForwardersAccess, eventForwardersName, gwAnalyticsAccess, isiAccess, json, name, reverseRbacAccess, sraReportsAccess, tags, token, uidToken, unlockSecrets, usageReportsAccess);
   }
 
   @Override
@@ -600,6 +633,7 @@ public class CreateRole {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    reverseRbacAccess: ").append(toIndentedString(reverseRbacAccess)).append("\n");
     sb.append("    sraReportsAccess: ").append(toIndentedString(sraReportsAccess)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("    unlockSecrets: ").append(toIndentedString(unlockSecrets)).append("\n");
@@ -622,7 +656,7 @@ public class CreateRole {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("analytics-access", "approve-access-request", "ara-reports-access", "audit-access", "comment", "delete_protection", "description", "event-center-access", "event-forwarders-access", "event-forwarders-name", "gw-analytics-access", "isi-access", "json", "name", "reverse-rbac-access", "sra-reports-access", "token", "uid-token", "unlock-secrets", "usage-reports-access"));
+    openapiFields = new HashSet<String>(Arrays.asList("analytics-access", "approve-access-request", "ara-reports-access", "audit-access", "comment", "delete_protection", "description", "event-center-access", "event-forwarders-access", "event-forwarders-name", "gw-analytics-access", "isi-access", "json", "name", "reverse-rbac-access", "sra-reports-access", "tags", "token", "uid-token", "unlock-secrets", "usage-reports-access"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -701,6 +735,10 @@ public class CreateRole {
       }
       if ((jsonObj.get("sra-reports-access") != null && !jsonObj.get("sra-reports-access").isJsonNull()) && !jsonObj.get("sra-reports-access").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sra-reports-access` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sra-reports-access").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

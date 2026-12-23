@@ -137,6 +137,11 @@ public class AuthMethodCreateUniversalIdentity {
   @javax.annotation.Nullable
   private List<String> productType = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -536,6 +541,33 @@ public class AuthMethodCreateUniversalIdentity {
   }
 
 
+  public AuthMethodCreateUniversalIdentity tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateUniversalIdentity addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateUniversalIdentity token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -666,6 +698,7 @@ public class AuthMethodCreateUniversalIdentity {
         Objects.equals(this.name, authMethodCreateUniversalIdentity.name) &&
         Objects.equals(this.owner, authMethodCreateUniversalIdentity.owner) &&
         Objects.equals(this.productType, authMethodCreateUniversalIdentity.productType) &&
+        Objects.equals(this.tags, authMethodCreateUniversalIdentity.tags) &&
         Objects.equals(this.token, authMethodCreateUniversalIdentity.token) &&
         Objects.equals(this.treeLength, authMethodCreateUniversalIdentity.treeLength) &&
         Objects.equals(this.ttl, authMethodCreateUniversalIdentity.ttl) &&
@@ -675,7 +708,7 @@ public class AuthMethodCreateUniversalIdentity {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, boundIps, childTtlLimit, deleteProtection, denyInheritance, denyRotate, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, token, treeLength, ttl, uidExpirationEventAt, uidToken);
+    return Objects.hash(accessExpires, allowedClientType, auditLogsClaims, boundIps, childTtlLimit, deleteProtection, denyInheritance, denyRotate, description, expirationEventIn, forceSubClaims, gwBoundIps, json, jwtTtl, name, owner, productType, tags, token, treeLength, ttl, uidExpirationEventAt, uidToken);
   }
 
   @Override
@@ -699,6 +732,7 @@ public class AuthMethodCreateUniversalIdentity {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    treeLength: ").append(toIndentedString(treeLength)).append("\n");
     sb.append("    ttl: ").append(toIndentedString(ttl)).append("\n");
@@ -722,7 +756,7 @@ public class AuthMethodCreateUniversalIdentity {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bound-ips", "child-ttl-limit", "delete_protection", "deny-inheritance", "deny-rotate", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "token", "tree-length", "ttl", "uid-expiration-event-at", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audit-logs-claims", "bound-ips", "child-ttl-limit", "delete_protection", "deny-inheritance", "deny-rotate", "description", "expiration-event-in", "force-sub-claims", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "tags", "token", "tree-length", "ttl", "uid-expiration-event-at", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -791,6 +825,10 @@ public class AuthMethodCreateUniversalIdentity {
       // ensure the optional json data is an array if present
       if (jsonObj.get("product-type") != null && !jsonObj.get("product-type").isJsonNull() && !jsonObj.get("product-type").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `product-type` to be an array in the JSON string but got `%s`", jsonObj.get("product-type").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

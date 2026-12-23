@@ -110,6 +110,11 @@ public class Role {
   @javax.annotation.Nullable
   private Rules rules;
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public Role() {
   }
 
@@ -338,6 +343,33 @@ public class Role {
   }
 
 
+  public Role tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public Role addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Get tags
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -358,12 +390,13 @@ public class Role {
         Objects.equals(this.roleAuthMethodsAssoc, role.roleAuthMethodsAssoc) &&
         Objects.equals(this.roleId, role.roleId) &&
         Objects.equals(this.roleName, role.roleName) &&
-        Objects.equals(this.rules, role.rules);
+        Objects.equals(this.rules, role.rules) &&
+        Objects.equals(this.tags, role.tags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessDate, accessDateDisplay, clientPermissions, comment, creationDate, deleteProtection, modificationDate, roleAuthMethodsAssoc, roleId, roleName, rules);
+    return Objects.hash(accessDate, accessDateDisplay, clientPermissions, comment, creationDate, deleteProtection, modificationDate, roleAuthMethodsAssoc, roleId, roleName, rules, tags);
   }
 
   @Override
@@ -381,6 +414,7 @@ public class Role {
     sb.append("    roleId: ").append(toIndentedString(roleId)).append("\n");
     sb.append("    roleName: ").append(toIndentedString(roleName)).append("\n");
     sb.append("    rules: ").append(toIndentedString(rules)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -399,7 +433,7 @@ public class Role {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access_date", "access_date_display", "client_permissions", "comment", "creation_date", "delete_protection", "modification_date", "role_auth_methods_assoc", "role_id", "role_name", "rules"));
+    openapiFields = new HashSet<String>(Arrays.asList("access_date", "access_date_display", "client_permissions", "comment", "creation_date", "delete_protection", "modification_date", "role_auth_methods_assoc", "role_id", "role_name", "rules", "tags"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -456,6 +490,10 @@ public class Role {
       // validate the optional field `rules`
       if (jsonObj.get("rules") != null && !jsonObj.get("rules").isJsonNull()) {
         Rules.validateJsonElement(jsonObj.get("rules"));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
   }
 

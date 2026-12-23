@@ -9,6 +9,7 @@ authMethodUpdateGcp is a command that updates a new auth method that will be abl
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**accessExpires** | **Long** | Access expiration date in Unix timestamp (select 0 for access without expiry date) |  [optional] |
+|**addTag** | **List&lt;String&gt;** | List of the new tags that will be attached to this object |  [optional] |
 |**allowedClientType** | **List&lt;String&gt;** | limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension] |  [optional] |
 |**audience** | **String** | The audience to verify in the JWT received by the client |  |
 |**auditLogsClaims** | **List&lt;String&gt;** | Subclaims to include in audit logs, e.g \&quot;--audit-logs-claims email --audit-logs-claims username\&quot; |  [optional] |
@@ -29,6 +30,7 @@ authMethodUpdateGcp is a command that updates a new auth method that will be abl
 |**newName** | **String** | Auth Method new name |  [optional] |
 |**owner** | **String** | Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner and pass an empty value to clear it |  [optional] |
 |**productType** | **List&lt;String&gt;** | Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara] |  [optional] |
+|**rmTag** | **List&lt;String&gt;** | List of the existing tags that will be removed from this object |  [optional] |
 |**serviceAccountCredsData** | **String** | ServiceAccount credentials data instead of giving a file path, base64 encoded |  [optional] |
 |**token** | **String** | Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;) |  [optional] |
 |**type** | **String** | Type of the GCP Access Rules |  |

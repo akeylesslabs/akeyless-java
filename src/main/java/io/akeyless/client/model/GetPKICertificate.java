@@ -46,7 +46,7 @@ import java.util.Set;
 import io.akeyless.client.JSON;
 
 /**
- * GetPKICertificate
+ * GetPKICertificate is a command that generates PKI certificate. [Deprecated: Use clm create certificate command]
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class GetPKICertificate {

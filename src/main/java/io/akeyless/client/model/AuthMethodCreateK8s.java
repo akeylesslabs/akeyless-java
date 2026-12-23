@@ -152,6 +152,11 @@ public class AuthMethodCreateK8s {
   @javax.annotation.Nullable
   private String publicKey;
 
+  public static final String SERIALIZED_NAME_TAGS = "tags";
+  @SerializedName(SERIALIZED_NAME_TAGS)
+  @javax.annotation.Nullable
+  private List<String> tags = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TOKEN = "token";
   @SerializedName(SERIALIZED_NAME_TOKEN)
   @javax.annotation.Nullable
@@ -617,6 +622,33 @@ public class AuthMethodCreateK8s {
   }
 
 
+  public AuthMethodCreateK8s tags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public AuthMethodCreateK8s addTagsItem(String tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Add tags attached to this object
+   * @return tags
+   */
+  @javax.annotation.Nullable
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(@javax.annotation.Nullable List<String> tags) {
+    this.tags = tags;
+  }
+
+
   public AuthMethodCreateK8s token(@javax.annotation.Nullable String token) {
     this.token = token;
     return this;
@@ -685,13 +717,14 @@ public class AuthMethodCreateK8s {
         Objects.equals(this.owner, authMethodCreateK8s.owner) &&
         Objects.equals(this.productType, authMethodCreateK8s.productType) &&
         Objects.equals(this.publicKey, authMethodCreateK8s.publicKey) &&
+        Objects.equals(this.tags, authMethodCreateK8s.tags) &&
         Objects.equals(this.token, authMethodCreateK8s.token) &&
         Objects.equals(this.uidToken, authMethodCreateK8s.uidToken);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundIps, boundNamespaces, boundPodNames, boundSaNames, deleteProtection, description, expirationEventIn, forceSubClaims, genKey, gwBoundIps, json, jwtTtl, name, owner, productType, publicKey, token, uidToken);
+    return Objects.hash(accessExpires, allowedClientType, audience, auditLogsClaims, boundIps, boundNamespaces, boundPodNames, boundSaNames, deleteProtection, description, expirationEventIn, forceSubClaims, genKey, gwBoundIps, json, jwtTtl, name, owner, productType, publicKey, tags, token, uidToken);
   }
 
   @Override
@@ -718,6 +751,7 @@ public class AuthMethodCreateK8s {
     sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    productType: ").append(toIndentedString(productType)).append("\n");
     sb.append("    publicKey: ").append(toIndentedString(publicKey)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
     sb.append("    uidToken: ").append(toIndentedString(uidToken)).append("\n");
     sb.append("}");
@@ -738,7 +772,7 @@ public class AuthMethodCreateK8s {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-ips", "bound-namespaces", "bound-pod-names", "bound-sa-names", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gen-key", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "public-key", "token", "uid-token"));
+    openapiFields = new HashSet<String>(Arrays.asList("access-expires", "allowed-client-type", "audience", "audit-logs-claims", "bound-ips", "bound-namespaces", "bound-pod-names", "bound-sa-names", "delete_protection", "description", "expiration-event-in", "force-sub-claims", "gen-key", "gw-bound-ips", "json", "jwt-ttl", "name", "owner", "product-type", "public-key", "tags", "token", "uid-token"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -828,6 +862,10 @@ public class AuthMethodCreateK8s {
       }
       if ((jsonObj.get("public-key") != null && !jsonObj.get("public-key").isJsonNull()) && !jsonObj.get("public-key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `public-key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("public-key").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tags") != null && !jsonObj.get("tags").isJsonNull() && !jsonObj.get("tags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tags` to be an array in the JSON string but got `%s`", jsonObj.get("tags").toString()));
       }
       if ((jsonObj.get("token") != null && !jsonObj.get("token").isJsonNull()) && !jsonObj.get("token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("token").toString()));

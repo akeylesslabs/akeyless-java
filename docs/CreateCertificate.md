@@ -2,6 +2,7 @@
 
 # CreateCertificate
 
+createCertificate is a command that creates a certificate. [Deprecated: Use clm import certificate command]
 
 ## Properties
 

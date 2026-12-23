@@ -112,8 +112,34 @@ Class | Method | HTTP request | Description
 *V2Api* | [**accountCustomFieldList**](docs/V2Api.md#accountCustomFieldList) | **POST** /account-custom-field-list | List all account custom fields.
 *V2Api* | [**accountCustomFieldUpdate**](docs/V2Api.md#accountCustomFieldUpdate) | **POST** /account-custom-field-update | Update a custom field.
 *V2Api* | [**aiConnectorAdd**](docs/V2Api.md#aiConnectorAdd) | **POST** /ai-connector-add | 
+*V2Api* | [**aiConnectorAddAws**](docs/V2Api.md#aiConnectorAddAws) | **POST** /ai-connector-add-aws | 
+*V2Api* | [**aiConnectorAddAzure**](docs/V2Api.md#aiConnectorAddAzure) | **POST** /ai-connector-add-azure | 
+*V2Api* | [**aiConnectorAddCassandra**](docs/V2Api.md#aiConnectorAddCassandra) | **POST** /ai-connector-add-cassandra | 
+*V2Api* | [**aiConnectorAddCustom**](docs/V2Api.md#aiConnectorAddCustom) | **POST** /ai-connector-add-custom | 
+*V2Api* | [**aiConnectorAddCustomBearerToken**](docs/V2Api.md#aiConnectorAddCustomBearerToken) | **POST** /ai-connector-add-custom-bearer-token | 
+*V2Api* | [**aiConnectorAddCustomOAuthAuthCode**](docs/V2Api.md#aiConnectorAddCustomOAuthAuthCode) | **POST** /ai-connector-add-custom-oauth-authorization-code | 
+*V2Api* | [**aiConnectorAddCustomOAuthClientCreds**](docs/V2Api.md#aiConnectorAddCustomOAuthClientCreds) | **POST** /ai-connector-add-custom-oauth-client-credentials | 
+*V2Api* | [**aiConnectorAddEks**](docs/V2Api.md#aiConnectorAddEks) | **POST** /ai-connector-add-eks | 
+*V2Api* | [**aiConnectorAddGcp**](docs/V2Api.md#aiConnectorAddGcp) | **POST** /ai-connector-add-gcp | 
+*V2Api* | [**aiConnectorAddGithub**](docs/V2Api.md#aiConnectorAddGithub) | **POST** /ai-connector-add-github | 
+*V2Api* | [**aiConnectorAddGke**](docs/V2Api.md#aiConnectorAddGke) | **POST** /ai-connector-add-gke | 
+*V2Api* | [**aiConnectorAddHanaDb**](docs/V2Api.md#aiConnectorAddHanaDb) | **POST** /ai-connector-add-hanadb | 
+*V2Api* | [**aiConnectorAddK8s**](docs/V2Api.md#aiConnectorAddK8s) | **POST** /ai-connector-add-k8s | 
+*V2Api* | [**aiConnectorAddLdap**](docs/V2Api.md#aiConnectorAddLdap) | **POST** /ai-connector-add-ldap | 
+*V2Api* | [**aiConnectorAddLinked**](docs/V2Api.md#aiConnectorAddLinked) | **POST** /ai-connector-add-linked | 
+*V2Api* | [**aiConnectorAddMongoDb**](docs/V2Api.md#aiConnectorAddMongoDb) | **POST** /ai-connector-add-mongodb | 
+*V2Api* | [**aiConnectorAddMsSql**](docs/V2Api.md#aiConnectorAddMsSql) | **POST** /ai-connector-add-mssql | 
+*V2Api* | [**aiConnectorAddMySql**](docs/V2Api.md#aiConnectorAddMySql) | **POST** /ai-connector-add-mysql | 
+*V2Api* | [**aiConnectorAddOracle**](docs/V2Api.md#aiConnectorAddOracle) | **POST** /ai-connector-add-oracle | 
+*V2Api* | [**aiConnectorAddPostgreSql**](docs/V2Api.md#aiConnectorAddPostgreSql) | **POST** /ai-connector-add-postgresql | 
+*V2Api* | [**aiConnectorAddRedis**](docs/V2Api.md#aiConnectorAddRedis) | **POST** /ai-connector-add-redis | 
+*V2Api* | [**aiConnectorAddRedshift**](docs/V2Api.md#aiConnectorAddRedshift) | **POST** /ai-connector-add-redshift | 
+*V2Api* | [**aiConnectorAddSnowflake**](docs/V2Api.md#aiConnectorAddSnowflake) | **POST** /ai-connector-add-snowflake | 
+*V2Api* | [**aiConnectorAddSsh**](docs/V2Api.md#aiConnectorAddSsh) | **POST** /ai-connector-add-ssh | 
+*V2Api* | [**aiConnectorAddWindows**](docs/V2Api.md#aiConnectorAddWindows) | **POST** /ai-connector-add-windows | 
 *V2Api* | [**aiConnectorList**](docs/V2Api.md#aiConnectorList) | **POST** /ai-connector-list | 
 *V2Api* | [**aiConnectorRemove**](docs/V2Api.md#aiConnectorRemove) | **POST** /ai-connector-remove | 
+*V2Api* | [**aiConnectorUpdateTools**](docs/V2Api.md#aiConnectorUpdateTools) | **POST** /ai-connector-update-tools | 
 *V2Api* | [**aliasDetails**](docs/V2Api.md#aliasDetails) | **POST** /alias-details | 
 *V2Api* | [**assocRoleAuthMethod**](docs/V2Api.md#assocRoleAuthMethod) | **POST** /assoc-role-am | 
 *V2Api* | [**assocTargetItem**](docs/V2Api.md#assocTargetItem) | **POST** /assoc-target-item | 
@@ -155,6 +181,33 @@ Class | Method | HTTP request | Description
 *V2Api* | [**certificateDiscovery**](docs/V2Api.md#certificateDiscovery) | **POST** /certificate-discovery | 
 *V2Api* | [**changeAdminAccountPassword**](docs/V2Api.md#changeAdminAccountPassword) | **POST** /change-admin-account-password | 
 *V2Api* | [**clientEvent**](docs/V2Api.md#clientEvent) | **POST** /client-event | 
+*V2Api* | [**clmAcmeAccountDeactivate**](docs/V2Api.md#clmAcmeAccountDeactivate) | **POST** /clm-acme-account-deactivate | 
+*V2Api* | [**clmAcmeAccountList**](docs/V2Api.md#clmAcmeAccountList) | **POST** /clm-acme-account-list | 
+*V2Api* | [**clmAcmeEabGenerate**](docs/V2Api.md#clmAcmeEabGenerate) | **POST** /clm-acme-eab-generate | 
+*V2Api* | [**clmCreateCertificate**](docs/V2Api.md#clmCreateCertificate) | **POST** /clm-create-certificate | 
+*V2Api* | [**clmCreateChainOfTrust**](docs/V2Api.md#clmCreateChainOfTrust) | **POST** /clm-create-chain-of-trust | 
+*V2Api* | [**clmCreateCsr**](docs/V2Api.md#clmCreateCsr) | **POST** /clm-create-csr | 
+*V2Api* | [**clmCreateExternalCAIssuer**](docs/V2Api.md#clmCreateExternalCAIssuer) | **POST** /clm-create-external-ca-issuer | 
+*V2Api* | [**clmCreateIntermediateCAIssuer**](docs/V2Api.md#clmCreateIntermediateCAIssuer) | **POST** /clm-create-intermediate-ca-issuer | 
+*V2Api* | [**clmCreateRootCAIssuer**](docs/V2Api.md#clmCreateRootCAIssuer) | **POST** /clm-create-root-ca-issuer | 
+*V2Api* | [**clmCreateSignerKey**](docs/V2Api.md#clmCreateSignerKey) | **POST** /clm-create-signer-key | 
+*V2Api* | [**clmDeleteCertificate**](docs/V2Api.md#clmDeleteCertificate) | **POST** /clm-delete-certificate | 
+*V2Api* | [**clmDeleteIssuer**](docs/V2Api.md#clmDeleteIssuer) | **POST** /clm-delete-issuer | 
+*V2Api* | [**clmDiscoverRun**](docs/V2Api.md#clmDiscoverRun) | **POST** /clm-discover-run | 
+*V2Api* | [**clmDiscoverSchedule**](docs/V2Api.md#clmDiscoverSchedule) | **POST** /clm-discover-schedule | 
+*V2Api* | [**clmGetCertificate**](docs/V2Api.md#clmGetCertificate) | **POST** /clm-get-certificate | 
+*V2Api* | [**clmGetIssuer**](docs/V2Api.md#clmGetIssuer) | **POST** /clm-get-issuer | 
+*V2Api* | [**clmImportCertificate**](docs/V2Api.md#clmImportCertificate) | **POST** /clm-import-certificate | 
+*V2Api* | [**clmLinkIssuer**](docs/V2Api.md#clmLinkIssuer) | **POST** /clm-link-issuer | 
+*V2Api* | [**clmListCertificate**](docs/V2Api.md#clmListCertificate) | **POST** /clm-list-certificate | 
+*V2Api* | [**clmListIssuer**](docs/V2Api.md#clmListIssuer) | **POST** /clm-list-issuer | 
+*V2Api* | [**clmProvisionTarget**](docs/V2Api.md#clmProvisionTarget) | **POST** /clm-provision-target | 
+*V2Api* | [**clmRenewCertificate**](docs/V2Api.md#clmRenewCertificate) | **POST** /clm-renew-certificate | 
+*V2Api* | [**clmRevokeCertificate**](docs/V2Api.md#clmRevokeCertificate) | **POST** /clm-revoke-certificate | 
+*V2Api* | [**clmUpdateCertificate**](docs/V2Api.md#clmUpdateCertificate) | **POST** /clm-update-certificate | 
+*V2Api* | [**clmUpdateExternalCAIssuer**](docs/V2Api.md#clmUpdateExternalCAIssuer) | **POST** /clm-update-external-ca-issuer | 
+*V2Api* | [**clmUpdateIntermediateCAIssuer**](docs/V2Api.md#clmUpdateIntermediateCAIssuer) | **POST** /clm-update-intermediate-ca-issuer | 
+*V2Api* | [**clmUpdateRootCAIssuer**](docs/V2Api.md#clmUpdateRootCAIssuer) | **POST** /clm-update-root-ca-issuer | 
 *V2Api* | [**configure**](docs/V2Api.md#configure) | **POST** /configure | 
 *V2Api* | [**connect**](docs/V2Api.md#connect) | **POST** /connect | 
 *V2Api* | [**createAWSTarget**](docs/V2Api.md#createAWSTarget) | **POST** /create-aws-target | 
@@ -820,8 +873,34 @@ Class | Method | HTTP request | Description
  - [AgenticRule](docs/AgenticRule.md)
  - [AgenticRules](docs/AgenticRules.md)
  - [AiConnectorAdd](docs/AiConnectorAdd.md)
+ - [AiConnectorAddAws](docs/AiConnectorAddAws.md)
+ - [AiConnectorAddAzure](docs/AiConnectorAddAzure.md)
+ - [AiConnectorAddCassandra](docs/AiConnectorAddCassandra.md)
+ - [AiConnectorAddCustom](docs/AiConnectorAddCustom.md)
+ - [AiConnectorAddCustomBearerToken](docs/AiConnectorAddCustomBearerToken.md)
+ - [AiConnectorAddCustomOAuthAuthCode](docs/AiConnectorAddCustomOAuthAuthCode.md)
+ - [AiConnectorAddCustomOAuthClientCreds](docs/AiConnectorAddCustomOAuthClientCreds.md)
+ - [AiConnectorAddEks](docs/AiConnectorAddEks.md)
+ - [AiConnectorAddGcp](docs/AiConnectorAddGcp.md)
+ - [AiConnectorAddGithub](docs/AiConnectorAddGithub.md)
+ - [AiConnectorAddGke](docs/AiConnectorAddGke.md)
+ - [AiConnectorAddHanaDb](docs/AiConnectorAddHanaDb.md)
+ - [AiConnectorAddK8s](docs/AiConnectorAddK8s.md)
+ - [AiConnectorAddLdap](docs/AiConnectorAddLdap.md)
+ - [AiConnectorAddLinked](docs/AiConnectorAddLinked.md)
+ - [AiConnectorAddMongoDb](docs/AiConnectorAddMongoDb.md)
+ - [AiConnectorAddMsSql](docs/AiConnectorAddMsSql.md)
+ - [AiConnectorAddMySql](docs/AiConnectorAddMySql.md)
+ - [AiConnectorAddOracle](docs/AiConnectorAddOracle.md)
+ - [AiConnectorAddPostgreSql](docs/AiConnectorAddPostgreSql.md)
+ - [AiConnectorAddRedis](docs/AiConnectorAddRedis.md)
+ - [AiConnectorAddRedshift](docs/AiConnectorAddRedshift.md)
+ - [AiConnectorAddSnowflake](docs/AiConnectorAddSnowflake.md)
+ - [AiConnectorAddSsh](docs/AiConnectorAddSsh.md)
+ - [AiConnectorAddWindows](docs/AiConnectorAddWindows.md)
  - [AiConnectorList](docs/AiConnectorList.md)
  - [AiConnectorRemove](docs/AiConnectorRemove.md)
+ - [AiConnectorUpdateTools](docs/AiConnectorUpdateTools.md)
  - [AiInsightsConfigPart](docs/AiInsightsConfigPart.md)
  - [AiInsightsSetting](docs/AiInsightsSetting.md)
  - [AiModelEntry](docs/AiModelEntry.md)
@@ -932,6 +1011,56 @@ Class | Method | HTTP request | Description
  - [ClientEventOutput](docs/ClientEventOutput.md)
  - [ClientUsageInfo](docs/ClientUsageInfo.md)
  - [ClientsUsageReport](docs/ClientsUsageReport.md)
+ - [ClmAcmeAccount](docs/ClmAcmeAccount.md)
+ - [ClmAcmeAccountDeactivate](docs/ClmAcmeAccountDeactivate.md)
+ - [ClmAcmeAccountList](docs/ClmAcmeAccountList.md)
+ - [ClmAcmeAccountListOutput](docs/ClmAcmeAccountListOutput.md)
+ - [ClmAcmeEabGenerate](docs/ClmAcmeEabGenerate.md)
+ - [ClmAcmeEabGenerateOutput](docs/ClmAcmeEabGenerateOutput.md)
+ - [ClmCreateCertificate](docs/ClmCreateCertificate.md)
+ - [ClmCreateCertificateOutput](docs/ClmCreateCertificateOutput.md)
+ - [ClmCreateChainOfTrust](docs/ClmCreateChainOfTrust.md)
+ - [ClmCreateChainOfTrustOutput](docs/ClmCreateChainOfTrustOutput.md)
+ - [ClmCreateCsr](docs/ClmCreateCsr.md)
+ - [ClmCreateCsrOutput](docs/ClmCreateCsrOutput.md)
+ - [ClmCreateExternalCAIssuer](docs/ClmCreateExternalCAIssuer.md)
+ - [ClmCreateIntermediateCAIssuer](docs/ClmCreateIntermediateCAIssuer.md)
+ - [ClmCreateIntermediateOutput](docs/ClmCreateIntermediateOutput.md)
+ - [ClmCreateIssuerOutput](docs/ClmCreateIssuerOutput.md)
+ - [ClmCreateRootCAIssuer](docs/ClmCreateRootCAIssuer.md)
+ - [ClmCreateSignerKey](docs/ClmCreateSignerKey.md)
+ - [ClmCreateSignerKeyOutput](docs/ClmCreateSignerKeyOutput.md)
+ - [ClmDeleteCertificate](docs/ClmDeleteCertificate.md)
+ - [ClmDeleteIssuer](docs/ClmDeleteIssuer.md)
+ - [ClmDeleteParams](docs/ClmDeleteParams.md)
+ - [ClmDiscoverRun](docs/ClmDiscoverRun.md)
+ - [ClmDiscoverRunOutput](docs/ClmDiscoverRunOutput.md)
+ - [ClmDiscoverSchedule](docs/ClmDiscoverSchedule.md)
+ - [ClmDiscoverScheduleOutput](docs/ClmDiscoverScheduleOutput.md)
+ - [ClmExternalCAParams](docs/ClmExternalCAParams.md)
+ - [ClmGetCertificate](docs/ClmGetCertificate.md)
+ - [ClmGetCertificateOutput](docs/ClmGetCertificateOutput.md)
+ - [ClmGetIssuer](docs/ClmGetIssuer.md)
+ - [ClmImportCertificate](docs/ClmImportCertificate.md)
+ - [ClmImportCertificateOutput](docs/ClmImportCertificateOutput.md)
+ - [ClmIssuerParams](docs/ClmIssuerParams.md)
+ - [ClmKeyGenFlags](docs/ClmKeyGenFlags.md)
+ - [ClmLinkIssuer](docs/ClmLinkIssuer.md)
+ - [ClmLinkIssuerOutput](docs/ClmLinkIssuerOutput.md)
+ - [ClmListCertificate](docs/ClmListCertificate.md)
+ - [ClmListIssuer](docs/ClmListIssuer.md)
+ - [ClmListParams](docs/ClmListParams.md)
+ - [ClmProvisionTarget](docs/ClmProvisionTarget.md)
+ - [ClmRenewCertificate](docs/ClmRenewCertificate.md)
+ - [ClmRenewCertificateOutput](docs/ClmRenewCertificateOutput.md)
+ - [ClmRevokeCertificate](docs/ClmRevokeCertificate.md)
+ - [ClmUpdateCertificate](docs/ClmUpdateCertificate.md)
+ - [ClmUpdateCertificateOutput](docs/ClmUpdateCertificateOutput.md)
+ - [ClmUpdateExternalCAIssuer](docs/ClmUpdateExternalCAIssuer.md)
+ - [ClmUpdateIntermediateCAIssuer](docs/ClmUpdateIntermediateCAIssuer.md)
+ - [ClmUpdateIssuerCommon](docs/ClmUpdateIssuerCommon.md)
+ - [ClmUpdateIssuerOutput](docs/ClmUpdateIssuerOutput.md)
+ - [ClmUpdateRootCAIssuer](docs/ClmUpdateRootCAIssuer.md)
  - [CloudflareTargetDetails](docs/CloudflareTargetDetails.md)
  - [ConfigChange](docs/ConfigChange.md)
  - [ConfigHash](docs/ConfigHash.md)
@@ -1523,6 +1652,7 @@ Class | Method | HTTP request | Description
  - [ImportPasswordsOutput](docs/ImportPasswordsOutput.md)
  - [ImporterInfo](docs/ImporterInfo.md)
  - [InjectorCertificateEvent](docs/InjectorCertificateEvent.md)
+ - [IssuerEndpoints](docs/IssuerEndpoints.md)
  - [IssuerOverviewInfo](docs/IssuerOverviewInfo.md)
  - [Item](docs/Item.md)
  - [ItemCustomFieldsDetails](docs/ItemCustomFieldsDetails.md)
@@ -1833,6 +1963,7 @@ Class | Method | HTTP request | Description
  - [StaticSecretDeleteSyncOutput](docs/StaticSecretDeleteSyncOutput.md)
  - [StaticSecretDetailsInfo](docs/StaticSecretDetailsInfo.md)
  - [StaticSecretSync](docs/StaticSecretSync.md)
+ - [SubToolPermission](docs/SubToolPermission.md)
  - [SumologicLogForwardingConfig](docs/SumologicLogForwardingConfig.md)
  - [SyncCounters](docs/SyncCounters.md)
  - [SyslogLogForwardingConfig](docs/SyslogLogForwardingConfig.md)
@@ -1942,6 +2073,8 @@ Class | Method | HTTP request | Description
  - [Tokenize](docs/Tokenize.md)
  - [TokenizeOutput](docs/TokenizeOutput.md)
  - [TokenizerInfo](docs/TokenizerInfo.md)
+ - [ToolPermission](docs/ToolPermission.md)
+ - [ToolPermissions](docs/ToolPermissions.md)
  - [UIDTokenDetails](docs/UIDTokenDetails.md)
  - [UidCreateChildToken](docs/UidCreateChildToken.md)
  - [UidCreateChildTokenOutput](docs/UidCreateChildTokenOutput.md)

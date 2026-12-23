@@ -2,6 +2,7 @@
 
 # GenerateAcmeEab
 
+generateAcmeEab is a command that generates a an external account binding for a cert issuer. [Deprecated: Use clm acme eab generate command]
 
 ## Properties
 

@@ -18,6 +18,7 @@
 |**roleId** | **Long** |  |  [optional] |
 |**roleName** | **String** |  |  [optional] |
 |**rules** | [**Rules**](Rules.md) |  |  [optional] |
+|**tags** | **List&lt;String&gt;** |  |  [optional] |
 
 
 

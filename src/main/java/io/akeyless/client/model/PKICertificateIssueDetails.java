@@ -60,6 +60,11 @@ public class PKICertificateIssueDetails {
   @javax.annotation.Nullable
   private Boolean acmeEnabled;
 
+  public static final String SERIALIZED_NAME_ADDITIONAL_EXT_KEY_USAGES = "additional_ext_key_usages";
+  @SerializedName(SERIALIZED_NAME_ADDITIONAL_EXT_KEY_USAGES)
+  @javax.annotation.Nullable
+  private List<String> additionalExtKeyUsages = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ALLOW_ANY_NAME = "allow_any_name";
   @SerializedName(SERIALIZED_NAME_ALLOW_ANY_NAME)
   @javax.annotation.Nullable
@@ -155,6 +160,11 @@ public class PKICertificateIssueDetails {
   @javax.annotation.Nullable
   private Boolean createPublicOcsp;
 
+  public static final String SERIALIZED_NAME_CRITICAL_EXT_KEY_USAGE = "critical_ext_key_usage";
+  @SerializedName(SERIALIZED_NAME_CRITICAL_EXT_KEY_USAGE)
+  @javax.annotation.Nullable
+  private Boolean criticalExtKeyUsage;
+
   public static final String SERIALIZED_NAME_DESTINATION_PATH = "destination_path";
   @SerializedName(SERIALIZED_NAME_DESTINATION_PATH)
   @javax.annotation.Nullable
@@ -240,6 +250,11 @@ public class PKICertificateIssueDetails {
   @javax.annotation.Nullable
   private List<String> organizationUnitList = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_PARENT_ISSUER_ITEM_ID = "parent_issuer_item_id";
+  @SerializedName(SERIALIZED_NAME_PARENT_ISSUER_ITEM_ID)
+  @javax.annotation.Nullable
+  private Long parentIssuerItemId;
+
   public static final String SERIALIZED_NAME_PKI_ISSUER_TYPE = "pki_issuer_type";
   @SerializedName(SERIALIZED_NAME_PKI_ISSUER_TYPE)
   @javax.annotation.Nullable
@@ -314,6 +329,33 @@ public class PKICertificateIssueDetails {
 
   public void setAcmeEnabled(@javax.annotation.Nullable Boolean acmeEnabled) {
     this.acmeEnabled = acmeEnabled;
+  }
+
+
+  public PKICertificateIssueDetails additionalExtKeyUsages(@javax.annotation.Nullable List<String> additionalExtKeyUsages) {
+    this.additionalExtKeyUsages = additionalExtKeyUsages;
+    return this;
+  }
+
+  public PKICertificateIssueDetails addAdditionalExtKeyUsagesItem(String additionalExtKeyUsagesItem) {
+    if (this.additionalExtKeyUsages == null) {
+      this.additionalExtKeyUsages = new ArrayList<>();
+    }
+    this.additionalExtKeyUsages.add(additionalExtKeyUsagesItem);
+    return this;
+  }
+
+  /**
+   * AdditionalExtKeyUsages are the permitted extended key usages that have no flag of their own (emailprotection, timestamping, ocspsigning, any). nil: not given (a legacy full-replace update keeps the stored list); a non-nil empty list clears it.
+   * @return additionalExtKeyUsages
+   */
+  @javax.annotation.Nullable
+  public List<String> getAdditionalExtKeyUsages() {
+    return additionalExtKeyUsages;
+  }
+
+  public void setAdditionalExtKeyUsages(@javax.annotation.Nullable List<String> additionalExtKeyUsages) {
+    this.additionalExtKeyUsages = additionalExtKeyUsages;
   }
 
 
@@ -718,6 +760,25 @@ public class PKICertificateIssueDetails {
   }
 
 
+  public PKICertificateIssueDetails criticalExtKeyUsage(@javax.annotation.Nullable Boolean criticalExtKeyUsage) {
+    this.criticalExtKeyUsage = criticalExtKeyUsage;
+    return this;
+  }
+
+  /**
+   * CriticalExtKeyUsage marks the extended key usage of issued certificates critical when the request did not say so. nil: not set.
+   * @return criticalExtKeyUsage
+   */
+  @javax.annotation.Nullable
+  public Boolean getCriticalExtKeyUsage() {
+    return criticalExtKeyUsage;
+  }
+
+  public void setCriticalExtKeyUsage(@javax.annotation.Nullable Boolean criticalExtKeyUsage) {
+    this.criticalExtKeyUsage = criticalExtKeyUsage;
+  }
+
+
   public PKICertificateIssueDetails destinationPath(@javax.annotation.Nullable String destinationPath) {
     this.destinationPath = destinationPath;
     return this;
@@ -1081,6 +1142,25 @@ public class PKICertificateIssueDetails {
   }
 
 
+  public PKICertificateIssueDetails parentIssuerItemId(@javax.annotation.Nullable Long parentIssuerItemId) {
+    this.parentIssuerItemId = parentIssuerItemId;
+    return this;
+  }
+
+  /**
+   * ParentIssuerItemID is the item id of the PKI issuer that signed this issuer&#39;s CA certificate; the link-pki-cert-issuer operation sets it.
+   * @return parentIssuerItemId
+   */
+  @javax.annotation.Nullable
+  public Long getParentIssuerItemId() {
+    return parentIssuerItemId;
+  }
+
+  public void setParentIssuerItemId(@javax.annotation.Nullable Long parentIssuerItemId) {
+    this.parentIssuerItemId = parentIssuerItemId;
+  }
+
+
   public PKICertificateIssueDetails pkiIssuerType(@javax.annotation.Nullable String pkiIssuerType) {
     this.pkiIssuerType = pkiIssuerType;
     return this;
@@ -1325,6 +1405,7 @@ public class PKICertificateIssueDetails {
     }
     PKICertificateIssueDetails pkICertificateIssueDetails = (PKICertificateIssueDetails) o;
     return Objects.equals(this.acmeEnabled, pkICertificateIssueDetails.acmeEnabled) &&
+        Objects.equals(this.additionalExtKeyUsages, pkICertificateIssueDetails.additionalExtKeyUsages) &&
         Objects.equals(this.allowAnyName, pkICertificateIssueDetails.allowAnyName) &&
         Objects.equals(this.allowCopyExtFromCsr, pkICertificateIssueDetails.allowCopyExtFromCsr) &&
         Objects.equals(this.allowSubdomains, pkICertificateIssueDetails.allowSubdomains) &&
@@ -1344,6 +1425,7 @@ public class PKICertificateIssueDetails {
         Objects.equals(this.createPrivateOcsp, pkICertificateIssueDetails.createPrivateOcsp) &&
         Objects.equals(this.createPublicCrl, pkICertificateIssueDetails.createPublicCrl) &&
         Objects.equals(this.createPublicOcsp, pkICertificateIssueDetails.createPublicOcsp) &&
+        Objects.equals(this.criticalExtKeyUsage, pkICertificateIssueDetails.criticalExtKeyUsage) &&
         Objects.equals(this.destinationPath, pkICertificateIssueDetails.destinationPath) &&
         Objects.equals(this.disableWildcards, pkICertificateIssueDetails.disableWildcards) &&
         Objects.equals(this.enforceHostnames, pkICertificateIssueDetails.enforceHostnames) &&
@@ -1361,6 +1443,7 @@ public class PKICertificateIssueDetails {
         Objects.equals(this.ocspNextUpdate, pkICertificateIssueDetails.ocspNextUpdate) &&
         Objects.equals(this.organizationList, pkICertificateIssueDetails.organizationList) &&
         Objects.equals(this.organizationUnitList, pkICertificateIssueDetails.organizationUnitList) &&
+        Objects.equals(this.parentIssuerItemId, pkICertificateIssueDetails.parentIssuerItemId) &&
         Objects.equals(this.pkiIssuerType, pkICertificateIssueDetails.pkiIssuerType) &&
         Objects.equals(this.postalCode, pkICertificateIssueDetails.postalCode) &&
         Objects.equals(this.protectGeneratedCertificates, pkICertificateIssueDetails.protectGeneratedCertificates) &&
@@ -1376,7 +1459,7 @@ public class PKICertificateIssueDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(acmeEnabled, allowAnyName, allowCopyExtFromCsr, allowSubdomains, allowedDomainsList, allowedExtraExtensions, allowedIpSans, allowedUriSans, autoRenewCertificate, basicConstraints, basicConstraintsCritical, basicConstraintsValidForNonCa, certificateAuthorityMode, clientFlag, codeSigningFlag, country, createPrivateCrl, createPrivateOcsp, createPublicCrl, createPublicOcsp, destinationPath, disableWildcards, enforceHostnames, expirationEvents, gwClusterId, gwClusterUrl, isCa, keyBits, keyType, keyUsageList, locality, maxPathLen, nonCriticalKeyUsage, notBeforeDuration, ocspNextUpdate, organizationList, organizationUnitList, pkiIssuerType, postalCode, protectGeneratedCertificates, province, renewBeforeExpirationInDays, requireCn, scepChallengeMode, scepEnabled, serverFlag, splitCertificateChain, streetAddress);
+    return Objects.hash(acmeEnabled, additionalExtKeyUsages, allowAnyName, allowCopyExtFromCsr, allowSubdomains, allowedDomainsList, allowedExtraExtensions, allowedIpSans, allowedUriSans, autoRenewCertificate, basicConstraints, basicConstraintsCritical, basicConstraintsValidForNonCa, certificateAuthorityMode, clientFlag, codeSigningFlag, country, createPrivateCrl, createPrivateOcsp, createPublicCrl, createPublicOcsp, criticalExtKeyUsage, destinationPath, disableWildcards, enforceHostnames, expirationEvents, gwClusterId, gwClusterUrl, isCa, keyBits, keyType, keyUsageList, locality, maxPathLen, nonCriticalKeyUsage, notBeforeDuration, ocspNextUpdate, organizationList, organizationUnitList, parentIssuerItemId, pkiIssuerType, postalCode, protectGeneratedCertificates, province, renewBeforeExpirationInDays, requireCn, scepChallengeMode, scepEnabled, serverFlag, splitCertificateChain, streetAddress);
   }
 
   @Override
@@ -1384,6 +1467,7 @@ public class PKICertificateIssueDetails {
     StringBuilder sb = new StringBuilder();
     sb.append("class PKICertificateIssueDetails {\n");
     sb.append("    acmeEnabled: ").append(toIndentedString(acmeEnabled)).append("\n");
+    sb.append("    additionalExtKeyUsages: ").append(toIndentedString(additionalExtKeyUsages)).append("\n");
     sb.append("    allowAnyName: ").append(toIndentedString(allowAnyName)).append("\n");
     sb.append("    allowCopyExtFromCsr: ").append(toIndentedString(allowCopyExtFromCsr)).append("\n");
     sb.append("    allowSubdomains: ").append(toIndentedString(allowSubdomains)).append("\n");
@@ -1403,6 +1487,7 @@ public class PKICertificateIssueDetails {
     sb.append("    createPrivateOcsp: ").append(toIndentedString(createPrivateOcsp)).append("\n");
     sb.append("    createPublicCrl: ").append(toIndentedString(createPublicCrl)).append("\n");
     sb.append("    createPublicOcsp: ").append(toIndentedString(createPublicOcsp)).append("\n");
+    sb.append("    criticalExtKeyUsage: ").append(toIndentedString(criticalExtKeyUsage)).append("\n");
     sb.append("    destinationPath: ").append(toIndentedString(destinationPath)).append("\n");
     sb.append("    disableWildcards: ").append(toIndentedString(disableWildcards)).append("\n");
     sb.append("    enforceHostnames: ").append(toIndentedString(enforceHostnames)).append("\n");
@@ -1420,6 +1505,7 @@ public class PKICertificateIssueDetails {
     sb.append("    ocspNextUpdate: ").append(toIndentedString(ocspNextUpdate)).append("\n");
     sb.append("    organizationList: ").append(toIndentedString(organizationList)).append("\n");
     sb.append("    organizationUnitList: ").append(toIndentedString(organizationUnitList)).append("\n");
+    sb.append("    parentIssuerItemId: ").append(toIndentedString(parentIssuerItemId)).append("\n");
     sb.append("    pkiIssuerType: ").append(toIndentedString(pkiIssuerType)).append("\n");
     sb.append("    postalCode: ").append(toIndentedString(postalCode)).append("\n");
     sb.append("    protectGeneratedCertificates: ").append(toIndentedString(protectGeneratedCertificates)).append("\n");
@@ -1449,7 +1535,7 @@ public class PKICertificateIssueDetails {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("acme_enabled", "allow_any_name", "allow_copy_ext_from_csr", "allow_subdomains", "allowed_domains_list", "allowed_extra_extensions", "allowed_ip_sans", "allowed_uri_sans", "auto_renew_certificate", "basic_constraints", "basic_constraints_critical", "basic_constraints_valid_for_non_ca", "certificate_authority_mode", "client_flag", "code_signing_flag", "country", "create_private_crl", "create_private_ocsp", "create_public_crl", "create_public_ocsp", "destination_path", "disable_wildcards", "enforce_hostnames", "expiration_events", "gw_cluster_id", "gw_cluster_url", "is_ca", "key_bits", "key_type", "key_usage_list", "locality", "max_path_len", "non_critical_key_usage", "not_before_duration", "ocsp_next_update", "organization_list", "organization_unit_list", "pki_issuer_type", "postal_code", "protect_generated_certificates", "province", "renew_before_expiration_in_days", "require_cn", "scep_challenge_mode", "scep_enabled", "server_flag", "split_certificate_chain", "street_address"));
+    openapiFields = new HashSet<String>(Arrays.asList("acme_enabled", "additional_ext_key_usages", "allow_any_name", "allow_copy_ext_from_csr", "allow_subdomains", "allowed_domains_list", "allowed_extra_extensions", "allowed_ip_sans", "allowed_uri_sans", "auto_renew_certificate", "basic_constraints", "basic_constraints_critical", "basic_constraints_valid_for_non_ca", "certificate_authority_mode", "client_flag", "code_signing_flag", "country", "create_private_crl", "create_private_ocsp", "create_public_crl", "create_public_ocsp", "critical_ext_key_usage", "destination_path", "disable_wildcards", "enforce_hostnames", "expiration_events", "gw_cluster_id", "gw_cluster_url", "is_ca", "key_bits", "key_type", "key_usage_list", "locality", "max_path_len", "non_critical_key_usage", "not_before_duration", "ocsp_next_update", "organization_list", "organization_unit_list", "parent_issuer_item_id", "pki_issuer_type", "postal_code", "protect_generated_certificates", "province", "renew_before_expiration_in_days", "require_cn", "scep_challenge_mode", "scep_enabled", "server_flag", "split_certificate_chain", "street_address"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1476,6 +1562,10 @@ public class PKICertificateIssueDetails {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("additional_ext_key_usages") != null && !jsonObj.get("additional_ext_key_usages").isJsonNull() && !jsonObj.get("additional_ext_key_usages").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `additional_ext_key_usages` to be an array in the JSON string but got `%s`", jsonObj.get("additional_ext_key_usages").toString()));
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("allowed_domains_list") != null && !jsonObj.get("allowed_domains_list").isJsonNull() && !jsonObj.get("allowed_domains_list").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `allowed_domains_list` to be an array in the JSON string but got `%s`", jsonObj.get("allowed_domains_list").toString()));

@@ -20,6 +20,7 @@
 |**k8sHost** | **String** | K8SHost is the url string for the kubernetes API |  [optional] |
 |**k8sIssuer** | **String** | K8SIssuer is the claim that specifies who issued the Kubernetes token |  [optional] |
 |**k8sPubKeysPem** | **List&lt;String&gt;** | K8SPublicKeysPEM is the list of public key in PEM format |  [optional] |
+|**k8sTlsServerName** | **String** | K8STLSServerName is the hostname used to verify the API server certificate and sent as TLS SNI |  [optional] |
 |**k8sTokenReviewerJwt** | **String** | K8STokenReviewerJWT is the bearer for clusterApiTypeK8s, used during TokenReview API call |  [optional] |
 |**name** | **String** |  |  [optional] |
 |**protectionKey** | **String** |  |  [optional] |
